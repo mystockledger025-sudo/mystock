@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' rx='9' fill='%230d5c46'/%3E%3Crect x='7' y='18' width='4' height='9' rx='1' fill='%23fff'/%3E%3Crect x='15' y='13' width='4' height='14' rx='1' fill='%23fff'/%3E%3Crect x='23' y='8' width='4' height='19' rx='1' fill='%23e0a93a'/%3E%3C/svg%3E">
+<meta name="robots" content="noindex">
+<title>马股记账 · Admin</title>
+<style>
+/* VOICE: operator console. IDEA: a broker's back-office ledger. COLOUR: ink header, ledger green, gold for dividends. TYPE: system UI, tabular numbers. LAYOUT: tabs + wide tables. */
+:root{--bg:#f3f4ef;--card:#fff;--ink:#15211c;--mute:#5f6b66;--line:#e2e5dd;--brand:#0d5c46;--brand2:#e4efe9;--gold:#c08410;--gold2:#fbf1dc;--up:#0a8a4c;--down:#cf3a3a;--head:#15211c;--sh:0 1px 2px rgba(0,0,0,.05),0 4px 16px rgba(0,0,0,.04)}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1512;--card:#18201c;--ink:#e8eee9;--mute:#9aa7a0;--line:#29332e;--brand:#46b58c;--brand2:#1d3029;--gold:#e0a93a;--gold2:#2d2614;--up:#3fc483;--down:#f06a6a;--head:#0a0f0d;--sh:none}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.5 -apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+.hidden{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.btn{background:var(--brand);color:#fff;border-radius:9px;padding:10px 16px;font-weight:600;min-height:42px}
+.btn.ghost{background:var(--brand2);color:var(--brand)}
+.btn.sm{min-height:32px;padding:5px 10px;font-size:13px}
+.btn.red{background:transparent;color:var(--down);border:1px solid var(--down)}
+.btn.red.arm{background:var(--down);color:#fff}
+.btn:disabled{opacity:.55}
+input,select,textarea{padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--card);font-size:15px;min-height:42px;width:100%}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+textarea{resize:vertical;min-height:84px;line-height:1.45}
+label{display:block;font-size:12.5px;color:var(--mute);margin:10px 0 4px}
+.login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.lcard{width:100%;max-width:360px;background:var(--card);border-radius:16px;box-shadow:var(--sh);padding:24px}
+.head{background:var(--head);color:#fff}
+.headin{max-width:1240px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:10px}
+.headin b{flex:1;font-size:16px}
+.headin button{color:#cfd8d3;padding:6px 10px;border-radius:8px}.headin button:hover{background:rgba(255,255,255,.1)}
+.tabs{max-width:1240px;margin:0 auto;padding:0 10px;display:flex;overflow-x:auto}
+.tabs button{padding:10px 14px;color:#9fb0a8;font-weight:600;border-bottom:2px solid transparent;white-space:nowrap}
+.tabs button.on{color:#fff;border-color:#e0a93a}
+.wrap{max-width:1240px;margin:0 auto;padding:14px 16px 60px}
+.card{background:var(--card);border-radius:14px;box-shadow:var(--sh);padding:16px;margin-bottom:14px}
+.card h3{margin:0 0 10px;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--card);border-radius:12px;padding:12px 14px;box-shadow:var(--sh)}
+.kpi span{font-size:12px;color:var(--mute)}.kpi b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media(min-width:900px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap;vertical-align:middle}
+th{font-size:12px;color:var(--mute);font-weight:600;position:sticky;top:0;background:var(--card)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr:hover td{background:color-mix(in srgb,var(--brand2) 45%,transparent)}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:6px;padding:1px 7px}
+.tag.BUY,.tag.active,.tag.auto{background:var(--brand2);color:var(--brand)}
+.tag.SELL,.tag.disabled,.tag.ignored,.tag.rejected,.tag.revoked,.tag.expired{background:#fde8e8;color:var(--down)}
+.tag.manual,.tag.unverified,.tag.pending,.tag.checkout,.tag.stripe{background:var(--gold2);color:var(--gold)}
+@media(prefers-color-scheme:dark){.tag.SELL,.tag.disabled,.tag.ignored,.tag.rejected,.tag.revoked,.tag.expired{background:#3a1f1f}}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;align-items:end;margin-bottom:10px}
+.mute{color:var(--mute);font-size:12.5px}
+.err{color:var(--down);font-size:13px;min-height:18px;margin-top:6px}
+.warn{background:var(--gold2);color:var(--ink);border-radius:12px;padding:12px 14px;margin-bottom:14px}
+.list div{padding:7px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
+.list div:last-child{border:0}
+.modal{position:fixed;inset:0;background:rgba(10,20,15,.5);z-index:20;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:30px 12px}
+.sheet{background:var(--bg);border-radius:16px;width:100%;max-width:1000px;padding:16px}
+#toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none}
+#toast.show{opacity:1}
+.loading{padding:50px;text-align:center;color:var(--mute)}
+a{color:var(--brand);font-weight:600}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.up{color:var(--up)}.down{color:var(--down)}
+</style>
+</head>
+<body>
+<div id="login" class="login">
+  <form class="lcard" id="lForm">
+    <div style="font-weight:800;font-size:19px"><span data-site>马股记账</span> · <span data-t="admin"></span></div>
+    <label data-t="adminPw"></label><input id="lPw" type="password" autocomplete="current-password" required>
+    <div class="err" id="lErr"></div>
+    <button class="btn" style="width:100%" data-t="login" type="submit"></button>
+    <div style="text-align:right;margin-top:8px"><button type="button" class="mute" id="lLang">EN</button></div>
+  </form>
+</div>
+
+<div id="app" class="hidden">
+  <div class="head">
+    <div class="headin"><b><span data-site>马股记账</span> · <span data-t="admin"></span></b><button id="bLang">EN</button><button id="bOut" data-t="logout"></button></div>
+    <nav class="tabs" id="tabs"><button data-v="overview" data-t="overview"></button><button data-v="users" data-t="users"></button><button data-v="trades" data-t="trades"></button><button data-v="stocks" data-t="stocks"></button><button data-v="subs" data-t="members"></button><button data-v="settings" data-t="settings"></button></nav>
+  </div>
+  <main class="wrap" id="view"></main>
+</div>
+<div id="modal" class="modal hidden"><div class="sheet" id="sheet"></div></div>
+<div id="toast"></div>
+
+<script>window.MSL_API_URL='https://script.google.com/macros/s/AKfycbz84e248LPi8ixArGUrjiW7VWe1Ov5KEcdtcGRVp_CpflAyt2MtBEixRVvFYsb9ZLg/exec';</script>
+<script>
+{
+const GAS=typeof google!=='undefined'&&!!google.script&&!!google.script.run;
+const API_URL=(typeof window!=='undefined'&&window.MSL_API_URL)||'';
+const SRV_SITE='';
+const DICT={
+ zh:{admin:'后台',adminPw:'后台密码',login:'登录',logout:'登出',overview:'总览',users:'用户',trades:'交易记录',stocks:'股票与股息',settings:'设置',
+  nUsers:'注册用户',nVerified:'已验证',new7:'近 7 天新用户',nTrades:'交易笔数',nStocks:'股票数',top:'热门持股（目前持有）',holders:'持有人数',totalShares:'总股数',totalCost:'总成本',price:'现价',mv:'市值',
+  recentUsers:'最新注册',recentTrades:'最新交易',openSheet:'打开 Google 试算表',mustChange:'你正在使用首次密码，请到「设置」修改后台密码。',
+  email:'电邮',created:'注册日期',lastLogin:'最后登录',holdings:'持仓数',cost:'持仓成本',status:'状态',view:'查看',disable:'停用',enable:'启用',active:'正常',disabled:'已停用',unverified:'未验证',
+  search:'搜索电邮或股票',from:'从',to:'到',type:'类型',all:'全部',buy:'买入',sell:'卖出',date:'日期',user:'用户',stock:'股票',qty:'数量',amount:'金额',fee:'手续费',note:'备注',entered:'录入时间',
+  rows:'笔',csv:'下载 CSV',refreshAll:'立即更新全部股价与股息',refreshing:'更新中…',updated:'更新时间',priceDate:'股价日期',name:'名称',code:'代码',
+  dividends:'股息记录',exDate:'除权日',dps:'每股股息 (RM)',source:'来源',auto:'自动',manual:'手动',ignored:'已忽略',ignore:'忽略',restore:'恢复',edit:'修改',save:'保存',
+  divForm:'新增 / 修正股息',divHelp:'自动资料来自 Yahoo Finance。资料有误时在这里修正：同一股票同一除权日会覆盖，之后自动更新不会改动手动记录。',
+  siteName:'网站名称',siteUrl:'独立前台网址（https:// 开头，可留空；Stripe 付款后返回此网址）',reqVerify:'注册需要电邮验证码',mailQuota:'今日剩余电邮额度',changeAdminPw:'修改后台密码（至少 8 位）',newPw:'新密码',saved:'已保存',
+  close:'关闭',divTotal:'累计股息',value:'市值',shares:'股数',avg:'均价',pl:'盈亏',realized:'已实现',divGot:'已收股息',filterCode:'按代码筛选',
+  e_bad_login:'密码不正确',e_too_many:'尝试太多次，请 15 分钟后再试',e_auth:'请重新登录',e_weak_password:'密码至少 8 位',e_bad_input:'资料不完整或格式不对',e_stock_not_found:'找不到股票：',e_network:'网络错误',e_server:'系统错误：',e_not_setup:'请先执行 setup',
+  members:'会员',nPremium:'付费会员数',nPending:'待审核付款',nPaperAcc:'模拟账户数',nPaperTr:'模拟交易数',
+  pendingSubs:'待审核申请',allSubs:'所有记录',plan:'方案',ref:'付款参考号',submitted:'提交时间',approve:'开通',reject:'拒绝',revoke:'撤销',confirmAgain:'再点一次确认',rejectNote:'拒绝原因（可选）',
+  pMonth:'月费',pYear:'年费',pManual:'手动',stPending:'待审核',stActive:'已开通',stRejected:'已拒绝',stRevoked:'已撤销',startDate:'开始',endDate:'到期',noRecords:'没有记录',
+  grantForm:'手动开通会员',months:'月数',grantBtn:'开通',premiumNow:'目前付费会员',
+  moomooBox:'Moomoo 推荐',moomooUrl:'Moomoo 推荐连结（需 https:// 开头）',moomooText:'Moomoo 推荐文字',pricing:'会员价格',priceMonth:'月费 (RM)',priceYear:'年费 (RM)',payInfo:'付款说明（用户在会员页看到，最多 500 字）',
+  paperBox:'模拟交易',paperCash0:'模拟初始资金 (RM)',paperBrokPct:'佣金 %',paperBrokMin:'最低佣金 (RM)',paperStampPct:'印花税 % （最高 RM1,000）',paperClearPct:'清算费 % （最高 RM1,000）',
+  memberUntil:'会员到期日',notMember:'非会员',paperAccs:'模拟账户',equity:'总资产',retPct:'回报率',noPaper:'没有模拟账户',
+  e_not_found:'找不到该用户',e_not_pending:'这笔申请不是待审核状态',e_need_premium:'需要会员',e_bad_url:'连结必须以 https:// 开头',
+  stripeBox:'Stripe 线上付款',stripeOn:'开启 Stripe 付款',stripeKey:'Stripe Secret Key（留空表示不修改）',keyNone:'未设定',modeTest:'测试模式',modeLive:'正式模式',clearKey:'清除金钥',syncNow:'立即同步 Stripe',syncDone:'已检查 / 已开通：',stripeNote:'金钥存放在 Apps Script 的 Script Properties，不会出现在试算表。建议先用 sk_test_ 测试。',stCheckout:'等待付款',stExpired:'已过期',
+  e_stripe_off:'尚未设定 Stripe 金钥',e_stripe_error:'Stripe 错误：'},
+ en:{admin:'Admin',adminPw:'Admin password',login:'Log in',logout:'Log out',overview:'Overview',users:'Users',trades:'Trades',stocks:'Stocks & dividends',settings:'Settings',
+  nUsers:'Users',nVerified:'Verified',new7:'New in 7 days',nTrades:'Trades',nStocks:'Stocks',top:'Most-held stocks (current)',holders:'Holders',totalShares:'Total shares',totalCost:'Total cost',price:'Price',mv:'Value',
+  recentUsers:'Latest sign-ups',recentTrades:'Latest trades',openSheet:'Open Google Sheet',mustChange:'You are using the first-time password — change it in Settings.',
+  email:'Email',created:'Signed up',lastLogin:'Last login',holdings:'Holdings',cost:'Cost',status:'Status',view:'View',disable:'Disable',enable:'Enable',active:'Active',disabled:'Disabled',unverified:'Unverified',
+  search:'Search email or stock',from:'From',to:'To',type:'Type',all:'All',buy:'Buy',sell:'Sell',date:'Date',user:'User',stock:'Stock',qty:'Qty',amount:'Amount',fee:'Fee',note:'Note',entered:'Entered',
+  rows:'rows',csv:'Download CSV',refreshAll:'Update all prices & dividends now',refreshing:'Updating…',updated:'Updated',priceDate:'Price date',name:'Name',code:'Code',
+  dividends:'Dividend records',exDate:'Ex-date',dps:'DPS (RM)',source:'Source',auto:'Auto',manual:'Manual',ignored:'Ignored',ignore:'Ignore',restore:'Restore',edit:'Edit',save:'Save',
+  divForm:'Add / correct a dividend',divHelp:'Auto data comes from Yahoo Finance. Fix wrong records here: the same stock and ex-date is overwritten, and auto updates never change manual records.',
+  siteName:'Site name',siteUrl:'Standalone site URL (starts with https://, optional; Stripe returns here after payment)',reqVerify:'Require email code on sign-up',mailQuota:'Emails left today',changeAdminPw:'Change admin password (min 8)',newPw:'New password',saved:'Saved',
+  close:'Close',divTotal:'Total dividends',value:'Value',shares:'Shares',avg:'Avg',pl:'P/L',realized:'Realised',divGot:'Dividends',filterCode:'Filter by code',
+  e_bad_login:'Wrong password',e_too_many:'Too many attempts, wait 15 minutes',e_auth:'Please log in again',e_weak_password:'Password must be at least 8 characters',e_bad_input:'Missing or invalid input',e_stock_not_found:'Stock not found: ',e_network:'Network error',e_server:'Server error: ',e_not_setup:'Run setup first',
+  members:'Members',nPremium:'Premium members',nPending:'Pending payments',nPaperAcc:'Paper accounts',nPaperTr:'Paper trades',
+  pendingSubs:'Pending requests',allSubs:'All records',plan:'Plan',ref:'Payment ref',submitted:'Submitted',approve:'Approve',reject:'Reject',revoke:'Revoke',confirmAgain:'Click again to confirm',rejectNote:'Reason (optional)',
+  pMonth:'Monthly',pYear:'Yearly',pManual:'Manual',stPending:'Pending',stActive:'Active',stRejected:'Rejected',stRevoked:'Revoked',startDate:'Start',endDate:'End',noRecords:'No records',
+  grantForm:'Grant membership manually',months:'Months',grantBtn:'Grant',premiumNow:'Current premium members',
+  moomooBox:'Moomoo referral',moomooUrl:'Moomoo referral link (must start with https://)',moomooText:'Moomoo referral text',pricing:'Membership pricing',priceMonth:'Monthly price (RM)',priceYear:'Yearly price (RM)',payInfo:'Payment instructions (shown on the member page, max 500 chars)',
+  paperBox:'Paper trading',paperCash0:'Paper starting cash (RM)',paperBrokPct:'Brokerage %',paperBrokMin:'Minimum brokerage (RM)',paperStampPct:'Stamp duty % (cap RM1,000)',paperClearPct:'Clearing fee % (cap RM1,000)',
+  memberUntil:'Member until',notMember:'Not a member',paperAccs:'Paper accounts',equity:'Equity',retPct:'Return',noPaper:'No paper accounts',
+  e_not_found:'User not found',e_not_pending:'This request is not pending',e_need_premium:'Premium required',e_bad_url:'Link must start with https://',
+  stripeBox:'Stripe online payment',stripeOn:'Enable Stripe payments',stripeKey:'Stripe Secret Key (leave blank to keep)',keyNone:'Not set',modeTest:'Test mode',modeLive:'Live mode',clearKey:'Clear key',syncNow:'Sync Stripe now',syncDone:'Checked / activated: ',stripeNote:'The key is stored in Apps Script Script Properties and never appears in the spreadsheet. Try sk_test_ first.',stCheckout:'Awaiting payment',stExpired:'Expired',
+  e_stripe_off:'Stripe key is not set',e_stripe_error:'Stripe error: '}
+};
+const LS={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){}}};
+let lang;try{lang=localStorage.getItem('msl_lang')||'zh'}catch(e){lang='zh'}
+const S={token:LS.get('msl_admin'),lang,tab:'overview',cache:{},f:{q:'',from:'',to:'',type:''},uq:'',dq:'',sf:'',arm:''};
+const $=id=>document.getElementById(id);
+const t=k=>DICT[S.lang][k]||k;
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>(Number(n)<0?'−':'')+'RM '+Math.abs(Number(n)||0).toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2});
+const px=n=>n==null||n===''?'—':(+n).toFixed(3).replace(/0$/,'');
+const int=n=>(Number(n)||0).toLocaleString('en-MY');
+const cls=n=>n>0?'up':n<0?'down':'';
+const errMsg=e=>{const k='e_'+(e&&e.err||'server');return (DICT[S.lang][k]?t(k):t('e_server'))+(['server','stock_not_found','stripe_error'].includes(e&&e.err)?(e.msg||''):'')};
+function toast(m){const x=$('toast');x.textContent=m;x.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>x.classList.remove('show'),2600)}
+function call(action,p){
+  const req=Object.assign({action,token:S.token},p||{});
+  return new Promise((res,rej)=>{
+    const done=r=>{
+      if(r&&r.ok)return res(r.data);
+      if(r&&r.err==='auth'&&action!=='login'){S.token=null;LS.set('msl_admin',null);showLogin()}
+      rej(r||{err:'server'});
+    };
+    if(GAS){google.script.run.withSuccessHandler(done).withFailureHandler(e=>rej({err:'network',msg:String(e)})).adminApi(req);return}
+    if(!API_URL){rej({err:'network',msg:'no API_URL'});return}
+    fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({kind:'admin'},req)),redirect:'follow'})
+      .then(r=>r.json()).then(r=>({r}),e=>({e})).then(o=>o.e?rej({err:'network',msg:String(o.e)}):done(o.r));
+  });
+}
+function setSite(n,sfx){n=String(n||'').trim();if(!n)return;document.querySelectorAll('[data-site]').forEach(el=>{el.textContent=n});document.title=n+(sfx||'')}
+function initSite(sfx){
+  if(SRV_SITE&&SRV_SITE.charAt(0)!=='<'){setSite(SRV_SITE,sfx);return}
+  if(!GAS&&API_URL){
+    fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'config'}),redirect:'follow'})
+      .then(r=>r.json()).then(r=>{if(r&&r.ok&&r.data)setSite(r.data.siteName,sfx)}).catch(()=>{});
+  }
+}
+function applyLang(){document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));$('lLang').textContent=$('bLang').textContent=S.lang==='zh'?'EN':'中';if(!$('app').classList.contains('hidden'))render()}
+function toggleLang(){S.lang=S.lang==='zh'?'en':'zh';try{localStorage.setItem('msl_lang',S.lang)}catch(e){}applyLang()}
+function showLogin(){$('app').classList.add('hidden');$('login').classList.remove('hidden')}
+function showApp(){$('login').classList.add('hidden');$('app').classList.remove('hidden');go(S.tab)}
+
+async function go(tab){
+  S.tab=tab;
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===tab));
+  $('view').innerHTML='<div class="loading">…</div>';
+  const act={overview:'overview',users:'users',trades:'trades',stocks:'stocks',subs:'subs',settings:'settings'}[tab];
+  try{S.cache[tab]=await call(act);render()}catch(e){$('view').innerHTML='<div class="card err">'+esc(errMsg(e))+'</div>'}
+}
+function render(){
+  const d=S.cache[S.tab];if(!d)return;
+  $('view').innerHTML={overview:vOverview,users:vUsers,trades:vTrades,stocks:vStocks,subs:vSubs,settings:vSettings}[S.tab](d);
+}
+const kpi=(l,v)=>'<div class="kpi"><span>'+l+'</span><b>'+v+'</b></div>';
+const tag=(c,l)=>'<span class="tag '+esc(c)+'">'+esc(l)+'</span>';
+
+function vOverview(d){
+  let h=d.mustChange?'<div class="warn">'+t('mustChange')+'</div>':'';
+  h+='<div class="kpis">'+kpi(t('nUsers'),int(d.users))+kpi(t('nVerified'),int(d.verified))+kpi(t('new7'),int(d.newUsers7d))+kpi(t('nTrades'),int(d.trades))+kpi(t('nStocks'),int(d.stocks))+kpi(t('nPremium'),int(d.premiumUsers))+kpi(t('nPending'),int(d.pendingSubs))+kpi(t('nPaperAcc'),int(d.paperAccounts))+kpi(t('nPaperTr'),int(d.paperTrades))+'</div>';
+  h+='<div class="card"><h3>'+t('top')+'<a href="'+esc(d.sheetUrl)+'" target="_blank" rel="noopener">'+t('openSheet')+' ↗</a></h3><div class="scroll"><table><thead><tr><th>'+t('stock')+'</th><th class="n">'+t('holders')+'</th><th class="n">'+t('totalShares')+'</th><th class="n">'+t('totalCost')+'</th><th class="n">'+t('price')+'</th><th class="n">'+t('mv')+'</th></tr></thead><tbody>'+
+    d.top.map(s=>'<tr><td><b>'+esc(s.code)+'</b> '+esc(s.name)+'</td><td class="n">'+int(s.holders)+'</td><td class="n">'+int(s.shares)+'</td><td class="n">'+money(s.cost)+'</td><td class="n">'+px(s.price)+'</td><td class="n">'+(s.price?money(s.price*s.shares):'—')+'</td></tr>').join('')+'</tbody></table></div></div>';
+  h+='<div class="cols"><div class="card"><h3>'+t('recentUsers')+'</h3><div class="list">'+d.recentUsers.map(u=>'<div><span>'+esc(u.email)+' '+(u.verified?'':tag('unverified',t('unverified')))+'</span><span class="mute">'+esc(u.created)+'</span></div>').join('')+'</div></div>'+
+    '<div class="card"><h3>'+t('recentTrades')+'</h3><div class="list">'+d.recentTrades.map(x=>'<div><span>'+tag(x.type,t(x.type==='BUY'?'buy':'sell'))+' '+esc(x.name)+' · '+int(x.qty)+' × '+px(x.price)+'<br><span class="mute">'+esc(x.email)+'</span></span><span class="mute">'+esc(x.date)+'</span></div>').join('')+'</div></div></div>';
+  return h;
+}
+function vUsers(list){
+  const q=S.uq.toLowerCase(),rows=list.filter(u=>!q||u.email.includes(q));
+  return '<div class="card"><h3>'+t('users')+' ('+rows.length+')<input id="uq" style="max-width:280px" placeholder="'+esc(t('email'))+'" value="'+esc(S.uq)+'"></h3><div class="scroll"><table><thead><tr><th>'+t('email')+'</th><th>'+t('created')+'</th><th>'+t('lastLogin')+'</th><th class="n">'+t('trades')+'</th><th class="n">'+t('holdings')+'</th><th class="n">'+t('cost')+'</th><th>'+t('status')+'</th><th></th></tr></thead><tbody>'+
+   rows.map(u=>'<tr><td><b>'+esc(u.email)+'</b></td><td>'+esc(u.created)+'</td><td>'+esc(u.lastLogin||'—')+'</td><td class="n">'+int(u.trades)+'</td><td class="n">'+int(u.holdings)+'</td><td class="n">'+money(u.cost)+'</td><td>'+
+     (u.status==='disabled'?tag('disabled',t('disabled')):u.verified?tag('active',t('active')):tag('unverified',t('unverified')))+'</td><td><div class="row"><button class="btn ghost sm" data-view="'+esc(u.id)+'">'+t('view')+'</button>'+
+     (u.status==='disabled'?'<button class="btn ghost sm" data-st="active" data-id="'+esc(u.id)+'">'+t('enable')+'</button>':'<button class="btn red sm" data-st="disabled" data-id="'+esc(u.id)+'">'+t('disable')+'</button>')+'</div></td></tr>').join('')+'</tbody></table></div></div>';
+}
+
+function filteredTrades(list){
+  const f=S.f,q=f.q.toLowerCase();
+  return list.filter(x=>(!q||(x.email+' '+x.code+' '+x.name+' '+x.note).toLowerCase().includes(q))&&(!f.from||x.date>=f.from)&&(!f.to||x.date<=f.to)&&(!f.type||x.type===f.type));
+}
+function vTrades(list){
+  const f=S.f,rows=filteredTrades(list),amt=rows.reduce((a,x)=>a+(x.type==='BUY'?1:-1)*x.amount,0);
+  return '<div class="card"><div class="filters"><div><label>'+t('search')+'</label><input data-f="q" value="'+esc(f.q)+'"></div><div><label>'+t('from')+'</label><input type="date" data-f="from" value="'+esc(f.from)+'"></div><div><label>'+t('to')+'</label><input type="date" data-f="to" value="'+esc(f.to)+'"></div>'+
+   '<div><label>'+t('type')+'</label><select data-f="type"><option value="">'+t('all')+'</option><option value="BUY"'+(f.type==='BUY'?' selected':'')+'>'+t('buy')+'</option><option value="SELL"'+(f.type==='SELL'?' selected':'')+'>'+t('sell')+'</option></select></div>'+
+   '<div><button class="btn ghost" id="csv" style="width:100%">'+t('csv')+'</button></div></div>'+
+   '<div class="mute" id="tcount">'+int(rows.length)+' '+t('rows')+'</div></div>'+
+   '<div class="card"><div class="scroll" id="tbody">'+tradeTable(rows,true)+'</div></div>';
+}
+function tradeTable(rows,withUser){
+  return '<table><thead><tr><th>'+t('date')+'</th>'+(withUser?'<th>'+t('user')+'</th>':'')+'<th>'+t('stock')+'</th><th>'+t('type')+'</th><th class="n">'+t('qty')+'</th><th class="n">'+t('price')+'</th><th class="n">'+t('amount')+'</th><th class="n">'+t('fee')+'</th><th>'+t('note')+'</th>'+(withUser?'<th>'+t('entered')+'</th>':'')+'</tr></thead><tbody>'+
+   rows.map(x=>'<tr><td>'+esc(x.date)+'</td>'+(withUser?'<td>'+esc(x.email)+'</td>':'')+'<td><b>'+esc(x.code)+'</b> '+esc(x.name||'')+'</td><td>'+tag(x.type,t(x.type==='BUY'?'buy':'sell'))+'</td><td class="n">'+int(x.qty)+'</td><td class="n">'+px(x.price)+'</td><td class="n">'+money(x.amount!=null?x.amount:x.price*x.qty)+'</td><td class="n">'+(+x.fee?(+x.fee).toFixed(2):'')+'</td><td>'+esc(x.note)+'</td>'+(withUser?'<td class="mute">'+esc(x.created)+'</td>':'')+'</tr>').join('')+'</tbody></table>';
+}
+function downloadCsv(){
+  const rows=filteredTrades(S.cache.trades);
+  const head=['date','email','code','name','type','qty','price','amount','fee','note','entered'];
+  const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  const csv='﻿'+head.join(',')+'\n'+rows.map(x=>[x.date,x.email,x.code,x.name,x.type,x.qty,x.price,x.amount,x.fee,x.note,x.created].map(q).join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='trades-'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();a.remove();
+}
+
+function vStocks(d){
+  const q=S.dq.toUpperCase(),divs=d.dividends.filter(x=>!q||x.code.includes(q));
+  const names={};d.stocks.forEach(s=>names[s.code]=s.name);
+  let h='<div class="card"><h3>'+t('stocks')+' ('+d.stocks.length+')<button class="btn" id="rAll">'+t('refreshAll')+'</button></h3><div class="scroll" style="max-height:380px"><table><thead><tr><th>'+t('code')+'</th><th>'+t('name')+'</th><th class="n">'+t('price')+'</th><th>'+t('priceDate')+'</th><th>'+t('updated')+'</th></tr></thead><tbody>'+
+    d.stocks.map(s=>'<tr><td><b>'+esc(s.code)+'</b></td><td>'+esc(s.name)+'</td><td class="n">'+px(s.price)+'</td><td>'+esc(s.priceDate||'—')+'</td><td class="mute">'+esc(s.updated||'—')+'</td></tr>').join('')+'</tbody></table></div></div>';
+  h+='<div class="card"><h3>'+t('divForm')+'</h3><div class="mute">'+t('divHelp')+'</div><div class="filters" style="margin-top:6px"><div><label>'+t('code')+'</label><input id="dCode" placeholder="1155"></div><div><label>'+t('exDate')+'</label><input id="dEx" type="date"></div><div><label>'+t('dps')+'</label><input id="dDps" type="number" step="0.0001" min="0"></div><div><label>'+t('note')+'</label><input id="dNote"></div><div><button class="btn" id="dSave" style="width:100%">'+t('save')+'</button></div></div><div class="err" id="dErr"></div></div>';
+  h+='<div class="card"><h3>'+t('dividends')+' ('+divs.length+')<input id="dq" style="max-width:220px" placeholder="'+esc(t('filterCode'))+'" value="'+esc(S.dq)+'"></h3><div class="scroll" style="max-height:520px"><table><thead><tr><th>'+t('exDate')+'</th><th>'+t('stock')+'</th><th class="n">'+t('dps')+'</th><th>'+t('source')+'</th><th>'+t('note')+'</th><th></th></tr></thead><tbody>'+
+    divs.slice(0,1500).map((x,i)=>'<tr><td>'+esc(x.exDate)+'</td><td><b>'+esc(x.code)+'</b> '+esc(names[x.code]||'')+'</td><td class="n">'+(+x.dps).toFixed(4)+'</td><td>'+(x.status==='ignored'?tag('ignored',t('ignored')):tag(x.source,t(x.source==='manual'?'manual':'auto')))+'</td><td>'+esc(x.note)+'</td><td><div class="row">'+
+      '<button class="btn ghost sm" data-dedit="'+i+'">'+t('edit')+'</button>'+(x.status==='ignored'?'<button class="btn ghost sm" data-dst="active" data-di="'+i+'">'+t('restore')+'</button>':'<button class="btn red sm" data-dst="ignored" data-di="'+i+'">'+t('ignore')+'</button>')+'</div></td></tr>').join('')+'</tbody></table></div></div>';
+  S.divView=divs;
+  return h;
+}
+
+const planLabel=p=>t(p==='month'?'pMonth':p==='year'?'pYear':'pManual');
+const planCell=x=>esc(planLabel(x.plan))+(x.note==='stripe'?' '+tag('stripe','Stripe'):'');
+const stLabel=s=>t({pending:'stPending',active:'stActive',rejected:'stRejected',revoked:'stRevoked',checkout:'stCheckout',expired:'stExpired'}[s]||'stPending');
+function subsFiltered(list){return (list||[]).filter(x=>!S.sf||x.status===S.sf)}
+function subsTable(list){
+  const rows=subsFiltered(list);
+  if(!rows.length)return '<div class="mute" style="padding:10px 0">'+t('noRecords')+'</div>';
+  return '<table><thead><tr><th>'+t('email')+'</th><th>'+t('plan')+'</th><th class="n">'+t('amount')+'</th><th>'+t('ref')+'</th><th>'+t('status')+'</th><th>'+t('startDate')+'</th><th>'+t('endDate')+'</th><th>'+t('note')+'</th><th>'+t('submitted')+'</th><th></th></tr></thead><tbody>'+
+   rows.map(x=>'<tr><td><b>'+esc(x.email)+'</b></td><td>'+planCell(x)+'</td><td class="n">'+(x.amount===''||x.amount==null?'—':money(x.amount))+'</td><td>'+esc(x.ref||'')+'</td><td>'+tag(x.status,stLabel(x.status))+'</td><td>'+esc(x.start||'—')+'</td><td>'+esc(x.end||'—')+'</td><td>'+esc(x.note||'')+'</td><td class="mute">'+esc(x.created||'')+'</td><td>'+
+     (x.status==='active'?'<button class="btn red sm" data-revoke="'+esc(x.id)+'">'+t('revoke')+'</button>':'')+'</td></tr>').join('')+'</tbody></table>';
+}
+function vSubs(d){
+  const list=d.list||[],pend=list.filter(x=>x.status==='pending'),prem=d.premiumUsers||[];
+  let h='<div class="card"><h3>'+t('pendingSubs')+' ('+pend.length+')</h3>';
+  h+=pend.length?'<div class="scroll"><table><thead><tr><th>'+t('email')+'</th><th>'+t('plan')+'</th><th class="n">'+t('amount')+'</th><th>'+t('ref')+'</th><th>'+t('submitted')+'</th><th>'+t('note')+'</th><th></th></tr></thead><tbody>'+
+    pend.map(x=>'<tr><td><b>'+esc(x.email)+'</b></td><td>'+planCell(x)+'</td><td class="n">'+(x.amount===''||x.amount==null?'—':money(x.amount))+'</td><td>'+esc(x.ref||'')+'</td><td class="mute">'+esc(x.created||'')+'</td><td><input data-rnote="'+esc(x.id)+'" placeholder="'+esc(t('rejectNote'))+'" style="min-width:150px;min-height:32px;padding:5px 8px;font-size:13px"></td><td><div class="row"><button class="btn sm" data-approve="'+esc(x.id)+'">'+t('approve')+'</button><button class="btn red sm" data-reject="'+esc(x.id)+'">'+t('reject')+'</button></div></td></tr>').join('')+'</tbody></table></div>':'<div class="mute">'+t('noRecords')+'</div>';
+  h+='</div>';
+  h+='<div class="cols"><div class="card"><h3>'+t('grantForm')+'</h3><div class="filters"><div><label>'+t('email')+'</label><input id="gEmail" type="email" autocomplete="off"></div><div><label>'+t('months')+'</label><input id="gMonths" type="number" min="1" max="120" step="1" value="1"></div><div><label>'+t('note')+'</label><input id="gNote" maxlength="80"></div><div><button class="btn" id="gSave" style="width:100%">'+t('grantBtn')+'</button></div></div><div class="err" id="gErr"></div></div>'+
+    '<div class="card"><h3>'+t('premiumNow')+' ('+prem.length+')</h3><div class="list">'+(prem.length?prem.map(u=>'<div><span>'+esc(u.email)+'</span><span class="mute">'+t('endDate')+' '+esc(u.end||'—')+'</span></div>').join(''):'<div class="mute">'+t('noRecords')+'</div>')+'</div></div></div>';
+  h+='<div class="card"><h3>'+t('allSubs')+' ('+list.length+')<select id="sfSel" data-sf="1" style="max-width:180px"><option value="">'+t('all')+'</option>'+['pending','checkout','active','rejected','revoked','expired'].map(s=>'<option value="'+s+'"'+(S.sf===s?' selected':'')+'>'+esc(stLabel(s))+'</option>').join('')+'</select></h3><div class="scroll" id="sbody">'+subsTable(list)+'</div></div>';
+  return h;
+}
+function paperRows(paper){
+  if(!paper||!paper.length)return '<div class="mute">'+t('noPaper')+'</div>';
+  return '<div class="scroll"><table><thead><tr><th>'+t('name')+'</th><th class="n">'+t('equity')+'</th><th class="n">'+t('retPct')+'</th></tr></thead><tbody>'+
+    paper.map(p=>{const r=Number(p.returnPct)||0;return '<tr><td>'+esc(p.name)+'</td><td class="n">'+money(p.equity)+'</td><td class="n '+cls(r)+'">'+(r>0?'+':'')+(r*100).toFixed(2)+'%</td></tr>'}).join('')+'</tbody></table></div>';
+}
+async function armed(b,key,fn){
+  if(S.arm!==key){S.arm=key;b.classList.add('arm');b.dataset.lbl=b.textContent;b.textContent=t('confirmAgain');clearTimeout(armed.h);armed.h=setTimeout(()=>{if(S.arm===key){S.arm='';if(b.isConnected!==false){b.classList.remove('arm');b.textContent=b.dataset.lbl}}},4000);return}
+  S.arm='';clearTimeout(armed.h);b.disabled=true;
+  try{await fn();toast(t('saved'));go('subs')}catch(er){toast(errMsg(er));b.disabled=false;b.classList.remove('arm');b.textContent=b.dataset.lbl||b.textContent}
+}
+
+function fld(id,label,v,extra){return '<label>'+label+'</label><input id="'+id+'" value="'+esc(v==null?'':v)+'"'+(extra||'')+'>'}
+function numFld(id,label,v){return fld(id,label,v,' type="number" min="0" step="any" inputmode="decimal"')}
+function vSettings(d){
+  return '<div class="card" style="max-width:560px"><h3>'+t('settings')+'</h3><label>'+t('siteName')+'</label><input id="sName" value="'+esc(d.site_name)+'">'+fld('sSiteUrl',t('siteUrl'),d.site_url,' type="url" placeholder="https://"')+
+   '<label style="display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink);margin-top:14px"><input id="sVer" type="checkbox" style="width:20px;min-height:20px"'+(d.require_verify?' checked':'')+'> '+t('reqVerify')+'</label>'+
+   '<div class="mute" style="margin-top:6px">'+t('mailQuota')+'：'+int(d.mailQuota)+'</div>'+
+   '<h3 style="margin-top:18px">'+t('moomooBox')+'</h3>'+fld('sMmUrl',t('moomooUrl'),d.moomoo_url,' type="url" placeholder="https://"')+fld('sMmText',t('moomooText'),d.moomoo_text)+
+   '<h3 style="margin-top:18px">'+t('pricing')+'</h3>'+numFld('sPriceM',t('priceMonth'),d.price_month)+numFld('sPriceY',t('priceYear'),d.price_year)+
+   '<label>'+t('payInfo')+'</label><textarea id="sPayInfo" rows="4" maxlength="500">'+esc(d.pay_info)+'</textarea>'+
+   '<h3 style="margin-top:18px">'+t('paperBox')+'</h3>'+numFld('sCash0',t('paperCash0'),d.paper_cash0)+numFld('sBrokPct',t('paperBrokPct'),d.paper_brokerage_pct)+numFld('sBrokMin',t('paperBrokMin'),d.paper_brokerage_min)+numFld('sStamp',t('paperStampPct'),d.paper_stamp_pct)+numFld('sClear',t('paperClearPct'),d.paper_clearing_pct)+
+   '<h3 style="margin-top:18px">'+t('stripeBox')+(d.stripe_mode?' '+tag(d.stripe_mode==='live'?'SELL':'manual',t(d.stripe_mode==='live'?'modeLive':'modeTest')):'')+'</h3>'+
+   '<label style="display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink)"><input id="sStOn" type="checkbox" style="width:20px;min-height:20px"'+(d.stripe_enabled?' checked':'')+'> '+t('stripeOn')+'</label>'+
+   '<label>'+t('stripeKey')+'</label><input id="sStKey" type="password" autocomplete="new-password" spellcheck="false" placeholder="'+esc(d.stripe_key_masked||t('keyNone'))+'">'+
+   '<div class="row" style="margin-top:8px"><button type="button" class="btn red sm" id="sStClear"'+(d.stripe_key_masked?'':' disabled')+'>'+t('clearKey')+'</button><button type="button" class="btn ghost sm" id="sStSync">'+t('syncNow')+'</button></div>'+
+   '<div class="mute" style="margin-top:6px">'+t('stripeNote')+'</div>'+
+   '<div class="err" id="sSErr"></div><div style="margin-top:12px"><button class="btn" id="sSave">'+t('save')+'</button></div></div>'+
+   '<div class="card" style="max-width:560px"><h3>'+t('changeAdminPw')+'</h3><label>'+t('newPw')+'</label><input id="sPw" type="password" autocomplete="new-password" minlength="8"><div class="err" id="sErr"></div><button class="btn" id="sPwSave">'+t('save')+'</button></div>'+
+   '<div class="card" style="max-width:560px"><a href="'+esc(d.sheetUrl)+'" target="_blank" rel="noopener">'+t('openSheet')+' ↗</a></div>';
+}
+function collectSettings(){
+  const v=id=>$(id).value,s={site_name:v('sName'),require_verify:$('sVer').checked,moomoo_url:v('sMmUrl').trim(),moomoo_text:v('sMmText'),pay_info:v('sPayInfo'),site_url:v('sSiteUrl').trim(),
+    price_month:v('sPriceM'),price_year:v('sPriceY'),paper_cash0:v('sCash0'),paper_brokerage_pct:v('sBrokPct'),paper_brokerage_min:v('sBrokMin'),paper_stamp_pct:v('sStamp'),paper_clearing_pct:v('sClear')};
+  ['price_month','price_year','paper_cash0','paper_brokerage_pct','paper_brokerage_min','paper_stamp_pct','paper_clearing_pct'].forEach(k=>{const n=Number(String(s[k]).trim());if(String(s[k]).trim()===''||!isFinite(n)||n<0)throw {err:'bad_input'};s[k]=n});
+  if(s.site_url&&!/^https:\/\//i.test(s.site_url))throw {err:'bad_url'};
+  if(s.moomoo_url&&!/^https:\/\//i.test(s.moomoo_url))throw {err:'bad_url'};
+  if(s.pay_info.length>500)throw {err:'bad_input'};
+  s.stripe_enabled=$('sStOn').checked;
+  const sk=$('sStKey').value.trim();if(sk)s.stripe_key=sk;
+  return s;
+}
+
+async function userDetail(id){
+  $('sheet').innerHTML='<div class="loading">…</div>';$('modal').classList.remove('hidden');
+  try{
+    $('sheet').innerHTML=userDetailHtml(await call('userDetail',{userId:id}));
+  }catch(e){$('sheet').innerHTML='<div class="card err">'+esc(errMsg(e))+'</div>'}
+}
+function userDetailHtml(d){
+    const s=d.summary,pl=d.plan||{};
+    return '<div class="card"><h3>'+esc(d.user.email)+'<button class="btn ghost sm" id="mClose">'+t('close')+'</button></h3><div class="mute">'+t('created')+' '+esc(d.user.created)+' · '+t('lastLogin')+' '+esc(d.user.lastLogin||'—')+'</div><div class="mute" style="margin-top:4px">'+t('memberUntil')+'：'+(pl.premium?'<b>'+esc(pl.end||'—')+'</b>':esc(t('notMember')))+'</div></div>'+
+     '<div class="kpis">'+kpi(t('value'),money(s.value))+kpi(t('cost'),money(s.cost))+kpi(t('pl'),'<span class="'+cls(s.unrealized)+'">'+money(s.unrealized)+'</span>')+kpi(t('realized'),money(s.realized))+kpi(t('divTotal'),money(s.divTotal))+'</div>'+
+     '<div class="card"><h3>'+t('holdings')+'</h3><div class="scroll"><table><thead><tr><th>'+t('stock')+'</th><th class="n">'+t('shares')+'</th><th class="n">'+t('avg')+'</th><th class="n">'+t('price')+'</th><th class="n">'+t('value')+'</th><th class="n">'+t('pl')+'</th><th class="n">'+t('divGot')+'</th></tr></thead><tbody>'+
+     d.holdings.map(h=>'<tr><td><b>'+esc(h.code)+'</b> '+esc(h.name)+'</td><td class="n">'+int(h.shares)+'</td><td class="n">'+px(h.avgCost)+'</td><td class="n">'+px(h.price)+'</td><td class="n">'+money(h.value)+'</td><td class="n '+cls(h.pl)+'">'+(h.pl==null?'—':money(h.pl))+'</td><td class="n">'+money(h.dividends)+'</td></tr>').join('')+'</tbody></table></div></div>'+
+     '<div class="card"><h3>'+t('trades')+' ('+d.trades.length+')</h3><div class="scroll">'+tradeTable(d.trades.slice().sort((a,b)=>a.date<b.date?1:-1).map(x=>Object.assign({name:(d.holdings.concat(d.closed).find(h=>h.code===x.code)||{}).name},x)),false)+'</div></div>'+
+     '<div class="card"><h3>'+t('paperAccs')+'</h3>'+paperRows(d.paper)+'</div>';
+}
+
+/* events */
+$('lForm').addEventListener('submit',async e=>{
+  e.preventDefault();$('lErr').textContent='';
+  try{const r=await call('login',{password:$('lPw').value});S.token=r.token;LS.set('msl_admin',r.token);$('lPw').value='';showApp()}
+  catch(er){$('lErr').textContent=errMsg(er)}
+});
+$('lLang').onclick=$('bLang').onclick=toggleLang;
+$('bOut').onclick=async()=>{try{await call('logout')}catch(e){}S.token=null;LS.set('msl_admin',null);showLogin()};
+$('tabs').addEventListener('click',e=>{const v=e.target.dataset.v;if(v)go(v)});
+$('modal').addEventListener('click',e=>{if(e.target.id==='modal'||e.target.id==='mClose')$('modal').classList.add('hidden')});
+$('view').addEventListener('input',e=>{
+  const el=e.target;
+  if(el.dataset.f){S.f[el.dataset.f]=el.value;const rows=filteredTrades(S.cache.trades);$('tbody').innerHTML=tradeTable(rows,true);$('tcount').textContent=int(rows.length)+' '+t('rows');return}
+  if(el.id==='uq'||el.id==='dq'){S[el.id]=el.value;const p=el.selectionStart;render();const n=$(el.id);n.focus();n.setSelectionRange(p,p)}
+});
+$('view').addEventListener('change',e=>{if(e.target.dataset.f==='type'){S.f.type=e.target.value;render()}
+  if(e.target.dataset.sf){S.sf=e.target.value;$('sbody').innerHTML=subsTable(S.cache.subs.list)}});
+$('view').addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.view)return userDetail(b.dataset.view);
+  if(b.dataset.st){b.disabled=true;try{await call('setUserStatus',{userId:b.dataset.id,status:b.dataset.st});toast(t('saved'));go('users')}catch(er){toast(errMsg(er));b.disabled=false}return}
+  if(b.dataset.approve){b.disabled=true;try{await call('approveSub',{id:b.dataset.approve});toast(t('saved'));go('subs')}catch(er){toast(errMsg(er));b.disabled=false}return}
+  if(b.dataset.reject){const id=b.dataset.reject,n=document.querySelector('[data-rnote="'+id+'"]');return armed(b,'rej:'+id,()=>call('rejectSub',{id,note:n?n.value:''}))}
+  if(b.dataset.revoke){const id=b.dataset.revoke;return armed(b,'rev:'+id,()=>call('revokeSub',{id}))}
+  if(b.id==='gSave'){$('gErr').textContent='';const em=$('gEmail').value.trim(),mo=parseInt($('gMonths').value,10);if(!em||!(mo>=1&&mo<=120)){$('gErr').textContent=t('e_bad_input');return}
+    b.disabled=true;try{await call('grantSub',{email:em,months:mo,note:$('gNote').value});toast(t('saved'));go('subs')}catch(er){$('gErr').textContent=errMsg(er);b.disabled=false}return}
+  if(b.id==='csv')return downloadCsv();
+  if(b.id==='rAll'){b.disabled=true;b.textContent=t('refreshing');try{const r=await call('refreshAll');toast(r.refreshed+' / '+r.total);go('stocks')}catch(er){toast(errMsg(er));b.disabled=false;b.textContent=t('refreshAll')}return}
+  if(b.dataset.dedit!=null){const x=S.divView[+b.dataset.dedit];$('dCode').value=x.code;$('dEx').value=x.exDate;$('dDps').value=x.dps;$('dNote').value=x.note||'';$('dCode').scrollIntoView({behavior:'smooth',block:'center'});return}
+  if(b.dataset.dst){const x=S.divView[+b.dataset.di];b.disabled=true;try{await call('saveDividend',{dividend:{code:x.code,exDate:x.exDate,dps:x.dps,note:x.note,status:b.dataset.dst}});toast(t('saved'));go('stocks')}catch(er){toast(errMsg(er));b.disabled=false}return}
+  if(b.id==='dSave'){b.disabled=true;$('dErr').textContent='';try{await call('saveDividend',{dividend:{code:$('dCode').value,exDate:$('dEx').value,dps:$('dDps').value,note:$('dNote').value}});toast(t('saved'));go('stocks')}catch(er){$('dErr').textContent=errMsg(er);b.disabled=false}return}
+  if(b.id==='sSave'){$('sSErr').textContent='';let s;try{s=collectSettings()}catch(er){$('sSErr').textContent=errMsg(er);return}b.disabled=true;try{S.cache.settings=await call('saveSettings',{settings:s});toast(t('saved'));render()}catch(er){$('sSErr').textContent=errMsg(er);b.disabled=false}return}
+  if(b.id==='sStClear'){
+    if(S.arm!=='clrkey'){S.arm='clrkey';b.classList.add('arm');b.dataset.lbl=b.textContent;b.textContent=t('confirmAgain');clearTimeout(armed.h);armed.h=setTimeout(()=>{if(S.arm==='clrkey'){S.arm='';b.classList.remove('arm');b.textContent=b.dataset.lbl}},4000);return}
+    S.arm='';clearTimeout(armed.h);b.disabled=true;
+    try{S.cache.settings=await call('saveSettings',{settings:{stripe_key_clear:true}});toast(t('saved'));render()}catch(er){toast(errMsg(er));b.disabled=false;b.textContent=b.dataset.lbl||b.textContent}return}
+  if(b.id==='sStSync'){b.disabled=true;try{const r=await call('stripeSyncNow');toast(t('syncDone')+(r.checked|0)+' / '+(r.activated|0))}catch(er){toast(errMsg(er))}b.disabled=false;return}
+  if(b.id==='sPwSave'){$('sErr').textContent='';try{await call('changeAdminPassword',{password:$('sPw').value});$('sPw').value='';toast(t('saved'))}catch(er){$('sErr').textContent=errMsg(er)}return}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('modal').classList.add('hidden')});
+
+initSite(' · Admin');
+applyLang();
+if(S.token)showApp();else showLogin();
+}
+</script>
+</body>
+</html>
