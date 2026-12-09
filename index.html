@@ -84,7 +84,7 @@ th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:
 .tag.BUY{background:var(--brand2);color:var(--brand)}.tag.SELL{background:#fde8e8;color:var(--down)}
 @media(prefers-color-scheme:dark){.tag.SELL{background:#3a1f1f}}
 .kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px;font-size:12.5px;color:var(--mute)}
-.kv b{display:block;color:var(--ink);font-size:14px;white-space:nowrap}
+.kv b{display:block;color:var(--ink);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kv b .s{display:block;font-size:12px;font-weight:500;color:var(--mute)}
 .hold{padding:13px 0;border-bottom:1px solid var(--line)}.hold:last-child{border:0}.hold .item{padding:0;border:0}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
 .chip{flex:none;padding:7px 12px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:600}
@@ -216,7 +216,7 @@ const DICT = {
   quoting:'查询现价…',quotePrice:'现价',quoteDate:'日期',estFee:'预计手续费',totalBuy:'合计（买入需付）',totalSell:'合计（卖出可得）',availCash:'可用现金',heldNow:'目前持有',sharesU:'股',ordered:'模拟下单成功',pickStock:'请先选择股票',
   lbTitle:'排行榜',lbNote:'只显示回报率，不公开持股；不是投资建议。',myRank:'我的名次',lbEmpty:'暂无排行数据',lbTotal:'参与账户',
   paperNote:'模拟交易以 Yahoo Finance 最新收盘／延迟价成交；股息在除权日记入现金，按除权日前一天持股计算，税前；手续费为估算。现金 = 初始资金 − 买入 + 卖出 + 股息。',
-  moomooBtn:'用真钱开户 →',moomooFine:'推荐连结：你经此连结开户，本站可能获得奖励。投资有风险，本站不提供投资建议。',
+  moomooBtn:'用真钱开户 →',payDefault:'请转账到：（银行／TNG 资料，由管理员在后台填写），备注写你的注册电邮',moomooFine:'推荐连结：你经此连结开户，本站可能获得奖励。投资有风险，本站不提供投资建议。',
   memberUntil:'会员有效至',memberOn:'已开通：最多 5 个模拟账户、导出 Excel 报表、除权日电邮提醒',planMonth:'月费',planYear:'年费',perMonth:'/ 月',perYear:'/ 年',savePct:'省',
   featTitle:'功能对照',featFree:'免费',featPaid:'付费',f1:'记账与历年股息',f2:'1 个模拟账户',f3:'最多 5 个模拟账户',f4:'导出 Excel 报表',f5:'除权日电邮提醒',f6:'排行榜',
   payTitle:'付款与升级',payStep:'先按下方资料付款，再选择方案、填写付款参考号并提交，管理员审核后开通。',choosePlan:'选择方案',refLabel:'付款参考号（转账单号或备注，必填）',submitUp:'提交付款',upSent:'已提交，等待审核',myReqs:'申请记录',noReqs:'还没有申请记录',
@@ -283,7 +283,7 @@ const DICT = {
   quoting:'Getting price…',quotePrice:'Price',quoteDate:'Date',estFee:'Est. fees',totalBuy:'Total (to pay)',totalSell:'Total (to receive)',availCash:'Available cash',heldNow:'Currently held',sharesU:'shares',ordered:'Paper order filled',pickStock:'Pick a stock first',
   lbTitle:'Leaderboard',lbNote:'Only returns are shown; holdings are not disclosed. Not investment advice.',myRank:'My rank',lbEmpty:'No ranking yet',lbTotal:'Accounts ranked',
   paperNote:'Paper trades fill at the latest Yahoo Finance close / delayed price. Dividends are credited to cash on the ex-date, based on shares held the day before, gross. Fees are estimates. Cash = starting cash − buys + sells + dividends.',
-  moomooBtn:'Open a real account →',moomooFine:'Referral link: you may earn the site a reward if you open an account through it. Investing involves risk; this site gives no investment advice.',
+  moomooBtn:'Open a real account →',payDefault:'Transfer to: (bank / TNG details, to be filled in by the administrator). Put your registered email in the transfer reference.',moomooFine:'Referral link: you may earn the site a reward if you open an account through it. Investing involves risk; this site gives no investment advice.',
   memberUntil:'Member until',memberOn:'Active: up to 5 paper accounts, Excel report export, ex-date email reminders',planMonth:'Monthly',planYear:'Yearly',perMonth:'/ month',perYear:'/ year',savePct:'Save',
   featTitle:'Free vs paid',featFree:'Free',featPaid:'Paid',f1:'Trade log & yearly dividends',f2:'1 paper account',f3:'Up to 5 paper accounts',f4:'Export Excel report',f5:'Ex-date email reminders',f6:'Leaderboard',
   payTitle:'Pay & upgrade',payStep:'Pay using the details below, then choose a plan, enter your payment reference and submit. An administrator will activate it.',choosePlan:'Choose a plan',refLabel:'Payment reference (transfer ID or note, required)',submitUp:'Submit payment',upSent:'Submitted — awaiting review',myReqs:'My requests',noReqs:'No requests yet',
@@ -630,7 +630,7 @@ function moomooCard(m,small){
 function exportBar(){return '<div class="tool"><button class="btn ghost" data-export="1">'+t('exportCsv')+'</button></div>'}
 function afterRender(){
   const el=$('payInfo');
-  if(el){const pd=S.planData||{};el.textContent=(S.lang==='en'&&pd.payInfoEn)||pd.payInfo||''}
+  if(el){const pd=S.planData||{},zh=pd.payInfo||'';el.textContent=S.lang==='en'?(pd.payInfoEn||(/^请转账到：（银行/.test(zh)?t('payDefault'):zh)):zh}
 }
 function drawMenu(){
   const b=$('mRemind');if(b)b.textContent=t(S.remind?'remindOn':'remindOff');
