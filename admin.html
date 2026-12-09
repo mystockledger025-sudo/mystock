@@ -30,10 +30,10 @@ label{display:block;font-size:12.5px;color:var(--mute);margin:10px 0 4px}
 .lcard{width:100%;max-width:360px;background:var(--card);border-radius:16px;box-shadow:var(--sh);padding:24px}
 .head{background:var(--head);color:#fff}
 .headin{max-width:1240px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:10px}
-.headin b{flex:1;font-size:16px}
-.headin button{color:#cfd8d3;padding:6px 10px;border-radius:8px}.headin button:hover{background:rgba(255,255,255,.1)}
+.headin b{flex:1;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.headin button{flex:none;color:#cfd8d3;padding:6px 10px;border-radius:8px}.headin button:hover{background:rgba(255,255,255,.1)}
 .tabs{max-width:1240px;margin:0 auto;padding:0 10px;display:flex;overflow-x:auto}
-.tabs button{padding:10px 14px;color:#9fb0a8;font-weight:600;border-bottom:2px solid transparent;white-space:nowrap}
+.tabs button{flex:none;padding:10px 14px;color:#9fb0a8;font-weight:600;border-bottom:2px solid transparent;white-space:nowrap}
 .tabs button.on{color:#fff;border-color:#e0a93a}
 .wrap{max-width:1240px;margin:0 auto;padding:14px 16px 60px}
 .card{background:var(--card);border-radius:14px;box-shadow:var(--sh);padding:16px;margin-bottom:14px}
@@ -97,6 +97,7 @@ a{color:var(--brand);font-weight:600}
 const GAS=typeof google!=='undefined'&&!!google.script&&!!google.script.run;
 const API_URL=(typeof window!=='undefined'&&window.MSL_API_URL)||'';
 const SRV_SITE='';
+const SRV_SITE_EN='';
 const DICT={
  zh:{admin:'后台',adminPw:'后台密码',login:'登录',logout:'登出',overview:'总览',users:'用户',trades:'交易记录',stocks:'股票与股息',settings:'设置',
   nUsers:'注册用户',nVerified:'已验证',new7:'近 7 天新用户',nTrades:'交易笔数',nStocks:'股票数',top:'热门持股（目前持有）',holders:'持有人数',totalShares:'总股数',totalCost:'总成本',price:'现价',mv:'市值',
@@ -106,7 +107,7 @@ const DICT={
   rows:'笔',csv:'下载 CSV',refreshAll:'立即更新全部股价与股息',refreshing:'更新中…',updated:'更新时间',priceDate:'股价日期',name:'名称',code:'代码',
   dividends:'股息记录',exDate:'除权日',dps:'每股股息 (RM)',source:'来源',auto:'自动',manual:'手动',ignored:'已忽略',ignore:'忽略',restore:'恢复',edit:'修改',save:'保存',
   divForm:'新增 / 修正股息',divHelp:'自动资料来自 Yahoo Finance。资料有误时在这里修正：同一股票同一除权日会覆盖，之后自动更新不会改动手动记录。',
-  siteName:'网站名称',siteUrl:'独立前台网址（https:// 开头，可留空；Stripe 付款后返回此网址）',reqVerify:'注册需要电邮验证码',mailQuota:'今日剩余电邮额度',changeAdminPw:'修改后台密码（至少 8 位）',newPw:'新密码',saved:'已保存',
+  siteName:'网站名称',siteNameEn:'英文网站名称（英文界面显示）',siteUrl:'独立前台网址（https:// 开头，可留空；Stripe 付款后返回此网址）',reqVerify:'注册需要电邮验证码',mailQuota:'今日剩余电邮额度',changeAdminPw:'修改后台密码（至少 8 位）',newPw:'新密码',saved:'已保存',
   close:'关闭',divTotal:'累计股息',value:'市值',shares:'股数',avg:'均价',pl:'盈亏',realized:'已实现',divGot:'已收股息',filterCode:'按代码筛选',
   e_bad_login:'密码不正确',e_too_many:'尝试太多次，请 15 分钟后再试',e_auth:'请重新登录',e_weak_password:'密码至少 8 位',e_bad_input:'资料不完整或格式不对',e_stock_not_found:'找不到股票：',e_network:'网络错误',e_server:'系统错误：',e_not_setup:'请先执行 setup',
   members:'会员',nPremium:'付费会员数',nPending:'待审核付款',nPaperAcc:'模拟账户数',nPaperTr:'模拟交易数',
@@ -127,7 +128,7 @@ const DICT={
   rows:'rows',csv:'Download CSV',refreshAll:'Update all prices & dividends now',refreshing:'Updating…',updated:'Updated',priceDate:'Price date',name:'Name',code:'Code',
   dividends:'Dividend records',exDate:'Ex-date',dps:'DPS (RM)',source:'Source',auto:'Auto',manual:'Manual',ignored:'Ignored',ignore:'Ignore',restore:'Restore',edit:'Edit',save:'Save',
   divForm:'Add / correct a dividend',divHelp:'Auto data comes from Yahoo Finance. Fix wrong records here: the same stock and ex-date is overwritten, and auto updates never change manual records.',
-  siteName:'Site name',siteUrl:'Standalone site URL (starts with https://, optional; Stripe returns here after payment)',reqVerify:'Require email code on sign-up',mailQuota:'Emails left today',changeAdminPw:'Change admin password (min 8)',newPw:'New password',saved:'Saved',
+  siteName:'Site name',siteNameEn:'Site name (English, shown in the English UI)',siteUrl:'Standalone site URL (starts with https://, optional; Stripe returns here after payment)',reqVerify:'Require email code on sign-up',mailQuota:'Emails left today',changeAdminPw:'Change admin password (min 8)',newPw:'New password',saved:'Saved',
   close:'Close',divTotal:'Total dividends',value:'Value',shares:'Shares',avg:'Avg',pl:'P/L',realized:'Realised',divGot:'Dividends',filterCode:'Filter by code',
   e_bad_login:'Wrong password',e_too_many:'Too many attempts, wait 15 minutes',e_auth:'Please log in again',e_weak_password:'Password must be at least 8 characters',e_bad_input:'Missing or invalid input',e_stock_not_found:'Stock not found: ',e_network:'Network error',e_server:'Server error: ',e_not_setup:'Run setup first',
   members:'Members',nPremium:'Premium members',nPending:'Pending payments',nPaperAcc:'Paper accounts',nPaperTr:'Paper trades',
@@ -167,15 +168,18 @@ function call(action,p){
       .then(r=>r.json()).then(r=>({r}),e=>({e})).then(o=>o.e?rej({err:'network',msg:String(o.e)}):done(o.r));
   });
 }
-function setSite(n,sfx){n=String(n||'').trim();if(!n)return;document.querySelectorAll('[data-site]').forEach(el=>{el.textContent=n});document.title=n+(sfx||'')}
+const SITE={zh:'',en:'',sfx:''};
+function paintSite(){const n=S.lang==='en'?(SITE.en||'MyStock Ledger'):(SITE.zh||'马股记账');document.querySelectorAll('[data-site]').forEach(el=>{el.textContent=n});document.title=n+SITE.sfx}
+function setSite(zh,en,sfx){SITE.sfx=sfx||'';SITE.zh=String(zh||'').trim();SITE.en=String(en||'').trim();paintSite()}
 function initSite(sfx){
-  if(SRV_SITE&&SRV_SITE.charAt(0)!=='<'){setSite(SRV_SITE,sfx);return}
+  SITE.sfx=sfx||'';
+  if(SRV_SITE&&SRV_SITE.charAt(0)!=='<'){setSite(SRV_SITE,SRV_SITE_EN&&SRV_SITE_EN.charAt(0)!=='<'?SRV_SITE_EN:'',sfx);return}
   if(!GAS&&API_URL){
     fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'config'}),redirect:'follow'})
-      .then(r=>r.json()).then(r=>{if(r&&r.ok&&r.data)setSite(r.data.siteName,sfx)}).catch(()=>{});
+      .then(r=>r.json()).then(r=>{if(r&&r.ok&&r.data)setSite(r.data.siteName,r.data.siteNameEn,sfx)}).catch(()=>{});
   }
 }
-function applyLang(){document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));$('lLang').textContent=$('bLang').textContent=S.lang==='zh'?'EN':'中';if(!$('app').classList.contains('hidden'))render()}
+function applyLang(){paintSite();document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));$('lLang').textContent=$('bLang').textContent=S.lang==='zh'?'EN':'中';if(!$('app').classList.contains('hidden'))render()}
 function toggleLang(){S.lang=S.lang==='zh'?'en':'zh';try{localStorage.setItem('msl_lang',S.lang)}catch(e){}applyLang()}
 function showLogin(){$('app').classList.add('hidden');$('login').classList.remove('hidden')}
 function showApp(){$('login').classList.add('hidden');$('app').classList.remove('hidden');go(S.tab)}
@@ -284,7 +288,7 @@ async function armed(b,key,fn){
 function fld(id,label,v,extra){return '<label>'+label+'</label><input id="'+id+'" value="'+esc(v==null?'':v)+'"'+(extra||'')+'>'}
 function numFld(id,label,v){return fld(id,label,v,' type="number" min="0" step="any" inputmode="decimal"')}
 function vSettings(d){
-  return '<div class="card" style="max-width:560px"><h3>'+t('settings')+'</h3><label>'+t('siteName')+'</label><input id="sName" value="'+esc(d.site_name)+'">'+fld('sSiteUrl',t('siteUrl'),d.site_url,' type="url" placeholder="https://"')+
+  return '<div class="card" style="max-width:560px"><h3>'+t('settings')+'</h3><label>'+t('siteName')+'</label><input id="sName" value="'+esc(d.site_name)+'" maxlength="40"><label>'+t('siteNameEn')+'</label><input id="sNameEn" value="'+esc(d.site_name_en)+'" maxlength="60">'+fld('sSiteUrl',t('siteUrl'),d.site_url,' type="url" placeholder="https://"')+
    '<label style="display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink);margin-top:14px"><input id="sVer" type="checkbox" style="width:20px;min-height:20px"'+(d.require_verify?' checked':'')+'> '+t('reqVerify')+'</label>'+
    '<div class="mute" style="margin-top:6px">'+t('mailQuota')+'：'+int(d.mailQuota)+'</div>'+
    '<h3 style="margin-top:18px">'+t('moomooBox')+'</h3>'+fld('sMmUrl',t('moomooUrl'),d.moomoo_url,' type="url" placeholder="https://"')+fld('sMmText',t('moomooText'),d.moomoo_text)+
@@ -301,7 +305,7 @@ function vSettings(d){
    '<div class="card" style="max-width:560px"><a href="'+esc(d.sheetUrl)+'" target="_blank" rel="noopener">'+t('openSheet')+' ↗</a></div>';
 }
 function collectSettings(){
-  const v=id=>$(id).value,s={site_name:v('sName'),require_verify:$('sVer').checked,moomoo_url:v('sMmUrl').trim(),moomoo_text:v('sMmText'),pay_info:v('sPayInfo'),site_url:v('sSiteUrl').trim(),
+  const v=id=>$(id).value,s={site_name:v('sName'),site_name_en:v('sNameEn'),require_verify:$('sVer').checked,moomoo_url:v('sMmUrl').trim(),moomoo_text:v('sMmText'),pay_info:v('sPayInfo'),site_url:v('sSiteUrl').trim(),
     price_month:v('sPriceM'),price_year:v('sPriceY'),paper_cash0:v('sCash0'),paper_brokerage_pct:v('sBrokPct'),paper_brokerage_min:v('sBrokMin'),paper_stamp_pct:v('sStamp'),paper_clearing_pct:v('sClear')};
   ['price_month','price_year','paper_cash0','paper_brokerage_pct','paper_brokerage_min','paper_stamp_pct','paper_clearing_pct'].forEach(k=>{const n=Number(String(s[k]).trim());if(String(s[k]).trim()===''||!isFinite(n)||n<0)throw {err:'bad_input'};s[k]=n});
   if(s.site_url&&!/^https:\/\//i.test(s.site_url))throw {err:'bad_url'};

@@ -39,11 +39,11 @@ label{display:block;font-size:13px;color:var(--mute);margin:12px 0 5px}
 /* app */
 .top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 .topin{max-width:760px;margin:0 auto;padding:10px 14px;display:flex;align-items:center;gap:8px}
-.topin .logo{font-size:17px;flex:1}
-.ib{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:var(--mute);font-weight:700;font-size:13px}
+.topin .logo{font-size:17px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ib{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:var(--mute);font-weight:700;font-size:13px}
 .ib:hover{background:var(--brand2)}
 .tabs{max-width:760px;margin:0 auto;padding:0 10px;display:flex;gap:2px;overflow-x:auto}
-.tabs button{padding:10px 12px;font-weight:600;color:var(--mute);border-bottom:2px solid transparent;white-space:nowrap}
+.tabs button{flex:none;padding:10px 12px;font-weight:600;color:var(--mute);border-bottom:2px solid transparent;white-space:nowrap}
 .tabs button.on{color:var(--brand);border-color:var(--brand)}
 .card{background:var(--card);border-radius:16px;box-shadow:var(--sh);padding:16px;margin-top:14px}
 .card h3{margin:0 0 12px;font-size:15px}
@@ -87,7 +87,7 @@ th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:
 .kv b{display:block;color:var(--ink);font-size:14px;white-space:nowrap}
 .hold{padding:13px 0;border-bottom:1px solid var(--line)}.hold:last-child{border:0}.hold .item{padding:0;border:0}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
-.chip{padding:7px 12px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:600}
+.chip{flex:none;padding:7px 12px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:600}
 .chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
 .empty{text-align:center;padding:40px 16px;color:var(--mute)}
 .empty b{display:block;color:var(--ink);font-size:17px;margin-bottom:6px}
@@ -98,7 +98,7 @@ th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:
 @media(min-width:600px){.modal{align-items:center}.sheet{border-radius:20px}}
 .sheet h2{margin:0 0 6px;font-size:18px}
 .seg{display:flex;background:var(--bg);border-radius:12px;padding:4px;gap:4px}
-.seg button{flex:1;padding:10px;border-radius:9px;font-weight:700;color:var(--mute)}
+.seg button{flex:1 0 auto;padding:10px;border-radius:9px;font-weight:700;color:var(--mute)}
 .seg button.on.BUY{background:var(--brand);color:#fff}.seg button.on.SELL{background:var(--down);color:#fff}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 10px}
 .sug{border:1px solid var(--line);border-radius:10px;margin-top:4px;max-height:220px;overflow:auto}
@@ -106,9 +106,9 @@ th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:
 .sug button:hover{background:var(--brand2)}
 .picked{display:flex;justify-content:space-between;align-items:center;background:var(--brand2);border-radius:10px;padding:10px 12px;font-weight:700}
 .total{background:var(--bg);border-radius:10px;padding:10px 12px;margin-top:14px;display:flex;justify-content:space-between;font-weight:700}
-.acts{display:flex;gap:8px;margin-top:16px}.acts .btn{flex:1}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.acts .btn{flex:1 0 auto}
 .hint{font-size:12px;color:var(--mute);margin-top:4px}
-.qbtn{display:flex;gap:6px;margin-top:6px}.qbtn button{flex:1;padding:6px;border:1px solid var(--line);border-radius:8px;font-size:12.5px}
+.qbtn{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.qbtn button{flex:1 0 auto;padding:6px;border:1px solid var(--line);border-radius:8px;font-size:12.5px}
 #toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
 #toast.show{opacity:1}
 .loading{padding:60px 0;text-align:center;color:var(--mute)}
@@ -119,7 +119,7 @@ th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:
 .tabs{scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
 .rows{background:var(--bg);border-radius:10px;padding:8px 12px;margin-top:14px}.rows>div{display:flex;justify-content:space-between;gap:10px;padding:4px 0}.rows .tt{font-weight:700;border-top:1px solid var(--line);margin-top:4px;padding-top:8px}
 .vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.vs .kpi{background:var(--bg);box-shadow:none}
-.btns{display:flex;gap:8px;margin-top:14px}.btns .btn{flex:1}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.btns .btn{flex:1 0 auto}
 .tool{display:flex;justify-content:flex-end;margin-bottom:10px}.tool .btn{padding:8px 14px;min-height:38px;font-size:13.5px}
 .lbrow{display:flex;align-items:center;gap:10px;padding:10px 8px;border-bottom:1px solid var(--line);border-radius:8px}.lbrow:last-child{border:0}
 .lbrow.me{background:var(--brand2)}.lbrow .rk{flex:none;width:28px;font-weight:800;color:var(--mute);text-align:center}.lbrow .main{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -188,6 +188,7 @@ details.alt summary{cursor:pointer;font-weight:700;padding:2px 0}details.alt[ope
 const GAS=typeof google!=='undefined'&&!!google.script&&!!google.script.run;
 const API_URL=(typeof window!=='undefined'&&window.MSL_API_URL)||'';
 const SRV_SITE='';
+const SRV_SITE_EN='';
 const DICT = {
  zh:{tagline:'记录你的马股买卖，自动计算持仓与历年股息',login:'登录',register:'注册',email:'电邮',password:'密码',newPassword:'新密码（至少 6 位）',code:'电邮验证码',
   forgot:'忘记密码？',resend:'重新发送验证码',back:'返回登录',sendCode:'发送验证码',confirm:'确认',verifyTitle:'验证码已发送到',resetTitle:'重设密码',
@@ -216,15 +217,46 @@ const DICT = {
   lbTitle:'排行榜',lbNote:'只显示回报率，不公开持股；不是投资建议。',myRank:'我的名次',lbEmpty:'暂无排行数据',lbTotal:'参与账户',
   paperNote:'模拟交易以 Yahoo Finance 最新收盘／延迟价成交；股息在除权日记入现金，按除权日前一天持股计算，税前；手续费为估算。现金 = 初始资金 − 买入 + 卖出 + 股息。',
   moomooBtn:'用真钱开户 →',moomooFine:'推荐连结：你经此连结开户，本站可能获得奖励。投资有风险，本站不提供投资建议。',
-  memberUntil:'会员有效至',memberOn:'已开通：最多 5 个模拟账户、导出 CSV、除权日电邮提醒',planMonth:'月费',planYear:'年费',perMonth:'/ 月',perYear:'/ 年',savePct:'省',
-  featTitle:'功能对照',featFree:'免费',featPaid:'付费',f1:'记账与历年股息',f2:'1 个模拟账户',f3:'最多 5 个模拟账户',f4:'导出 Excel (CSV)',f5:'除权日电邮提醒',f6:'排行榜',
+  memberUntil:'会员有效至',memberOn:'已开通：最多 5 个模拟账户、导出 Excel 报表、除权日电邮提醒',planMonth:'月费',planYear:'年费',perMonth:'/ 月',perYear:'/ 年',savePct:'省',
+  featTitle:'功能对照',featFree:'免费',featPaid:'付费',f1:'记账与历年股息',f2:'1 个模拟账户',f3:'最多 5 个模拟账户',f4:'导出 Excel 报表',f5:'除权日电邮提醒',f6:'排行榜',
   payTitle:'付款与升级',payStep:'先按下方资料付款，再选择方案、填写付款参考号并提交，管理员审核后开通。',choosePlan:'选择方案',refLabel:'付款参考号（转账单号或备注，必填）',submitUp:'提交付款',upSent:'已提交，等待审核',myReqs:'申请记录',noReqs:'还没有申请记录',
   st_pending:'待审核',st_active:'已开通',st_rejected:'已拒绝',st_revoked:'已撤销',plan_month:'月费',plan_year:'年费',plan_manual:'手动开通',until:'到期',
-  exportCsv:'导出 CSV',exportNeedPrem:'导出是会员功能，请先升级',exported:'已导出',remindOn:'除权日提醒：开',remindOff:'除权日提醒：关',remindNeedPrem:'除权日提醒是会员功能，请先升级',
-  h_date:'日期',h_code:'代码',h_name:'名称',h_type:'类型',h_price:'价格',h_qty:'数量',h_fee:'手续费',h_note:'备注',h_exDate:'除权日',h_dps:'每股股息',h_shares:'股数',h_amount:'金额',h_account:'账户',h_section:'表',
+  exportCsv:'导出 Excel 报表',exportNeedPrem:'导出是会员功能，请先升级',exported:'已导出',remindOn:'除权日提醒：开',remindOff:'除权日提醒：关',remindNeedPrem:'除权日提醒是会员功能，请先升级',
   e_no_price:'暂时没有这只股票的价格',e_bad_lot:'数量必须是 100 股（1 手）的倍数',e_no_cash:'模拟现金不足',e_need_premium:'这是会员功能，请先升级',e_pending_exists:'你已有一笔待审核的付款',csvFallback:'已开始下载。如果没有出现文件，请点下面的框，全选（Ctrl+A）复制，贴到 Excel。',e_bad_input:'输入不正确',e_bad_ref:'请填写付款参考号（80 字以内）',
   stPay:'用卡／FPX 付款',stPayNote:'付款完成后会自动返回本站并开通会员',stGo:'前往 Stripe 安全付款 →',stWait:'正在建立付款…',altBank:'或：银行转账（人工审核）',payConfirming:'正在确认付款…',payOk:'付款成功，会员已开通至 ',st_checkout:'等待付款',st_expired:'已过期',
-  e_stripe_off:'目前未开放线上付款',e_stripe_error:'付款系统错误：',e_not_paid:'付款尚未完成'},
+  e_stripe_off:'目前未开放线上付款',e_stripe_error:'付款系统错误：',e_not_paid:'付款尚未完成',
+  rpTitle:'投资报表',rpEmail:'用户电邮',rpGenerated:'产生时间',
+  rpPriceDate:'股价日期',rpOverview:'总览',rpMV:'总市值',
+  rpCost:'持仓成本',rpUnreal:'未实现盈亏',rpUnrealPct:'未实现%',
+  rpRealTot:'累计已实现盈亏',rpDivTot:'累计股息',rpTotRet:'含股息总回报',
+  rpDivYear:'今年股息',rpDiv12:'近 12 个月股息',rpYoc:'股息率（按成本）',
+  rpYearly:'年度汇总',rpYear:'年份',rpDivs:'股息',
+  rpDivCnt:'派息次数',rpReal:'已实现盈亏',rpSumDR:'合计（股息+已实现）',
+  rpBuyAmt:'买入金额',rpSellAmt:'卖出金额',rpFees:'手续费',
+  rpTotalRow:'合计',rpTax:'报税提示',rpYearDiv:'全年股息',
+  rpOver:'是否超过 RM100,000',rpYes:'是',rpNo:'否',
+  rpExcess:'超出部分',rpNoteA:'马来西亚单层股息制：一般个人股息免税；自 2025 课税年起，个人全年股息超过 RM100,000，超出部分的应课税股息收入课 2%（按 LHDN 规定公式计算）。',rpNoteB:'本表股息按「除权日」归年并以税前金额计算；报税以实际派发日与券商／公司股息单（dividend voucher）为准。REIT 派息适用不同的预扣税规定，请另行核对。',
+  rpNoteC:'本报表仅供记录与参考，不构成税务或投资建议。',rpCode:'代码',rpName:'名称',
+  rpDivAmt:'股息金额 (RM)',rpSubtotal:'小计',rpGrand:'总计',
+  rpExDate:'除权日',rpDps:'每股股息',rpShares:'持股数',
+  rpAmount:'金额',rpSource:'来源',rpAuto:'自动',
+  rpManual:'手动',rpSellDate:'卖出日',rpQty:'数量',
+  rpSellPx:'卖出价',rpProceeds:'卖出所得（扣费）',rpFee:'手续费',
+  rpAvgCost:'平均成本',rpBasis:'成本',rpRealPct:'报酬率',
+  rpStatus:'状态',rpHolding:'持有中',rpClosed:'已清仓',
+  rpHeldSh:'持股',rpPrice:'现价',rpValue:'市值',
+  rpTotProfit:'总获利',rpTotRetPct:'总报酬率',rpFeeTot:'手续费合计',
+  rpFirst:'首次买入日',rpLots:'手数',rpWeight:'占比%',
+  rpDate:'日期',rpType:'类型',rpBuy:'买入',
+  rpSell:'卖出',rpTrdPx:'价格',rpTrdAmt:'成交金额',
+  rpNet:'净额',rpNote:'备注',rpPaperNote:'模拟交易，非真实资产，不用于报税',
+  rpAccount:'账户',rpCash0:'初始资金',rpCash:'现金',
+  rpEquity:'总资产',rpRetAmt:'报酬',shSummary:'摘要',
+  shTaxDiv:'报税股息（年度）',shDivDetail:'股息明细',shRealized:'已实现盈亏',
+  shByStock:'个股汇总',shHoldings:'目前持仓',shTrades:'交易记录',
+  shPaper:'模拟交易（非真实，不用于报税）',shPaperShort:'模拟交易',xlsxFail:'Excel 组件载入失败，已改为下载 CSV',
+  xlsxBlocked:'无法在此下载 Excel，请改用独立网站下载',ydTitle:'年度股息',ydCount:'次',
+  ydWarn:'超过 RM100,000，留意 2% 股息税'},
  en:{tagline:'Log your Bursa trades — holdings and yearly dividends are calculated for you',login:'Log in',register:'Sign up',email:'Email',password:'Password',newPassword:'New password (min 6)',code:'Email code',
   forgot:'Forgot password?',resend:'Resend code',back:'Back to log in',sendCode:'Send code',confirm:'Confirm',verifyTitle:'Code sent to',resetTitle:'Reset password',
   privacy:'By signing up you agree that the trades you enter are stored by this site and can be viewed by the site administrator.',
@@ -252,15 +284,46 @@ const DICT = {
   lbTitle:'Leaderboard',lbNote:'Only returns are shown; holdings are not disclosed. Not investment advice.',myRank:'My rank',lbEmpty:'No ranking yet',lbTotal:'Accounts ranked',
   paperNote:'Paper trades fill at the latest Yahoo Finance close / delayed price. Dividends are credited to cash on the ex-date, based on shares held the day before, gross. Fees are estimates. Cash = starting cash − buys + sells + dividends.',
   moomooBtn:'Open a real account →',moomooFine:'Referral link: you may earn the site a reward if you open an account through it. Investing involves risk; this site gives no investment advice.',
-  memberUntil:'Member until',memberOn:'Active: up to 5 paper accounts, CSV export, ex-date email reminders',planMonth:'Monthly',planYear:'Yearly',perMonth:'/ month',perYear:'/ year',savePct:'Save',
-  featTitle:'Free vs paid',featFree:'Free',featPaid:'Paid',f1:'Trade log & yearly dividends',f2:'1 paper account',f3:'Up to 5 paper accounts',f4:'Export Excel (CSV)',f5:'Ex-date email reminders',f6:'Leaderboard',
+  memberUntil:'Member until',memberOn:'Active: up to 5 paper accounts, Excel report export, ex-date email reminders',planMonth:'Monthly',planYear:'Yearly',perMonth:'/ month',perYear:'/ year',savePct:'Save',
+  featTitle:'Free vs paid',featFree:'Free',featPaid:'Paid',f1:'Trade log & yearly dividends',f2:'1 paper account',f3:'Up to 5 paper accounts',f4:'Export Excel report',f5:'Ex-date email reminders',f6:'Leaderboard',
   payTitle:'Pay & upgrade',payStep:'Pay using the details below, then choose a plan, enter your payment reference and submit. An administrator will activate it.',choosePlan:'Choose a plan',refLabel:'Payment reference (transfer ID or note, required)',submitUp:'Submit payment',upSent:'Submitted — awaiting review',myReqs:'My requests',noReqs:'No requests yet',
   st_pending:'Pending',st_active:'Active',st_rejected:'Rejected',st_revoked:'Revoked',plan_month:'Monthly',plan_year:'Yearly',plan_manual:'Granted',until:'until',
-  exportCsv:'Export CSV',exportNeedPrem:'Export is a member feature — please upgrade',exported:'Exported',remindOn:'Ex-date reminders: on',remindOff:'Ex-date reminders: off',remindNeedPrem:'Ex-date reminders are a member feature — please upgrade',
-  h_date:'Date',h_code:'Code',h_name:'Name',h_type:'Type',h_price:'Price',h_qty:'Qty',h_fee:'Fees',h_note:'Note',h_exDate:'Ex-date',h_dps:'DPS',h_shares:'Shares',h_amount:'Amount',h_account:'Account',h_section:'Table',
+  exportCsv:'Export Excel report',exportNeedPrem:'Export is a member feature — please upgrade',exported:'Exported',remindOn:'Ex-date reminders: on',remindOff:'Ex-date reminders: off',remindNeedPrem:'Ex-date reminders are a member feature — please upgrade',
   e_no_price:'No price available for this stock yet',e_bad_lot:'Quantity must be a multiple of 100 shares (1 lot)',e_no_cash:'Not enough paper cash',e_need_premium:'This is a member feature — please upgrade',e_pending_exists:'You already have a payment awaiting review',csvFallback:'Download started. If no file appears, tap the box below, select all (Ctrl+A), copy and paste into Excel.',e_bad_input:'Invalid input',e_bad_ref:'Enter a payment reference (max 80 characters)',
   stPay:'Pay by card / FPX',stPayNote:'After payment you will return here and your membership is activated automatically',stGo:'Go to Stripe secure checkout →',stWait:'Creating payment…',altBank:'Or: bank transfer (manual review)',payConfirming:'Confirming payment…',payOk:'Payment received. Membership active until ',st_checkout:'Awaiting payment',st_expired:'Expired',
-  e_stripe_off:'Online payment is not available right now',e_stripe_error:'Payment system error: ',e_not_paid:'Payment not completed yet'}
+  e_stripe_off:'Online payment is not available right now',e_stripe_error:'Payment system error: ',e_not_paid:'Payment not completed yet',
+  rpTitle:'Investment report',rpEmail:'User email',rpGenerated:'Generated',
+  rpPriceDate:'Price date',rpOverview:'Overview',rpMV:'Market value',
+  rpCost:'Cost basis',rpUnreal:'Unrealized P&L',rpUnrealPct:'Unrealized %',
+  rpRealTot:'Realized P&L (all time)',rpDivTot:'Dividends (all time)',rpTotRet:'Total return incl. dividends',
+  rpDivYear:'Dividends this year',rpDiv12:'Dividends, last 12 months',rpYoc:'Dividend yield on cost',
+  rpYearly:'Yearly summary',rpYear:'Year',rpDivs:'Dividends',
+  rpDivCnt:'Payouts',rpReal:'Realized P&L',rpSumDR:'Total (dividends + realized)',
+  rpBuyAmt:'Bought',rpSellAmt:'Sold',rpFees:'Fees',
+  rpTotalRow:'Total',rpTax:'Tax notes',rpYearDiv:'Full-year dividends',
+  rpOver:'Over RM100,000?',rpYes:'Yes',rpNo:'No',
+  rpExcess:'Excess',rpNoteA:'Malaysia single-tier dividend system: dividends are generally tax-exempt for individuals; from year of assessment 2025, an individual whose total dividends in a year exceed RM100,000 is taxed at 2% on the chargeable dividend income above that amount (computed by the LHDN formula).',rpNoteB:'Dividends here are assigned to a year by ex-date and are gross (before tax); for tax filing, rely on the actual payment date and the broker / company dividend voucher. REIT distributions follow different withholding-tax rules; please check separately.',
+  rpNoteC:'This report is for record-keeping and reference only and is not tax or investment advice.',rpCode:'Code',rpName:'Name',
+  rpDivAmt:'Dividend (RM)',rpSubtotal:'Subtotal',rpGrand:'Grand total',
+  rpExDate:'Ex-date',rpDps:'Dividend / share',rpShares:'Shares held',
+  rpAmount:'Amount',rpSource:'Source',rpAuto:'Auto',
+  rpManual:'Manual',rpSellDate:'Sell date',rpQty:'Quantity',
+  rpSellPx:'Sell price',rpProceeds:'Proceeds (net of fee)',rpFee:'Fee',
+  rpAvgCost:'Average cost',rpBasis:'Cost',rpRealPct:'Return %',
+  rpStatus:'Status',rpHolding:'Holding',rpClosed:'Closed',
+  rpHeldSh:'Shares',rpPrice:'Price',rpValue:'Market value',
+  rpTotProfit:'Total profit',rpTotRetPct:'Total return %',rpFeeTot:'Total fees',
+  rpFirst:'First buy',rpLots:'Lots',rpWeight:'Weight %',
+  rpDate:'Date',rpType:'Type',rpBuy:'Buy',
+  rpSell:'Sell',rpTrdPx:'Price',rpTrdAmt:'Trade amount',
+  rpNet:'Net amount',rpNote:'Note',rpPaperNote:'Paper trading: not real assets, not for tax filing',
+  rpAccount:'Account',rpCash0:'Starting cash',rpCash:'Cash',
+  rpEquity:'Equity',rpRetAmt:'Return',shSummary:'Summary',
+  shTaxDiv:'Dividends by Year (tax)',shDivDetail:'Dividend Detail',shRealized:'Realized P&L',
+  shByStock:'By Stock',shHoldings:'Holdings',shTrades:'Trades',
+  shPaper:'Paper Trading (not real, not for tax)',shPaperShort:'Paper Trading',xlsxFail:'Could not load the Excel component; downloading CSV instead',
+  xlsxBlocked:'Excel download is blocked here - please use the standalone website',ydTitle:'Yearly dividends',ydCount:'payouts',
+  ydWarn:'Over RM100,000 - note the 2% dividend tax'}
 };
 const PAL=['#0d5c46','#c08410','#3b74c7','#a8487a','#6b8f25','#8f979a'];
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
@@ -303,14 +366,18 @@ function call(action,payload){
   });
 }
 
-function setSite(n,sfx){n=String(n||'').trim();if(!n)return;document.querySelectorAll('[data-site]').forEach(el=>{el.textContent=n});document.title=n+(sfx||'')}
+const SITE={zh:'',en:'',sfx:''};
+function paintSite(){const n=S.lang==='en'?(SITE.en||'MyStock Ledger'):(SITE.zh||'马股记账');document.querySelectorAll('[data-site]').forEach(el=>{el.textContent=n});document.title=n+SITE.sfx}
+function setSite(zh,en,sfx){SITE.sfx=sfx||'';SITE.zh=String(zh||'').trim();SITE.en=String(en||'').trim();paintSite()}
 function initSite(sfx){
-  if(SRV_SITE&&SRV_SITE.charAt(0)!=='<'){setSite(SRV_SITE,sfx);return}
-  if(!GAS&&API_URL)call('config').then(c=>{if(c)setSite(c.siteName,sfx)}).catch(()=>{});
+  SITE.sfx=sfx||'';
+  if(SRV_SITE&&SRV_SITE.charAt(0)!=='<'){setSite(SRV_SITE,SRV_SITE_EN&&SRV_SITE_EN.charAt(0)!=='<'?SRV_SITE_EN:'',sfx);return}
+  if(!GAS&&API_URL)call('config').then(c=>{if(c)setSite(c.siteName,c.siteNameEn,sfx)}).catch(()=>{});
 }
 
 function applyLang(){
   document.documentElement.lang=S.lang==='zh'?'zh':'en';
+  paintSite();
   document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=t(el.dataset.t)});
   $('aLang').textContent=$('bLang').textContent=S.lang==='zh'?'EN':'中';
   setMode(S.mode,true);
@@ -458,11 +525,22 @@ function vTrades(d){
     '<div class="r"><b>'+money(x.price*x.qty)+'</b><div><button class="link" data-edit="'+esc(x.id)+'">'+t('edit')+'</button></div></div></div>').join('')+'</div>';
 }
 
+const DIV_TAX_LIMIT=100000;
+function yearDivCard(d){
+  const cnt={},tot={};
+  (d.dividends||[]).forEach(x=>{const y=String(x.exDate).slice(0,4);cnt[y]=(cnt[y]||0)+1;tot[y]=(tot[y]||0)+(Number(x.amount)||0)});
+  (d.yearly||[]).forEach(y=>{tot[String(y.year)]=Number(y.total)||0});
+  const ys=Object.keys(cnt).sort().reverse();
+  if(!ys.length)return '';
+  return '<div class="card ydcard"><h3>'+t('ydTitle')+'</h3>'+ys.map(y=>
+    '<div class="item"><div class="main"><div class="t">'+esc(y)+'</div><div class="s">'+cnt[y]+' '+t('ydCount')+(tot[y]>DIV_TAX_LIMIT?' · <span class="down ydwarn">'+t('ydWarn')+'</span>':'')+'</div></div>'+
+    '<div class="r"><b style="color:var(--gold)">'+money(tot[y])+'</b></div></div>').join('')+'</div>';
+}
 function vDividends(d){
   const years=[...new Set(d.dividends.map(x=>x.exDate.slice(0,4)))];
   const sel=S.divYear,list=d.dividends.filter(x=>sel==='all'||x.exDate.startsWith(sel));
   const sum=list.reduce((a,b)=>a+b.amount,0);
-  let h=exportBar()+'<div class="chips"><button class="chip'+(sel==='all'?' on':'')+'" data-y="all">'+t('all')+'</button>'+years.map(y=>'<button class="chip'+(sel===y?' on':'')+'" data-y="'+esc(y)+'">'+esc(y)+'</button>').join('')+'</div>';
+  let h=exportBar()+yearDivCard(d)+'<div class="chips"><button class="chip'+(sel==='all'?' on':'')+'" data-y="all">'+t('all')+'</button>'+years.map(y=>'<button class="chip'+(sel===y?' on':'')+'" data-y="'+esc(y)+'">'+esc(y)+'</button>').join('')+'</div>';
   h+='<div class="kpis" style="grid-template-columns:1fr"><div class="kpi gold"><span>'+(sel==='all'?t('divTotal'):sel+' '+t('dividends'))+'</span><b>'+money(sum)+'</b></div></div>';
   h+='<div class="card">'+(list.length?list.map(x=>
     '<div class="item"><div class="main"><div class="t">'+esc(x.name)+'</div><div class="s">'+esc(x.code)+' · '+t('exDate')+' '+esc(x.exDate)+'</div></div>'+
@@ -635,36 +713,207 @@ function csvCell(v){
   if(typeof v==='string'&&/^[=+\-@\t\r]/.test(s))s="'"+s;
   return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
 }
-function csvTable(rows){
-  const cols=[];rows.forEach(r=>Object.keys(r).forEach(k=>{if(k!=='id'&&k!=='userId'&&k!=='email'&&cols.indexOf(k)<0)cols.push(k)}));
-  const hd=k=>DICT[S.lang]['h_'+k]||k;
-  return [cols.map(k=>csvCell(hd(k))).join(',')].concat(rows.map(r=>cols.map(k=>csvCell(r[k])).join(','))).join('\r\n');
+const XLSX_URL='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+const XF={m:'#,##0.00',p:'0.00%',i:'#,##0',s:'#,##0.00##'};
+const xlc=(v,f)=>v==null?null:{__n:1,v:v,f:f};
+const xr2=n=>Math.round((Number(n)+Number.EPSILON)*100)/100;
+function xlCol(n){let s='';n++;while(n>0){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s}
+function xlName(n){return String(n).replace(/[\\\/?*\[\]:]/g,'').slice(0,31)}
+/* 整理出各工作表：{name, aoa（纯值，数字保持数字）, zs（格式）, w（栏宽）, filter（表头列号）} */
+function reportSheets(x){
+  x=x||{};
+  const meta=x.meta||{},sm=x.summary||{},hold=x.holdings||[],clo=x.closed||[],ev=x.realizedEvents||[],yr=x.yearly||[],dby=x.divByYearStock||[],
+    divs=x.dividends||[],trs=x.trades||[],pap=x.paper||[],ps=x.paperSummary||[];
+  const nm={};hold.concat(clo).forEach(h=>{nm[h.code]=h.name});
+  const M=v=>xlc(v,'m'),P=v=>xlc(v,'p'),I=v=>xlc(v,'i'),D=v=>xlc(v,'s');
+  const out=[];
+  const add=(name,rows,w,filter)=>{
+    const aoa=[],zs={};
+    rows.forEach((r,i)=>aoa.push(r.map((c,j)=>{if(c&&c.__n){zs[i+','+j]=XF[c.f];return c.v}return c})));
+    out.push({name:xlName(name),aoa:aoa,zs:zs,w:w,filter:filter,ncol:Math.max.apply(null,aoa.map(r=>r.length).concat([1]))});
+  };
+  const sub=(y,label)=>'▶ '+(y?y+' ':'')+label;
+  /* 1 摘要 */
+  let R=[];
+  R.push([((S.lang==='en'?(meta.siteNameEn||SITE.en||'MyStock Ledger'):(meta.siteName||SITE.zh||'马股记账'))+' '+t('rpTitle')).trim()]);
+  R.push([t('rpEmail'),meta.email||'']);
+  R.push([t('rpGenerated'),meta.generated||'']);
+  R.push([t('rpPriceDate'),meta.priceDate||'']);
+  R.push([]);
+  R.push([t('rpOverview')]);
+  [['rpMV','value','m'],['rpCost','cost','m'],['rpUnreal','unrealized','m'],['rpUnrealPct','unrealizedPct','p'],['rpRealTot','realized','m'],
+   ['rpDivTot','divTotal','m'],['rpTotRet','totalReturn','m'],['rpDivYear','divThisYear','m'],['rpDiv12','div12m','m'],['rpYoc','yieldOnCost','p']]
+   .forEach(r=>R.push([t(r[0]),xlc(sm[r[1]]==null?0:sm[r[1]],r[2])]));
+  R.push([]);
+  R.push([t('rpYearly')]);
+  R.push([t('rpYear'),t('rpDivs'),t('rpDivCnt'),t('rpReal'),t('rpSumDR'),t('rpBuyAmt'),t('rpSellAmt'),t('rpFees')]);
+  const tt={d:0,c:0,r:0,t:0,b:0,s:0,f:0};
+  yr.forEach(y=>{
+    R.push([String(y.year),M(y.dividends),I(y.dividendCount),M(y.realized),M(y.total),M(y.buyAmount),M(y.sellAmount),M(y.fees)]);
+    tt.d+=y.dividends;tt.c+=y.dividendCount;tt.r+=y.realized;tt.t+=y.total;tt.b+=y.buyAmount;tt.s+=y.sellAmount;tt.f+=y.fees;
+  });
+  R.push([t('rpTotalRow'),M(xr2(tt.d)),I(tt.c),M(xr2(tt.r)),M(xr2(tt.t)),M(xr2(tt.b)),M(xr2(tt.s)),M(xr2(tt.f))]);
+  R.push([]);
+  R.push([t('rpTax')]);
+  R.push([t('rpYear'),t('rpYearDiv'),t('rpOver'),t('rpExcess')]);
+  yr.forEach(y=>R.push([String(y.year),M(y.dividends),t(y.dividends>DIV_TAX_LIMIT?'rpYes':'rpNo'),M(y.dividends>DIV_TAX_LIMIT?xr2(y.dividends-DIV_TAX_LIMIT):0)]));
+  R.push([t('rpNoteA')]);R.push([t('rpNoteB')]);R.push([t('rpNoteC')]);
+  add(t('shSummary'),R,[28,18,18,18,22,16,16,14]);
+  /* 2 报税股息（年度） */
+  R=[[t('rpYear'),t('rpCode'),t('rpName'),t('rpDivCnt'),t('rpDivAmt')]];
+  let cur=null,sc=0,sa=0,gc=0,ga=0;
+  const flush=()=>{if(cur!=null)R.push([sub(cur,t('rpSubtotal')),null,null,I(sc),M(xr2(sa))])};
+  dby.forEach(e=>{
+    if(e.year!==cur){flush();cur=e.year;sc=0;sa=0}
+    R.push([String(e.year),e.code,e.name,I(e.count),M(e.amount)]);
+    sc+=e.count;sa+=e.amount;gc+=e.count;ga+=e.amount;
+  });
+  flush();
+  R.push([sub('',t('rpGrand')),null,null,I(gc),M(xr2(ga))]);
+  add(t('shTaxDiv'),R,[22,10,32,12,18],0);
+  /* 3 股息明细 */
+  R=[[t('rpYear'),t('rpExDate'),t('rpCode'),t('rpName'),t('rpDps'),t('rpShares'),t('rpAmount'),t('rpSource')]];
+  divs.map((d,i)=>({d:d,i:i})).sort((a,b)=>a.d.exDate<b.d.exDate?-1:a.d.exDate>b.d.exDate?1:a.i-b.i).forEach(o=>{
+    const d=o.d;
+    R.push([String(d.exDate).slice(0,4),d.exDate,d.code,d.name,D(d.dps),I(d.shares),M(d.amount),d.source==='manual'?t('rpManual'):d.source==='auto'?t('rpAuto'):(d.source||'')]);
+  });
+  add(t('shDivDetail'),R,[8,12,10,32,14,12,16,10],0);
+  /* 4 已实现盈亏 */
+  R=[[t('rpYear'),t('rpSellDate'),t('rpCode'),t('rpName'),t('rpQty'),t('rpSellPx'),t('rpProceeds'),t('rpFee'),t('rpAvgCost'),t('rpBasis'),t('rpReal'),t('rpRealPct')]];
+  const tot4=(label,a)=>[label,null,null,null,null,null,M(xr2(a.p)),M(xr2(a.f)),null,M(xr2(a.b)),M(xr2(a.r)),a.b>0?P(a.r/a.b):null];
+  let g4={p:0,f:0,b:0,r:0},s4={p:0,f:0,b:0,r:0};cur=null;
+  const flush4=()=>{if(cur!=null)R.push(tot4(sub(cur,t('rpSubtotal')),s4))};
+  ev.forEach(e=>{
+    const y=String(e.year||String(e.date).slice(0,4));
+    if(y!==cur){flush4();cur=y;s4={p:0,f:0,b:0,r:0}}
+    R.push([y,e.date,e.code,e.name,I(e.qty),D(e.price),M(e.proceeds),M(e.fee),D(e.avgCost),M(e.costBasis),M(e.realized),e.realizedPct==null?null:P(e.realizedPct)]);
+    [s4,g4].forEach(a=>{a.p+=e.proceeds;a.f+=e.fee;a.b+=e.costBasis;a.r+=e.realized});
+  });
+  flush4();R.push(tot4(sub('',t('rpGrand')),g4));
+  add(t('shRealized'),R,[22,12,10,32,10,12,18,12,14,16,16,12],0);
+  /* 5 个股汇总 */
+  const inv={},sold={};
+  trs.forEach(r=>{if(r.type==='BUY')inv[r.code]=(inv[r.code]||0)+r.price*r.qty+(Number(r.fee)||0)});
+  ev.forEach(e=>{sold[e.code]=(sold[e.code]||0)+e.costBasis});
+  const stk=hold.map(h=>({h:h,open:true})).concat(clo.map(h=>({h:h,open:false}))).map(o=>{
+    const h=o.h,unreal=o.open&&h.pl!=null?h.pl:0,profit=xr2(unreal+(h.realized||0)+(h.dividends||0));
+    let base=inv[h.code]||0;
+    if(!(base>0))base=(o.open?(h.cost||0):0)+(sold[h.code]||0);
+    return {h:h,open:o.open,unreal:unreal,profit:profit,base:base};
+  }).sort((a,b)=>b.profit-a.profit);
+  R=[[t('rpCode'),t('rpName'),t('rpStatus'),t('rpHeldSh'),t('rpAvgCost'),t('rpCost'),t('rpPrice'),t('rpValue'),t('rpUnreal'),t('rpReal'),t('rpDivTot'),t('rpTotProfit'),t('rpTotRetPct'),t('rpFeeTot'),t('rpFirst')]];
+  const g5={cost:0,value:0,un:0,re:0,dv:0,pr:0,base:0,fee:0};
+  stk.forEach(o=>{
+    const h=o.h;
+    R.push([h.code,h.name,t(o.open?'rpHolding':'rpClosed'),I(o.open?h.shares:0),o.open?D(h.avgCost):null,M(h.cost||0),o.open&&h.price?D(h.price):null,o.open?M(h.value):null,
+      o.open&&h.pl==null?null:M(o.unreal),M(h.realized||0),M(h.dividends||0),M(o.profit),o.base>0?P(o.profit/o.base):null,M(h.fees||0),h.firstDate||null]);
+    g5.cost+=h.cost||0;g5.value+=o.open?(h.value||0):0;g5.un+=o.unreal;g5.re+=h.realized||0;g5.dv+=h.dividends||0;g5.pr+=o.profit;g5.base+=o.base;g5.fee+=h.fees||0;
+  });
+  R.push([sub('',t('rpTotalRow')),null,null,null,null,M(xr2(g5.cost)),null,M(xr2(g5.value)),M(xr2(g5.un)),M(xr2(g5.re)),M(xr2(g5.dv)),M(xr2(g5.pr)),g5.base>0?P(g5.pr/g5.base):null,M(xr2(g5.fee)),null]);
+  add(t('shByStock'),R,[10,32,10,12,14,16,12,16,16,16,16,16,12,14,14],0);
+  /* 6 目前持仓 */
+  R=[[t('rpCode'),t('rpName'),t('rpHeldSh'),t('rpLots'),t('rpAvgCost'),t('rpPrice'),t('rpPriceDate'),t('rpValue'),t('rpBasis'),t('rpUnreal'),t('rpUnrealPct'),t('rpWeight'),t('rpDivTot')]];
+  hold.forEach(h=>R.push([h.code,h.name,I(h.shares),xlc(h.shares/100,h.shares%100===0?'i':'m'),D(h.avgCost),h.price?D(h.price):null,h.priceDate||null,M(h.value),M(h.cost),
+    h.pl==null?null:M(h.pl),h.plPct==null?null:P(h.plPct),P(h.weight||0),M(h.dividends||0)]));
+  add(t('shHoldings'),R,[10,32,12,10,14,12,13,16,16,16,12,10,16],0);
+  /* 7 交易记录 */
+  R=[[t('rpDate'),t('rpCode'),t('rpName'),t('rpType'),t('rpTrdPx'),t('rpQty'),t('rpTrdAmt'),t('rpFee'),t('rpNet'),t('rpNote')]];
+  trs.map((r,i)=>({r:r,i:i})).sort((a,b)=>a.r.date<b.r.date?-1:a.r.date>b.r.date?1:a.i-b.i).forEach(o=>{
+    const r=o.r,amt=r.price*r.qty,fee=Number(r.fee)||0;
+    R.push([r.date,r.code,r.name||nm[r.code]||r.code,t(r.type==='SELL'?'rpSell':'rpBuy'),D(r.price),I(r.qty),M(xr2(amt)),M(xr2(fee)),M(xr2(r.type==='SELL'?amt-fee:-(amt+fee))),r.note||null]);
+  });
+  add(t('shTrades'),R,[12,10,32,10,12,12,16,12,16,28],0);
+  /* 8 模拟交易 */
+  if(pap.some(a=>(a.trades||[]).length)){
+    const full=t('shPaper');
+    R=[[t('rpPaperNote')],[]];
+    if(ps.length){
+      R.push([t('rpAccount'),t('rpCash0'),t('rpCash'),t('rpEquity'),t('rpRetAmt'),t('rpRealPct'),t('rpDivs'),t('rpReal')]);
+      ps.forEach(a=>R.push([a.name,M(a.cash0),M(a.cash),M(a.equity),M(a.returnAmt),P(a.returnPct),M(a.divTotal),M(a.realized)]));
+      R.push([]);
+    }
+    const hdr=R.length;
+    R.push([t('rpAccount'),t('rpDate'),t('rpCode'),t('rpName'),t('rpType'),t('rpTrdPx'),t('rpQty'),t('rpTrdAmt'),t('rpFee')]);
+    pap.forEach(a=>{
+      const an=a.account&&typeof a.account==='object'?(a.account.name||''):(a.account||'');
+      (a.trades||[]).forEach(r=>R.push([an,r.date,r.code,r.name||nm[r.code]||r.code,t(r.type==='SELL'?'rpSell':'rpBuy'),D(r.price),I(r.qty),M(xr2(r.price*r.qty)),M(xr2(Number(r.fee)||0))]));
+    });
+    add(full.length>31?t('shPaperShort'):full,R,[22,16,16,32,10,12,12,16,12],hdr);
+  }
+  return out;
 }
+function buildWorkbook(x,XL){
+  const wb=XL.utils.book_new();
+  reportSheets(x).forEach(sh=>{
+    const ws=XL.utils.aoa_to_sheet(sh.aoa);
+    ws['!cols']=sh.w.map(w=>({wch:w}));
+    Object.keys(sh.zs).forEach(k=>{const p=k.split(',');const a=xlCol(+p[1])+(+p[0]+1);if(ws[a])ws[a].z=sh.zs[k]});
+    if(sh.filter!=null)ws['!autofilter']={ref:xlCol(0)+(sh.filter+1)+':'+xlCol(sh.ncol-1)+sh.aoa.length};
+    XL.utils.book_append_sheet(wb,ws,sh.name);
+  });
+  return wb;
+}
+/* CSV 退路：各表依序，每表前一列表名，表间空一列 */
 function buildCsv(x){
   const out=[];
-  out.push(csvCell(t('trades')));out.push(csvTable(x.trades||[]));out.push('');
-  out.push(csvCell(t('dividends')));out.push(csvTable(x.dividends||[]));
-  (x.paper||[]).forEach(p=>{
-    const nm=p.account&&typeof p.account==='object'?(p.account.name||''):p.account;
-    out.push('');out.push(csvCell(t('tabPaper')+' · '+nm));out.push(csvTable(p.trades||[]));
+  reportSheets(x).forEach((sh,i)=>{
+    if(i)out.push('');
+    out.push(csvCell(sh.name));
+    sh.aoa.forEach(r=>out.push(r.map(csvCell).join(',')));
   });
   return '﻿'+out.join('\r\n')+'\r\n';
 }
-function downloadText(name,text){
-  const blob=new Blob([text],{type:'text/csv;charset=utf-8'});
+let xlsxP=null;
+function loadXlsx(){
+  if(window.XLSX&&window.XLSX.utils)return Promise.resolve(window.XLSX);
+  if(xlsxP)return xlsxP;
+  xlsxP=new Promise((res,rej)=>{
+    let done=false,sc=null;
+    const fail=m=>{if(done)return;done=true;clearTimeout(to);try{sc&&sc.remove&&sc.remove()}catch(e){}rej(new Error(m))};
+    const to=setTimeout(()=>fail('timeout'),10000);
+    try{
+      sc=document.createElement('script');sc.src=XLSX_URL;
+      sc.onload=()=>{if(done)return;if(window.XLSX&&window.XLSX.utils){done=true;clearTimeout(to);res(window.XLSX)}else fail('no XLSX')};
+      sc.onerror=()=>fail('load error');
+      (document.head||document.body||document.documentElement).appendChild(sc);
+    }catch(e){fail(String(e))}
+  });
+  xlsxP.catch(()=>{xlsxP=null});
+  return xlsxP;
+}
+function saveBlob(name,blob){
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
   document.body.appendChild(a);a.click();
   setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
+}
+function writeXlsx(XL,wb,name){
+  try{XL.writeFile(wb,name);return true}catch(e1){
+    try{
+      const buf=XL.write(wb,{bookType:'xlsx',type:'array'});
+      saveBlob(name,new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+      return true;
+    }catch(e2){return false}
+  }
+}
+function downloadText(name,text){
+  saveBlob(name,new Blob([text],{type:'text/csv;charset=utf-8'}));
   $('sheet').innerHTML='<h2>'+t('exported')+'</h2><div class="hint">'+t('csvFallback')+'</div><textarea id="csvBox" readonly style="width:100%;height:180px;margin-top:10px;font:12px monospace;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--card);color:var(--ink)"></textarea><div class="acts"><button class="btn ghost" id="pCancel" type="button">'+t('cancel')+'</button></div>';
-  $('csvBox').value=text.replace(/^\uFEFF/,'');
+  $('csvBox').value=text.replace(/^﻿/,'');
   $('modal').classList.remove('hidden');
 }
-async function exportCsv(btn){
+async function exportReport(btn){
   if(!isPrem()){toast(t('exportNeedPrem'));setTab('premium');return}
   if(btn)btn.disabled=true;
-  try{const x=await call('exportData');downloadText('mystock-ledger-'+today()+'.csv',buildCsv(x));toast(t('exported'))}
-  catch(e){toast(errMsg(e))}finally{if(btn)btn.disabled=false}
+  try{
+    const x=await call('exportData');
+    let XL=null,wb=null;
+    try{XL=await loadXlsx();wb=buildWorkbook(x,XL)}catch(e){XL=null;wb=null}
+    if(!wb){downloadText('mystock-ledger-'+today()+'.csv',buildCsv(x));toast(t('xlsxFail'));return}
+    const fn=(S.lang==='en'?'MyStock-Ledger-Report-':'MyStock-Ledger-报表-')+today()+'.xlsx';
+    toast(t(writeXlsx(XL,wb,fn)?'exported':'xlsxBlocked'));
+  }catch(e){toast(errMsg(e))}finally{if(btn)btn.disabled=false}
 }
+const exportCsv=exportReport;
 
 /* paper */
 async function loadPaper(id){
@@ -826,7 +1075,7 @@ $('bRefresh').onclick=async()=>{const b=$('bRefresh');b.disabled=true;try{const 
 $('view').addEventListener('click',e=>{
   const y=e.target.closest('[data-y]');if(y){S.divYear=y.dataset.y;render();return}
   const ed=e.target.closest('[data-edit]');if(ed){openTrade(S.data.trades.find(x=>x.id===ed.dataset.edit));return}
-  const ex=e.target.closest('[data-export]');if(ex){exportCsv(ex);return}
+  const ex=e.target.closest('[data-export]');if(ex){exportReport(ex);return}
   const pa=e.target.closest('[data-pa]');if(pa){loadPaper(pa.dataset.pa);return}
   if(e.target.closest('[data-pnew]')){newAccount();return}
   const po=e.target.closest('[data-pord]');if(po){openPaperOrder(po.dataset.pord);return}
