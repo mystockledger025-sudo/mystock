@@ -622,14 +622,15 @@ function isPrem(){
   if(S.data&&S.data.plan)return !!S.data.plan.premium;
   return !!(S.paper&&S.paper.plan&&S.paper.plan.premium);
 }
+const acn=n=>{n=String(n==null?'':n);const m=S.lang==='en'&&/^模拟账户\s*(\d+)$/.exec(n);return m?'Paper account '+m[1]:n};
 function moomooCard(m,small){
   if(!m||!m.url||String(m.url).indexOf('https://')!==0)return '';
-  return '<div class="card moo'+(small?' sm':'')+'"><div class="row"><span>'+esc(m.text||'')+'</span><a class="btn" href="'+esc(m.url)+'" target="_blank" rel="noopener sponsored">'+t('moomooBtn')+'</a></div><div class="small">'+t('moomooFine')+'</div></div>';
+  return '<div class="card moo'+(small?' sm':'')+'"><div class="row"><span>'+esc((S.lang==='en'&&m.textEn)||m.text||'')+'</span><a class="btn" href="'+esc(m.url)+'" target="_blank" rel="noopener sponsored">'+t('moomooBtn')+'</a></div><div class="small">'+t('moomooFine')+'</div></div>';
 }
 function exportBar(){return '<div class="tool"><button class="btn ghost" data-export="1">'+t('exportCsv')+'</button></div>'}
 function afterRender(){
   const el=$('payInfo');
-  if(el)el.textContent=(S.planData&&S.planData.payInfo)||'';
+  if(el){const pd=S.planData||{};el.textContent=(S.lang==='en'&&pd.payInfoEn)||pd.payInfo||''}
 }
 function drawMenu(){
   const b=$('mRemind');if(b)b.textContent=t(S.remind?'remindOn':'remindOff');
@@ -829,13 +830,13 @@ function reportSheets(x){
     R=[[t('rpPaperNote')],[]];
     if(ps.length){
       R.push([t('rpAccount'),t('rpCash0'),t('rpCash'),t('rpEquity'),t('rpRetAmt'),t('rpRealPct'),t('rpDivs'),t('rpReal')]);
-      ps.forEach(a=>R.push([a.name,M(a.cash0),M(a.cash),M(a.equity),M(a.returnAmt),P(a.returnPct),M(a.divTotal),M(a.realized)]));
+      ps.forEach(a=>R.push([acn(a.name),M(a.cash0),M(a.cash),M(a.equity),M(a.returnAmt),P(a.returnPct),M(a.divTotal),M(a.realized)]));
       R.push([]);
     }
     const hdr=R.length;
     R.push([t('rpAccount'),t('rpDate'),t('rpCode'),t('rpName'),t('rpType'),t('rpTrdPx'),t('rpQty'),t('rpTrdAmt'),t('rpFee')]);
     pap.forEach(a=>{
-      const an=a.account&&typeof a.account==='object'?(a.account.name||''):(a.account||'');
+      const an=acn(a.account&&typeof a.account==='object'?(a.account.name||''):(a.account||''));
       (a.trades||[]).forEach(r=>R.push([an,r.date,r.code,r.name||nm[r.code]||r.code,t(r.type==='SELL'?'rpSell':'rpBuy'),D(r.price),I(r.qty),M(xr2(r.price*r.qty)),M(xr2(Number(r.fee)||0))]));
     });
     add(full.length>31?t('shPaperShort'):full,R,[22,16,16,32,10,12,12,16,12],hdr);
@@ -932,7 +933,7 @@ function vPaper(p){
   const a=Object.assign({summary:{},holdings:[],closed:[],dividends:[],upcoming:[],yearly:[],today:today()},p.account||{});
   const s=a.summary||{};
   const accts=p.accounts||[];
-  let h='<div class="chips">'+accts.map(x=>'<button class="chip'+(x.id===p.accountId?' on':'')+'" data-pa="'+esc(x.id)+'">'+esc(x.name)+'</button>').join('')+'<button class="chip" data-pnew="1">'+t('newAcct')+'</button></div>';
+  let h='<div class="chips">'+accts.map(x=>'<button class="chip'+(x.id===p.accountId?' on':'')+'" data-pa="'+esc(x.id)+'">'+esc(acn(x.name))+'</button>').join('')+'<button class="chip" data-pnew="1">'+t('newAcct')+'</button></div>';
   h+='<div class="hero"><small>'+t('pEquity')+'</small><div class="big num">'+money(a.equity)+'</div>'+
     '<span class="pill">'+t('pRet')+' '+money(a.returnAmt,1)+' ('+(a.returnPct==null?'—':pct(a.returnPct))+')</span>'+
     '<span class="pill">'+t('pCash')+' '+money(a.cash)+'</span><span class="pill">'+t('pInit')+' '+money(a.cash0)+'</span></div>';
@@ -962,7 +963,7 @@ function vLeaderboard(lb){
   if(!lb||!lb.list||!lb.list.length)h+='<div class="empty" style="padding:20px">'+t('lbEmpty')+'</div>';
   else{
     if(lb.myRank)h+='<div class="hint" style="margin:0 0 8px"><b>'+t('myRank')+' #'+esc(lb.myRank)+'</b>'+(lb.total?' / '+esc(lb.total)+' '+t('lbTotal'):'')+'</div>';
-    h+=lb.list.map(r=>'<div class="lbrow'+(r.me?' me':'')+'"><span class="rk">'+esc(r.rank)+'</span><span class="main"><b>'+esc(r.name)+'</b> <span class="s" style="color:var(--mute)">'+esc(r.account||'')+'</span></span><b class="num '+cls(r.returnPct)+'">'+pct(r.returnPct)+'</b></div>').join('');
+    h+=lb.list.map(r=>'<div class="lbrow'+(r.me?' me':'')+'"><span class="rk">'+esc(r.rank)+'</span><span class="main"><b>'+esc(r.name)+'</b> <span class="s" style="color:var(--mute)">'+esc(acn(r.account||''))+'</span></span><b class="num '+cls(r.returnPct)+'">'+pct(r.returnPct)+'</b></div>').join('');
   }
   return h+'<div class="small">'+t('lbNote')+'</div></div>';
 }

@@ -114,7 +114,7 @@ const DICT={
   pendingSubs:'待审核申请',allSubs:'所有记录',plan:'方案',ref:'付款参考号',submitted:'提交时间',approve:'开通',reject:'拒绝',revoke:'撤销',confirmAgain:'再点一次确认',rejectNote:'拒绝原因（可选）',
   pMonth:'月费',pYear:'年费',pManual:'手动',stPending:'待审核',stActive:'已开通',stRejected:'已拒绝',stRevoked:'已撤销',startDate:'开始',endDate:'到期',noRecords:'没有记录',
   grantForm:'手动开通会员',months:'月数',grantBtn:'开通',premiumNow:'目前付费会员',
-  moomooBox:'Moomoo 推荐',moomooUrl:'Moomoo 推荐连结（需 https:// 开头）',moomooText:'Moomoo 推荐文字',pricing:'会员价格',priceMonth:'月费 (RM)',priceYear:'年费 (RM)',payInfo:'付款说明（用户在会员页看到，最多 500 字）',
+  moomooBox:'Moomoo 推荐',moomooUrl:'Moomoo 推荐连结（需 https:// 开头）',moomooText:'Moomoo 推荐文字（中文）',moomooTextEn:'Moomoo 推荐文字（英文）',payInfoEn:'付款说明（英文版，留空则英文用户看到中文版）',pricing:'会员价格',priceMonth:'月费 (RM)',priceYear:'年费 (RM)',payInfo:'付款说明（用户在会员页看到，最多 500 字）',
   paperBox:'模拟交易',paperCash0:'模拟初始资金 (RM)',paperBrokPct:'佣金 %',paperBrokMin:'最低佣金 (RM)',paperStampPct:'印花税 % （最高 RM1,000）',paperClearPct:'清算费 % （最高 RM1,000）',
   memberUntil:'会员到期日',notMember:'非会员',paperAccs:'模拟账户',equity:'总资产',retPct:'回报率',noPaper:'没有模拟账户',
   e_not_found:'找不到该用户',e_not_pending:'这笔申请不是待审核状态',e_need_premium:'需要会员',e_bad_url:'连结必须以 https:// 开头',
@@ -135,7 +135,7 @@ const DICT={
   pendingSubs:'Pending requests',allSubs:'All records',plan:'Plan',ref:'Payment ref',submitted:'Submitted',approve:'Approve',reject:'Reject',revoke:'Revoke',confirmAgain:'Click again to confirm',rejectNote:'Reason (optional)',
   pMonth:'Monthly',pYear:'Yearly',pManual:'Manual',stPending:'Pending',stActive:'Active',stRejected:'Rejected',stRevoked:'Revoked',startDate:'Start',endDate:'End',noRecords:'No records',
   grantForm:'Grant membership manually',months:'Months',grantBtn:'Grant',premiumNow:'Current premium members',
-  moomooBox:'Moomoo referral',moomooUrl:'Moomoo referral link (must start with https://)',moomooText:'Moomoo referral text',pricing:'Membership pricing',priceMonth:'Monthly price (RM)',priceYear:'Yearly price (RM)',payInfo:'Payment instructions (shown on the member page, max 500 chars)',
+  moomooBox:'Moomoo referral',moomooUrl:'Moomoo referral link (must start with https://)',moomooText:'Moomoo referral text (Chinese)',moomooTextEn:'Moomoo referral text (English)',payInfoEn:'Payment instructions in English (blank = show the Chinese version)',pricing:'Membership pricing',priceMonth:'Monthly price (RM)',priceYear:'Yearly price (RM)',payInfo:'Payment instructions (shown on the member page, max 500 chars)',
   paperBox:'Paper trading',paperCash0:'Paper starting cash (RM)',paperBrokPct:'Brokerage %',paperBrokMin:'Minimum brokerage (RM)',paperStampPct:'Stamp duty % (cap RM1,000)',paperClearPct:'Clearing fee % (cap RM1,000)',
   memberUntil:'Member until',notMember:'Not a member',paperAccs:'Paper accounts',equity:'Equity',retPct:'Return',noPaper:'No paper accounts',
   e_not_found:'User not found',e_not_pending:'This request is not pending',e_need_premium:'Premium required',e_bad_url:'Link must start with https://',
@@ -291,9 +291,9 @@ function vSettings(d){
   return '<div class="card" style="max-width:560px"><h3>'+t('settings')+'</h3><label>'+t('siteName')+'</label><input id="sName" value="'+esc(d.site_name)+'" maxlength="40"><label>'+t('siteNameEn')+'</label><input id="sNameEn" value="'+esc(d.site_name_en)+'" maxlength="60">'+fld('sSiteUrl',t('siteUrl'),d.site_url,' type="url" placeholder="https://"')+
    '<label style="display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink);margin-top:14px"><input id="sVer" type="checkbox" style="width:20px;min-height:20px"'+(d.require_verify?' checked':'')+'> '+t('reqVerify')+'</label>'+
    '<div class="mute" style="margin-top:6px">'+t('mailQuota')+'：'+int(d.mailQuota)+'</div>'+
-   '<h3 style="margin-top:18px">'+t('moomooBox')+'</h3>'+fld('sMmUrl',t('moomooUrl'),d.moomoo_url,' type="url" placeholder="https://"')+fld('sMmText',t('moomooText'),d.moomoo_text)+
+   '<h3 style="margin-top:18px">'+t('moomooBox')+'</h3>'+fld('sMmUrl',t('moomooUrl'),d.moomoo_url,' type="url" placeholder="https://"')+fld('sMmText',t('moomooText'),d.moomoo_text)+fld('sMmTextEn',t('moomooTextEn'),d.moomoo_text_en)+
    '<h3 style="margin-top:18px">'+t('pricing')+'</h3>'+numFld('sPriceM',t('priceMonth'),d.price_month)+numFld('sPriceY',t('priceYear'),d.price_year)+
-   '<label>'+t('payInfo')+'</label><textarea id="sPayInfo" rows="4" maxlength="500">'+esc(d.pay_info)+'</textarea>'+
+   '<label>'+t('payInfo')+'</label><textarea id="sPayInfo" rows="4" maxlength="500">'+esc(d.pay_info)+'</textarea>'+'<label>'+t('payInfoEn')+'</label><textarea id="sPayInfoEn" rows="4" maxlength="500">'+esc(d.pay_info_en||'')+'</textarea>'+
    '<h3 style="margin-top:18px">'+t('paperBox')+'</h3>'+numFld('sCash0',t('paperCash0'),d.paper_cash0)+numFld('sBrokPct',t('paperBrokPct'),d.paper_brokerage_pct)+numFld('sBrokMin',t('paperBrokMin'),d.paper_brokerage_min)+numFld('sStamp',t('paperStampPct'),d.paper_stamp_pct)+numFld('sClear',t('paperClearPct'),d.paper_clearing_pct)+
    '<h3 style="margin-top:18px">'+t('stripeBox')+(d.stripe_mode?' '+tag(d.stripe_mode==='live'?'SELL':'manual',t(d.stripe_mode==='live'?'modeLive':'modeTest')):'')+'</h3>'+
    '<label style="display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink)"><input id="sStOn" type="checkbox" style="width:20px;min-height:20px"'+(d.stripe_enabled?' checked':'')+'> '+t('stripeOn')+'</label>'+
@@ -305,7 +305,7 @@ function vSettings(d){
    '<div class="card" style="max-width:560px"><a href="'+esc(d.sheetUrl)+'" target="_blank" rel="noopener">'+t('openSheet')+' ↗</a></div>';
 }
 function collectSettings(){
-  const v=id=>$(id).value,s={site_name:v('sName'),site_name_en:v('sNameEn'),require_verify:$('sVer').checked,moomoo_url:v('sMmUrl').trim(),moomoo_text:v('sMmText'),pay_info:v('sPayInfo'),site_url:v('sSiteUrl').trim(),
+  const v=id=>$(id).value,s={site_name:v('sName'),site_name_en:v('sNameEn'),require_verify:$('sVer').checked,moomoo_url:v('sMmUrl').trim(),moomoo_text:v('sMmText'),moomoo_text_en:v('sMmTextEn'),pay_info:v('sPayInfo'),pay_info_en:v('sPayInfoEn'),site_url:v('sSiteUrl').trim(),
     price_month:v('sPriceM'),price_year:v('sPriceY'),paper_cash0:v('sCash0'),paper_brokerage_pct:v('sBrokPct'),paper_brokerage_min:v('sBrokMin'),paper_stamp_pct:v('sStamp'),paper_clearing_pct:v('sClear')};
   ['price_month','price_year','paper_cash0','paper_brokerage_pct','paper_brokerage_min','paper_stamp_pct','paper_clearing_pct'].forEach(k=>{const n=Number(String(s[k]).trim());if(String(s[k]).trim()===''||!isFinite(n)||n<0)throw {err:'bad_input'};s[k]=n});
   if(s.site_url&&!/^https:\/\//i.test(s.site_url))throw {err:'bad_url'};
