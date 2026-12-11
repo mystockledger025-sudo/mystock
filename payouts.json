@@ -1,1 +1,48 @@
-{"updated": "", "payouts": []}
+{
+ "updated": "2026-12-11",
+ "note": "Payment dates from company entitlement notices on Bursa Malaysia (as relayed by i3investor / news). Updated weekly.",
+ "payouts": [
+  {
+   "code": "1155",
+   "name": "Malayan Banking Berhad",
+   "exDate": "2026-03-12",
+   "dps": 0.33,
+   "payDate": "2026-03-26"
+  },
+  {
+   "code": "1155",
+   "name": "Malayan Banking Berhad",
+   "exDate": "2026-09-23",
+   "dps": 0.31,
+   "payDate": "2026-10-22"
+  },
+  {
+   "code": "0157",
+   "name": "Focus Point Holdings Berhad",
+   "exDate": "2026-03-16",
+   "dps": 0.0075,
+   "payDate": "2026-03-26"
+  },
+  {
+   "code": "0157",
+   "name": "Focus Point Holdings Berhad",
+   "exDate": "2026-06-11",
+   "dps": 0.0075,
+   "payDate": "2026-06-26"
+  },
+  {
+   "code": "0157",
+   "name": "Focus Point Holdings Berhad",
+   "exDate": "2026-09-14",
+   "dps": 0.0075,
+   "payDate": "2026-09-25"
+  },
+  {
+   "code": "0157",
+   "name": "Focus Point Holdings Berhad",
+   "exDate": "2026-12-08",
+   "dps": 0.0075,
+   "payDate": "2026-12-29"
+  }
+ ]
+}
