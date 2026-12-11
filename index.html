@@ -5,6 +5,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' rx='9' fill='%230d5c46'/%3E%3Crect x='7' y='18' width='4' height='9' rx='1' fill='%23fff'/%3E%3Crect x='15' y='13' width='4' height='14' rx='1' fill='%23fff'/%3E%3Crect x='23' y='8' width='4' height='19' rx='1' fill='%23e0a93a'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0d5c46">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="马股记账">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>马股记账</title>
 <style>
 /* VOICE: calm personal ledger. IDEA: a dividend passbook. PICTURE: stacked yearly dividend bars.
@@ -83,6 +90,16 @@ th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:
 .tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:6px;padding:1px 7px;margin-right:6px}
 .tag.BUY{background:var(--brand2);color:var(--brand)}.tag.SELL{background:#fde8e8;color:var(--down)}
 @media(prefers-color-scheme:dark){.tag.SELL{background:#3a1f1f}}
+.inst{border:1.5px solid var(--brand2)}.inst-row{display:flex;gap:12px;align-items:center}.inst-ic{width:44px;height:44px;flex:none}.inst-ic svg{width:44px;height:44px;display:block}.inst-row .s{font-size:13px;color:var(--mute);margin-top:2px}.inst-btns{display:flex;gap:8px;margin-top:12px}.inst-btns .btn{flex:1}
+.po-hd{display:flex;justify-content:space-between;align-items:center}.po-badge{font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--gold2);color:var(--gold)}
+.po-sec{font-size:12.5px;color:var(--mute);font-weight:700;margin:14px 0 0}
+.po-dt{width:44px;text-align:center;font-size:11.5px;color:var(--mute);line-height:1.2;flex:none}.po-dt b{display:block;font-size:16px;color:var(--ink)}
+.po-amt{color:var(--gold);font-weight:700}.po-amt.dim{color:var(--mute)}
+.po-tag{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:0 6px;margin-left:6px;vertical-align:1px}
+.po-tag.soon{background:var(--gold2);color:var(--gold)}.po-tag.pending{background:var(--bg);color:var(--mute)}.po-tag.paid{background:var(--brand2);color:var(--brand)}
+.po-bars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;height:80px;margin-top:10px}.po-bars i{display:block;border-radius:3px 3px 0 0;background:var(--gold);min-height:3px}.po-bars i.z{background:var(--line)}
+.po-ml{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;font-size:11px;color:var(--mute);text-align:center;margin-top:3px}
+.po-lock{position:relative;overflow:hidden}.po-lock .blur{filter:blur(5px);opacity:.45;pointer-events:none}.po-lock .ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:16px;font-size:14px;color:var(--mute)}
 .kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px;font-size:12.5px;color:var(--mute)}
 .kv b{display:block;color:var(--ink);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kv b .s{display:block;font-size:12px;font-weight:500;color:var(--mute)}
 .hold{padding:13px 0;border-bottom:1px solid var(--line)}.hold:last-child{border:0}.hold .item{padding:0;border:0}
@@ -190,7 +207,7 @@ const API_URL=(typeof window!=='undefined'&&window.MSL_API_URL)||'';
 const SRV_SITE='';
 const SRV_SITE_EN='';
 const DICT = {
- zh:{tagline:'记录你的马股买卖，自动计算持仓与历年股息',login:'登录',register:'注册',email:'电邮',password:'密码',newPassword:'新密码（至少 6 位）',code:'电邮验证码',
+ zh:{lbUpd:'更新于 ',lbPrice:'（报酬按最近收盘价计算，每天收盘后更新）',instT:'把马股记账安装到手机',instS:'装好后从主画面一按就开，全屏、不用找网址。',instBtn:'安装 App',instLater:'稍后',instIos:'iPhone 安装方法：点 Safari 下方的「分享」<svg width="15" height="17" viewBox="0 0 15 17" style="vertical-align:-3px;margin:0 2px" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 1.5v9M4.5 4.5l3-3 3 3"/><path d="M5 7.5H2.5v8h10v-8H10"/></svg>，再选「加入主画面」。',instDone:'已安装，可以从主画面打开。',poTitle:'股息派发',poMember:'会员',poSoonSum:'即将入账',poPaidYear:'今年已入账',poSoon:'即将派发',poPending:'待公布派发日',poPendingS:'公司公布后更新',poPaid:'今年已入账（按派发月份）',poTagSoon:'已公布',poTagPending:'待确认',poTagPaid:'已入账',poMonth:'月',poTbd:'待定',poEmpty:'你持有的股票暂时没有已公布的派息。',poNote:'只显示公司已公布的股息，没有预估。派发日每周更新；金额按你有资格领取的持股计算，税前（马股单层股息免税）。',poLocked:'升级会员，查看每笔股息的派发日和入账金额',poUpgrade:'升级会员',tagline:'记录你的马股买卖，自动计算持仓与历年股息',login:'登录',register:'注册',email:'电邮',password:'密码',newPassword:'新密码（至少 6 位）',code:'电邮验证码',
   forgot:'忘记密码？',resend:'重新发送验证码',back:'返回登录',sendCode:'发送验证码',confirm:'确认',verifyTitle:'验证码已发送到',resetTitle:'重设密码',
   privacy:'注册即表示你同意：你输入的交易资料会保存在本网站，由网站管理员保管，管理员可以查看。',
   overview:'总览',holdings:'持仓',trades:'交易记录',dividends:'股息',addTrade:'＋ 记一笔',loading:'载入中…',changePw:'修改密码',logout:'登出',
@@ -257,7 +274,7 @@ const DICT = {
   shPaper:'模拟交易（非真实，不用于报税）',shPaperShort:'模拟交易',xlsxFail:'Excel 组件载入失败，已改为下载 CSV',
   xlsxBlocked:'无法在此下载 Excel，请改用独立网站下载',ydTitle:'年度股息',ydCount:'次',
   ydWarn:'超过 RM100,000，留意 2% 股息税'},
- en:{tagline:'Log your Bursa trades — holdings and yearly dividends are calculated for you',login:'Log in',register:'Sign up',email:'Email',password:'Password',newPassword:'New password (min 6)',code:'Email code',
+ en:{lbUpd:'Updated ',lbPrice:' (returns use the latest closing prices, refreshed after each market close)',instT:'Install MyStock Ledger on your phone',instS:'Open it from your home screen in one tap, full screen, no address bar.',instBtn:'Install app',instLater:'Later',instIos:'On iPhone: tap Share <svg width="15" height="17" viewBox="0 0 15 17" style="vertical-align:-3px;margin:0 2px" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 1.5v9M4.5 4.5l3-3 3 3"/><path d="M5 7.5H2.5v8h10v-8H10"/></svg> at the bottom of Safari, then "Add to Home Screen".',instDone:'Installed. Open it from your home screen.',poTitle:'Dividend payouts',poMember:'Member',poSoonSum:'Coming in',poPaidYear:'Received this year',poSoon:'Upcoming payouts',poPending:'Payment date not announced yet',poPendingS:'Updated once the company announces it',poPaid:'Received this year (by payment month)',poTagSoon:'Announced',poTagPending:'Pending',poTagPaid:'Received',poMonth:'',poTbd:'TBA',poEmpty:'No announced dividends for your holdings right now.',poNote:'Only dividends the companies have announced — no estimates. Payment dates are updated weekly; amounts use the shares that qualify for the dividend, gross (Malaysian single-tier dividends are tax-exempt).',poLocked:'Upgrade to see the payment date and amount of every dividend',poUpgrade:'Upgrade',tagline:'Log your Bursa trades — holdings and yearly dividends are calculated for you',login:'Log in',register:'Sign up',email:'Email',password:'Password',newPassword:'New password (min 6)',code:'Email code',
   forgot:'Forgot password?',resend:'Resend code',back:'Back to log in',sendCode:'Send code',confirm:'Confirm',verifyTitle:'Code sent to',resetTitle:'Reset password',
   privacy:'By signing up you agree that the trades you enter are stored by this site and can be viewed by the site administrator.',
   overview:'Overview',holdings:'Holdings',trades:'Trades',dividends:'Dividends',addTrade:'＋ Add trade',loading:'Loading…',changePw:'Change password',logout:'Log out',
@@ -447,17 +464,37 @@ function render(){
 }
 const emptyBox=()=>'<div class="card empty"><b>'+t('emptyT')+'</b>'+t('emptyS')+'</div>';
 
+/* ---------- 安装 App (PWA，仅独立网站) ---------- */
+let deferredInstall=null;
+const isStandalone=()=>{try{return window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
+const isIos=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function installCard(){
+  if(!window.MSL_API_URL||isStandalone())return '';
+  const until=+(LS.get('msl_inst_later')||0);if(until>Date.now())return '';
+  if(!deferredInstall&&!isIos())return '';
+  return '<div class="card inst"><div class="inst-row"><div class="inst-ic">'+(document.querySelector('.logo svg')?document.querySelector('.logo svg').outerHTML:'')+'</div><div class="main"><b>'+t('instT')+'</b><div class="s">'+t('instS')+'</div></div></div>'+
+    (S.instHelp?'<div class="hint" style="margin-top:10px">'+t('instIos')+'</div>':'')+
+    '<div class="inst-btns"><button class="btn" type="button" data-inst="1">'+t('instBtn')+'</button><button class="btn ghost" type="button" data-inst-later="1">'+t('instLater')+'</button></div></div>';
+}
+if(typeof window.addEventListener==='function'){window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;if(S.data&&S.tab==='overview')render()});
+window.addEventListener('appinstalled',()=>{deferredInstall=null;toast(t('instDone'));render()});}
+async function doInstall(){
+  if(deferredInstall){deferredInstall.prompt();try{await deferredInstall.userChoice}catch(e){}deferredInstall=null;render();return}
+  S.instHelp=true;render();
+}
+if(window.MSL_API_URL&&typeof navigator!=='undefined'&&'serviceWorker' in navigator&&typeof window.addEventListener==='function'){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 function vOverview(d){
   const s=d.summary;
-  if(!d.trades.length)return emptyBox();
+  if(!d.trades.length)return installCard()+emptyBox();
   const pd=d.holdings.map(h=>h.priceDate).filter(Boolean).sort().pop()||'';
-  let h='<div class="hero"><small>'+t('mv')+'</small><div class="big num">'+money(s.value)+'</div>'+
+  let h=installCard()+'<div class="hero"><small>'+t('mv')+'</small><div class="big num">'+money(s.value)+'</div>'+
     '<span class="pill">'+t('unreal')+' '+money(s.unrealized,1)+' ('+pct(s.unrealizedPct)+')</span>'+
     '<span class="pill">'+t('totalRet')+' '+money(s.totalReturn,1)+'</span></div>';
   h+='<div class="kpis">'+
     kpi(t('cost'),money(s.cost))+kpi(t('realized'),money(s.realized,1),cls(s.realized))+
     kpi(t('divTotal'),money(s.divTotal),'',1)+kpi(t('divYear'),money(s.divThisYear),'',1)+
     kpi(t('div12'),money(s.div12m),'',1)+kpi(t('yoc'),(s.yieldOnCost*100).toFixed(2)+'%','',1)+'</div>';
+  h+=payoutCard(d);
   h+='<div class="card"><h3>'+t('yearlyDiv')+'</h3>'+yearChart(d)+'</div>';
   if(d.upcoming.length)h+='<div class="card"><h3>'+t('upcoming')+'</h3>'+d.upcoming.map(u=>
     '<div class="item"><div class="main"><div class="t">'+esc(u.name)+'</div><div class="s">'+esc(u.code)+' · '+t('exDate')+' '+esc(u.exDate)+'</div></div><div class="r"><b>'+money(u.amount)+'</b><div class="s">'+dps(u.dps)+' × '+int(u.shares)+'</div></div></div>').join('')+'</div>';
@@ -469,6 +506,31 @@ function vOverview(d){
 }
 function kpi(l,v,c,gold){return '<div class="kpi'+(gold?' gold':'')+'"><span>'+l+'</span><b class="'+(c||'')+'">'+v+'</b></div>'}
 
+function poRow(x){
+  const pd=x.payDate,dt=pd?'<div class="po-dt"><b>'+(+pd.slice(8,10))+'</b>'+(S.lang==='en'?pd.slice(5,7)+'/'+pd.slice(2,4):(+pd.slice(5,7))+t('poMonth'))+'</div>':'<div class="po-dt"><b>—</b>'+t('poTbd')+'</div>';
+  const tg={soon:'poTagSoon',pending:'poTagPending',paid:'poTagPaid'}[x.status];
+  return '<div class="item" style="align-items:center">'+dt+'<div class="main"><div class="t">'+esc(x.name)+'<span class="po-tag '+x.status+'">'+t(tg)+'</span></div><div class="s">'+esc(x.code)+' · '+dps(x.dps)+' × '+int(x.shares)+(x.status==='pending'?' · '+t('poPendingS'):'')+'</div></div><div class="r"><span class="po-amt'+(x.status==='pending'?' dim':'')+'">'+money(x.amount)+'</span></div></div>';
+}
+function payoutCard(d){
+  const prem=d.plan&&d.plan.premium;
+  if(!prem||!Array.isArray(d.payouts)){
+    return '<div class="card po-lock"><div class="blur"><div class="po-hd"><h3>'+t('poTitle')+'</h3></div><div class="kpis"><div class="kpi gold"><span>'+t('poSoonSum')+'</span><b>RM 1,234.00</b></div><div class="kpi gold"><span>'+t('poPaidYear')+'</span><b>RM 5,678.00</b></div></div><div style="height:70px;background:var(--gold2);border-radius:8px;margin-top:12px"></div></div>'+
+      '<div class="ov"><span>'+t('poLocked')+'</span><button class="btn" type="button" data-poup="1">'+t('poUpgrade')+'</button></div></div>';
+  }
+  const P=d.payouts,yr=(d.today||today()).slice(0,4),soon=P.filter(x=>x.status==='soon'),pend=P.filter(x=>x.status==='pending'),
+    paid=P.filter(x=>x.status==='paid'&&x.payDate.slice(0,4)===yr).sort((a,b)=>a.payDate<b.payDate?1:-1);
+  const sumS=soon.reduce((a,x)=>a+x.amount,0),sumP=paid.reduce((a,x)=>a+x.amount,0);
+  let h='<div class="card"><div class="po-hd"><h3>'+t('poTitle')+'</h3><span class="po-badge">'+t('poMember')+'</span></div>'+
+    '<div class="kpis">'+kpi(t('poSoonSum'),money(sumS),'',1)+kpi(t('poPaidYear'),money(sumP),'',1)+'</div>';
+  if(!soon.length&&!pend.length&&!paid.length)h+='<div class="hint" style="margin-top:12px">'+t('poEmpty')+'</div>';
+  if(soon.length)h+='<div class="po-sec">'+t('poSoon')+'</div>'+soon.map(poRow).join('');
+  if(pend.length)h+='<div class="po-sec">'+t('poPending')+'</div>'+pend.map(poRow).join('');
+  if(paid.length){
+    const m=Array(12).fill(0);paid.forEach(x=>{m[+x.payDate.slice(5,7)-1]+=x.amount});const mx=Math.max(...m)||1;
+    h+='<div class="po-sec">'+t('poPaid')+'</div><div class="po-bars">'+m.map((v,i)=>'<i'+(v?'':' class="z"')+' style="height:'+(v?Math.max(4,Math.round(v/mx*100)):3)+(v?'%':'px')+'" title="'+(i+1)+' · '+money(v)+'"></i>').join('')+'</div><div class="po-ml">'+m.map((v,i)=>'<span>'+(i+1)+'</span>').join('')+'</div>'+paid.map(poRow).join('');
+  }
+  return h+'<div class="small" style="margin-top:10px">'+t('poNote')+'</div></div>';
+}
 function yearChart(d){
   const ys=d.yearly;
   if(!ys.length)return '<div class="empty" style="padding:24px">'+t('noDiv')+'</div>';
@@ -965,7 +1027,7 @@ function vLeaderboard(lb){
     if(lb.myRank)h+='<div class="hint" style="margin:0 0 8px"><b>'+t('myRank')+' #'+esc(lb.myRank)+'</b>'+(lb.total?' / '+esc(lb.total)+' '+t('lbTotal'):'')+'</div>';
     h+=lb.list.map(r=>'<div class="lbrow'+(r.me?' me':'')+'"><span class="rk">'+esc(r.rank)+'</span><span class="main"><b>'+esc(r.name)+'</b> <span class="s" style="color:var(--mute)">'+esc(acn(r.account||''))+'</span></span><b class="num '+cls(r.returnPct)+'">'+pct(r.returnPct)+'</b></div>').join('');
   }
-  return h+'<div class="small">'+t('lbNote')+'</div></div>';
+  return h+'<div class="small">'+(lb&&lb.updated?t('lbUpd')+esc(String(lb.updated).slice(5,16))+t('lbPrice')+' ':'')+t('lbNote')+'</div></div>';
 }
 async function paperReset(b){
   if(!b.dataset.sure){b.dataset.sure=1;b.textContent=t('resetQ');clearTimeout(paperReset.h);paperReset.h=setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent=t('resetAcct')}},5000);return}
@@ -1074,6 +1136,9 @@ $('mOut').onclick=async()=>{try{await call('logout')}catch(e){}logoutLocal()};
 $('mPw').onclick=()=>{$('menu').classList.add('hidden');openPw()};
 $('bRefresh').onclick=async()=>{const b=$('bRefresh');b.disabled=true;try{const r=await call('refreshMine');toast(r.wait?t('refreshWait'):t('refreshed'));await load()}catch(e){toast(errMsg(e))}finally{b.disabled=false}};
 $('view').addEventListener('click',e=>{
+  if(e.target.closest('[data-poup]')){setTab('premium');return}
+  if(e.target.closest('[data-inst]')){doInstall();return}
+  if(e.target.closest('[data-inst-later]')){LS.set('msl_inst_later',String(Date.now()+30*864e5));render();return}
   const y=e.target.closest('[data-y]');if(y){S.divYear=y.dataset.y;render();return}
   const ed=e.target.closest('[data-edit]');if(ed){openTrade(S.data.trades.find(x=>x.id===ed.dataset.edit));return}
   const ex=e.target.closest('[data-export]');if(ex){exportReport(ex);return}
