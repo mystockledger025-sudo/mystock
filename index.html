@@ -90,6 +90,7 @@ th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:
 .tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:6px;padding:1px 7px;margin-right:6px}
 .tag.BUY{background:var(--brand2);color:var(--brand)}.tag.SELL{background:#fde8e8;color:var(--down)}
 @media(prefers-color-scheme:dark){.tag.SELL{background:#3a1f1f}}
+.bonus{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin-top:6px;font-size:12.5px;color:var(--mute)}.bonus .link{font-size:13px;font-weight:700}
 .inst{border:1.5px solid var(--brand2)}.inst-row{display:flex;gap:12px;align-items:center}.inst-ic{width:44px;height:44px;flex:none}.inst-ic svg{width:44px;height:44px;display:block}.inst-row .s{font-size:13px;color:var(--mute);margin-top:2px}.inst-btns{display:flex;gap:8px;margin-top:12px}.inst-btns .btn{flex:1}
 .po-hd{display:flex;justify-content:space-between;align-items:center}.po-badge{font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--gold2);color:var(--gold)}
 .po-sec{font-size:12.5px;color:var(--mute);font-weight:700;margin:14px 0 0}
@@ -207,7 +208,7 @@ const API_URL=(typeof window!=='undefined'&&window.MSL_API_URL)||'';
 const SRV_SITE='';
 const SRV_SITE_EN='';
 const DICT = {
- zh:{lbUpd:'更新于 ',lbPrice:'（报酬按最近收盘价计算，每天收盘后更新）',instT:'把马股记账安装到手机',instS:'装好后从主画面一按就开，全屏、不用找网址。',instBtn:'安装 App',instLater:'稍后',instIos:'iPhone 安装方法：点 Safari 下方的「分享」<svg width="15" height="17" viewBox="0 0 15 17" style="vertical-align:-3px;margin:0 2px" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 1.5v9M4.5 4.5l3-3 3 3"/><path d="M5 7.5H2.5v8h10v-8H10"/></svg>，再选「加入主画面」。',instDone:'已安装，可以从主画面打开。',poTitle:'股息派发',poMember:'会员',poSoonSum:'即将入账',poPaidYear:'今年已入账',poSoon:'即将派发',poPending:'待公布派发日',poPendingS:'公司公布后更新',poPaid:'今年已入账（按派发月份）',poTagSoon:'已公布',poTagPending:'待确认',poTagPaid:'已入账',poMonth:'月',poTbd:'待定',poEmpty:'你持有的股票暂时没有已公布的派息。',poNote:'只显示公司已公布的股息，没有预估。派发日每周更新；金额按你有资格领取的持股计算，税前（马股单层股息免税）。',poLocked:'升级会员，查看每笔股息的派发日和入账金额',poUpgrade:'升级会员',tagline:'记录你的马股买卖，自动计算持仓与历年股息',login:'登录',register:'注册',email:'电邮',password:'密码',newPassword:'新密码（至少 6 位）',code:'电邮验证码',
+ zh:{bonusBtn:'配股 / 红股',bonusHint:'免费获得的股票：价格填 0，平均成本会自动摊低',bonusNote:'配股',lbUpd:'更新于 ',lbPrice:'（报酬按最近收盘价计算，每天收盘后更新）',instT:'把马股记账安装到手机',instS:'装好后从主画面一按就开，全屏、不用找网址。',instBtn:'安装 App',instLater:'稍后',instIos:'iPhone 安装方法：点 Safari 下方的「分享」<svg width="15" height="17" viewBox="0 0 15 17" style="vertical-align:-3px;margin:0 2px" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 1.5v9M4.5 4.5l3-3 3 3"/><path d="M5 7.5H2.5v8h10v-8H10"/></svg>，再选「加入主画面」。',instDone:'已安装，可以从主画面打开。',poTitle:'股息派发',poMember:'会员',poSoonSum:'即将入账',poPaidYear:'今年已入账',poSoon:'即将派发',poPending:'待公布派发日',poPendingS:'公司公布后更新',poPaid:'今年已入账（按派发月份）',poTagSoon:'已公布',poTagPending:'待确认',poTagPaid:'已入账',poMonth:'月',poTbd:'待定',poEmpty:'你持有的股票暂时没有已公布的派息。',poNote:'只显示公司已公布的股息，没有预估。派发日每周更新；金额按你有资格领取的持股计算，税前（马股单层股息免税）。',poLocked:'升级会员，查看每笔股息的派发日和入账金额',poUpgrade:'升级会员',tagline:'记录你的马股买卖，自动计算持仓与历年股息',login:'登录',register:'注册',email:'电邮',password:'密码',newPassword:'新密码（至少 6 位）',code:'电邮验证码',
   forgot:'忘记密码？',resend:'重新发送验证码',back:'返回登录',sendCode:'发送验证码',confirm:'确认',verifyTitle:'验证码已发送到',resetTitle:'重设密码',
   privacy:'注册即表示你同意：你输入的交易资料会保存在本网站，由网站管理员保管，管理员可以查看。',
   overview:'总览',holdings:'持仓',trades:'交易记录',dividends:'股息',addTrade:'＋ 记一笔',loading:'载入中…',changePw:'修改密码',logout:'登出',
@@ -274,7 +275,7 @@ const DICT = {
   shPaper:'模拟交易（非真实，不用于报税）',shPaperShort:'模拟交易',xlsxFail:'Excel 组件载入失败，已改为下载 CSV',
   xlsxBlocked:'无法在此下载 Excel，请改用独立网站下载',ydTitle:'年度股息',ydCount:'次',
   ydWarn:'超过 RM100,000，留意 2% 股息税'},
- en:{lbUpd:'Updated ',lbPrice:' (returns use the latest closing prices, refreshed after each market close)',instT:'Install MyStock Ledger on your phone',instS:'Open it from your home screen in one tap, full screen, no address bar.',instBtn:'Install app',instLater:'Later',instIos:'On iPhone: tap Share <svg width="15" height="17" viewBox="0 0 15 17" style="vertical-align:-3px;margin:0 2px" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 1.5v9M4.5 4.5l3-3 3 3"/><path d="M5 7.5H2.5v8h10v-8H10"/></svg> at the bottom of Safari, then "Add to Home Screen".',instDone:'Installed. Open it from your home screen.',poTitle:'Dividend payouts',poMember:'Member',poSoonSum:'Coming in',poPaidYear:'Received this year',poSoon:'Upcoming payouts',poPending:'Payment date not announced yet',poPendingS:'Updated once the company announces it',poPaid:'Received this year (by payment month)',poTagSoon:'Announced',poTagPending:'Pending',poTagPaid:'Received',poMonth:'',poTbd:'TBA',poEmpty:'No announced dividends for your holdings right now.',poNote:'Only dividends the companies have announced — no estimates. Payment dates are updated weekly; amounts use the shares that qualify for the dividend, gross (Malaysian single-tier dividends are tax-exempt).',poLocked:'Upgrade to see the payment date and amount of every dividend',poUpgrade:'Upgrade',tagline:'Log your Bursa trades — holdings and yearly dividends are calculated for you',login:'Log in',register:'Sign up',email:'Email',password:'Password',newPassword:'New password (min 6)',code:'Email code',
+ en:{bonusBtn:'Bonus shares',bonusHint:'Shares received free: price 0, your average cost is lowered automatically',bonusNote:'Bonus issue',lbUpd:'Updated ',lbPrice:' (returns use the latest closing prices, refreshed after each market close)',instT:'Install MyStock Ledger on your phone',instS:'Open it from your home screen in one tap, full screen, no address bar.',instBtn:'Install app',instLater:'Later',instIos:'On iPhone: tap Share <svg width="15" height="17" viewBox="0 0 15 17" style="vertical-align:-3px;margin:0 2px" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 1.5v9M4.5 4.5l3-3 3 3"/><path d="M5 7.5H2.5v8h10v-8H10"/></svg> at the bottom of Safari, then "Add to Home Screen".',instDone:'Installed. Open it from your home screen.',poTitle:'Dividend payouts',poMember:'Member',poSoonSum:'Coming in',poPaidYear:'Received this year',poSoon:'Upcoming payouts',poPending:'Payment date not announced yet',poPendingS:'Updated once the company announces it',poPaid:'Received this year (by payment month)',poTagSoon:'Announced',poTagPending:'Pending',poTagPaid:'Received',poMonth:'',poTbd:'TBA',poEmpty:'No announced dividends for your holdings right now.',poNote:'Only dividends the companies have announced — no estimates. Payment dates are updated weekly; amounts use the shares that qualify for the dividend, gross (Malaysian single-tier dividends are tax-exempt).',poLocked:'Upgrade to see the payment date and amount of every dividend',poUpgrade:'Upgrade',tagline:'Log your Bursa trades — holdings and yearly dividends are calculated for you',login:'Log in',register:'Sign up',email:'Email',password:'Password',newPassword:'New password (min 6)',code:'Email code',
   forgot:'Forgot password?',resend:'Resend code',back:'Back to log in',sendCode:'Send code',confirm:'Confirm',verifyTitle:'Code sent to',resetTitle:'Reset password',
   privacy:'By signing up you agree that the trades you enter are stored by this site and can be viewed by the site administrator.',
   overview:'Overview',holdings:'Holdings',trades:'Trades',dividends:'Dividends',addTrade:'＋ Add trade',loading:'Loading…',changePw:'Change password',logout:'Log out',
@@ -624,6 +625,7 @@ function openTrade(tr){
    (quick.length&&!tr?'<div class="chips" id="fQuick">'+quick.map(h=>'<button type="button" class="chip" data-c="'+esc(h.code)+'" data-n="'+esc(h.name)+'">'+esc(h.name.split(' ')[0])+'</button>').join('')+'</div>':'')+
    '<div class="grid2"><div><label>'+t('date')+'</label><input id="fDate" type="date" max="'+today()+'" value="'+esc(F.date)+'"></div>'+
    '<div><label>'+t('priceRM')+'</label><input id="fPrice" type="number" inputmode="decimal" step="0.005" min="0" value="'+esc(F.price)+'"></div></div>'+
+   '<div class="bonus" id="fBonusRow"><button type="button" class="link" id="fBonus">'+t('bonusBtn')+'</button><span>'+t('bonusHint')+'</span></div>'+
    '<label>'+t('qty')+'</label><input id="fQty" type="number" inputmode="numeric" step="100" min="1" value="'+esc(F.qty)+'"><div class="qbtn"><button type="button" data-q="100">+1 '+t('lots')+'</button><button type="button" data-q="1000">+10 '+t('lots')+'</button><button type="button" data-q="10000">+100 '+t('lots')+'</button></div><div class="hint" id="fLots">'+t('lotHint')+'</div>'+
    '<div class="grid2"><div><label>'+t('fee')+'</label><input id="fFee" type="number" inputmode="decimal" step="0.01" min="0" value="'+esc(F.fee)+'"></div>'+
    '<div><label>'+t('note')+'</label><input id="fNote" maxlength="200" value="'+esc(F.note)+'"></div></div>'+
@@ -634,7 +636,7 @@ function openTrade(tr){
   drawStock();drawType();calc();
   if(!tr)setTimeout(()=>{const i=$('fSearch');i&&i.focus()},50);
 }
-function drawType(){document.querySelectorAll('#fType button').forEach(b=>b.classList.toggle('on',b.dataset.ty===F.type))}
+function drawType(){document.querySelectorAll('#fType button').forEach(b=>b.classList.toggle('on',b.dataset.ty===F.type));const r=$('fBonusRow');if(r)r.style.display=F.type==='BUY'?'':'none'}
 function drawStock(){
   const box=$('fStock');
   if(F.code){box.innerHTML='<div class="picked"><span>'+esc(F.code)+' · '+esc(F.name)+'</span><button type="button" class="link" id="fChange">'+t('change')+'</button></div>';return}
@@ -659,6 +661,7 @@ function calc(){
 }
 async function saveTrade(){
   const tr={id:F.id,type:F.type,code:F.code,name:F.name,date:$('fDate').value,price:$('fPrice').value,qty:$('fQty').value,fee:$('fFee').value||0,note:$('fNote').value};
+  if(String(tr.price).trim()===''||(F.type==='SELL'&&!(+tr.price>0))){$('fErr').textContent=t('e_bad_price');return}
   const b=$('fSave');b.disabled=true;$('fErr').textContent='';
   try{await call(F.id?'updateTrade':'addTrade',{trade:tr});closeModal();toast(t('saved'));await load()}
   catch(e){$('fErr').textContent=errMsg(e)}finally{b.disabled=false}
@@ -1155,6 +1158,7 @@ $('modal').addEventListener('click',e=>{
   if(e.target.id==='modal'||e.target.id==='fCancel'||e.target.id==='pCancel')return closeModal();
   if(PF)return pfClick(e);
   const ty=e.target.closest('[data-ty]');if(ty){F.type=ty.dataset.ty;drawType();return}
+  if(e.target.closest('#fBonus')){$('fPrice').value='0';$('fFee').value='0';if(!$('fNote').value)$('fNote').value=t('bonusNote');calc();return}
   const c=e.target.closest('[data-c]');if(c&&F){F.code=c.dataset.c;F.name=c.dataset.n;drawStock();return}
   if(e.target.id==='fChange'){F.code='';F.name='';drawStock();$('fSearch').focus();return}
   const q=e.target.closest('[data-q]');if(q){$('fQty').value=(+$('fQty').value||0)+(+q.dataset.q);calc();return}
