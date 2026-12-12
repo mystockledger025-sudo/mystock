@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-12",
  "note": "Payment dates from company entitlement notices on Bursa Malaysia (as relayed by i3investor / news). Updated weekly.",
  "payouts": [
   {
@@ -43,6 +43,111 @@
    "exDate": "2026-12-08",
    "dps": 0.0075,
    "payDate": "2026-12-29"
+  },
+  {
+   "code": "5326",
+   "name": "99 Speed Mart Retail Holdings Berhad",
+   "exDate": "2026-12-01",
+   "dps": 0.0225,
+   "payDate": "2026-12-14"
+  },
+  {
+   "code": "5248",
+   "name": "Bermaz Auto Berhad",
+   "exDate": "2026-10-19",
+   "dps": 0.02,
+   "payDate": "2026-11-04"
+  },
+  {
+   "code": "1023",
+   "name": "CIMB Group Holdings Berhad",
+   "exDate": "2026-09-15",
+   "dps": 0.1965,
+   "payDate": "2026-09-30"
+  },
+  {
+   "code": "1023",
+   "name": "CIMB Group Holdings Berhad",
+   "exDate": "2026-12-11",
+   "dps": 0.055,
+   "payDate": "2026-12-24"
+  },
+  {
+   "code": "5024",
+   "name": "Hup Seng Industries Berhad",
+   "exDate": "2026-09-17",
+   "dps": 0.01,
+   "payDate": "2026-10-06"
+  },
+  {
+   "code": "5024",
+   "name": "Hup Seng Industries Berhad",
+   "exDate": "2026-12-11",
+   "dps": 0.02,
+   "payDate": "2026-12-30"
+  },
+  {
+   "code": "0166",
+   "name": "Inari Amertron Berhad",
+   "exDate": "2026-09-17",
+   "dps": 0.0137,
+   "payDate": "2026-10-08"
+  },
+  {
+   "code": "0166",
+   "name": "Inari Amertron Berhad",
+   "exDate": "2026-12-09",
+   "dps": 0.015,
+   "payDate": "2027-01-08"
+  },
+  {
+   "code": "5249",
+   "name": "IOI Properties Group Berhad",
+   "exDate": "2026-09-14",
+   "dps": 0.16,
+   "payDate": "2026-09-24"
+  },
+  {
+   "code": "6012",
+   "name": "Maxis Berhad",
+   "exDate": "2026-11-27",
+   "dps": 0.045,
+   "payDate": "2026-12-22"
+  },
+  {
+   "code": "5296",
+   "name": "Mr D.I.Y. Group (M) Berhad",
+   "exDate": "2026-10-14",
+   "dps": 0.02,
+   "payDate": "2026-10-30"
+  },
+  {
+   "code": "5296",
+   "name": "Mr D.I.Y. Group (M) Berhad",
+   "exDate": "2026-12-01",
+   "dps": 0.013,
+   "payDate": "2026-12-15"
+  },
+  {
+   "code": "7052",
+   "name": "Padini Holdings Berhad",
+   "exDate": "2026-09-14",
+   "dps": 0.018,
+   "payDate": "2026-09-30"
+  },
+  {
+   "code": "7052",
+   "name": "Padini Holdings Berhad",
+   "exDate": "2026-12-10",
+   "dps": 0.018,
+   "payDate": "2026-12-28"
+  },
+  {
+   "code": "4197",
+   "name": "Sime Darby Berhad",
+   "exDate": "2026-09-15",
+   "dps": 0.11,
+   "payDate": "2026-09-30"
   }
  ]
 }
