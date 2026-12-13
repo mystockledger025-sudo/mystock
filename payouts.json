@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12",
+ "updated": "2026-12-13",
  "note": "Payment dates from company entitlement notices on Bursa Malaysia (as relayed by i3investor / news). Updated weekly.",
  "payouts": [
   {
@@ -148,6 +148,20 @@
    "exDate": "2026-09-15",
    "dps": 0.11,
    "payDate": "2026-09-30"
+  },
+  {
+   "code": "5248",
+   "name": "Bermaz Auto Berhad",
+   "exDate": "2027-01-25",
+   "dps": 0.02,
+   "payDate": "2027-02-04"
+  },
+  {
+   "code": "5301",
+   "name": "CTOS Digital Berhad",
+   "exDate": "2026-12-28",
+   "dps": 0.007,
+   "payDate": "2027-01-27"
   }
  ]
 }
