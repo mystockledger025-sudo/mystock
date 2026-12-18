@@ -65,6 +65,14 @@ label{display:block;font-size:13px;color:var(--mute);margin:12px 0 5px}
 .kpi b{display:block;font-size:18px;margin-top:2px;white-space:nowrap}
 .kpi.gold{background:var(--gold2)}.kpi.gold b{color:var(--gold)}
 .up{color:var(--up)}.down{color:var(--down)}
+.eye{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;color:var(--mute);vertical-align:middle;margin-left:2px;padding:0}.eye svg{width:17px;height:17px}.eye:hover{background:var(--brand2)}.eye.off{color:var(--gold)}
+.hero .eye{color:rgba(255,255,255,.85)}.hero .eye.off{color:#ffd27a}.hero .eye:hover{background:rgba(255,255,255,.15)}.pill .eye{width:20px;height:20px;margin:0 0 0 2px}.pill .eye svg{width:14px;height:14px}
+.kpi>span{display:flex;align-items:center;justify-content:space-between;gap:4px}.kpi .eye{width:22px;height:22px;margin:-3px -6px -3px 0}
+.card h3.hh{display:flex;align-items:center;justify-content:space-between}
+.hbar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border-radius:12px;box-shadow:var(--sh);padding:8px 10px 8px 14px;margin-top:14px;font-size:13.5px;font-weight:600}
+.sw{position:relative;width:46px;height:28px;border-radius:99px;background:var(--line);flex:none;transition:background .15s}.sw i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .15s}.sw.on{background:var(--brand)}.sw.on i{left:21px}
+.ib.off{color:var(--gold);background:var(--gold2)}
+.mask{letter-spacing:0}
 /* chart */
 .chart{display:flex;align-items:flex-end;gap:8px;height:190px;border-bottom:1px solid var(--line);overflow-x:auto}
 .col{flex:1 0 42px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
@@ -140,7 +148,7 @@ th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.btns .btn{flex:1 0 auto}
 .tool{display:flex;justify-content:flex-end;margin-bottom:10px}.tool .btn{padding:8px 14px;min-height:38px;font-size:13.5px}
 .lbrow{display:flex;align-items:center;gap:10px;padding:10px 8px;border-bottom:1px solid var(--line);border-radius:8px}.lbrow:last-child{border:0}
-.lbrow.me{background:var(--brand2)}.lbrow .rk{flex:none;width:28px;font-weight:800;color:var(--mute);text-align:center}.lbrow .main{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lbrow.me{background:var(--brand2)}.lbrow .rs{display:block;font-size:12px;color:var(--mute);font-weight:500}.lbrow .rs b{font-weight:700}.lbrow .rk{flex:none;width:28px;font-weight:800;color:var(--mute);text-align:center}.lbrow .main{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .moo{border:1px dashed var(--gold)}.moo.sm{padding:12px 14px}.moo.sm .btn{padding:8px 14px;min-height:38px;font-size:13.5px}
 .moo .row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.moo .row>span{flex:1 1 200px}
 .moo a.btn{display:inline-block;text-decoration:none;text-align:center;background:var(--gold)}
@@ -186,7 +194,7 @@ details.alt summary{cursor:pointer;font-weight:700;padding:2px 0}details.alt[ope
   <div class="top">
     <div class="topin">
       <div class="logo"><svg width="28" height="28" viewBox="0 0 34 34"><rect width="34" height="34" rx="9" fill="#0d5c46"/><rect x="7" y="18" width="4" height="9" rx="1" fill="#fff"/><rect x="15" y="13" width="4" height="14" rx="1" fill="#fff"/><rect x="23" y="8" width="4" height="19" rx="1" fill="#e0a93a"/></svg><span data-site>马股记账</span></div>
-      <button class="ib" id="bRefresh" title="Refresh">⟳</button>
+      <button class="ib" id="bEye" title="Hide numbers"></button><button class="ib" id="bRefresh" title="Refresh">⟳</button>
       <button class="ib" id="bLang">EN</button>
       <button class="ib" id="bMenu">☰</button>
     </div>
@@ -226,10 +234,10 @@ const DICT = {
   e_disabled:'此账号已被停用',e_wait_minute:'请等 1 分钟再发送',e_mail_fail:'电邮发送失败，请稍后再试',e_code_expired:'验证码已过期，请重新发送',e_bad_code:'验证码不正确',
   e_bad_date:'日期不正确（不能是未来日期）',e_bad_code_stock:'请选择股票',e_bad_price:'请输入正确价格',e_bad_qty:'请输入正确数量',e_bad_fee:'手续费不正确',
   e_oversell:'卖出数量超过当时持股：',e_stock_not_found:'找不到这个股票代码：',e_not_found:'找不到记录',e_auth:'请重新登录',e_network:'网络错误，请再试',e_server:'系统错误：',e_not_setup:'系统尚未安装完成',
-  tabPaper:'模拟交易',tabUpgrade:'⭐ 升级',tabMember:'⭐ 会员',
+  tabPaper:'模拟交易',hideAllOn:'已隐藏全部数字',hideAllOff:'已显示全部数字',hidePage:'隐藏金额和股数',hideTrades:'隐藏金额和数量',tabUpgrade:'⭐ 升级',tabMember:'⭐ 会员',
   pEquity:'模拟总资产',pCash:'现金',pInit:'初始资金',pRet:'回报',newAcct:'＋ 新账户',acctName:'账户名称',acctNeedPrem:'免费版只能有 1 个模拟账户，升级会员可建立最多 5 个。',create:'建立',acctMax:'模拟账户已达上限',
   vsTitle:'模拟 vs 真实',vsPaper:'模拟回报率',vsReal:'真实账户回报率',pMv:'持仓市值',paperBuy:'模拟买入',paperSell:'模拟卖出',
-  resetAcct:'重设账户',resetQ:'再点一次确认重设（清空此账户全部模拟交易）',resetDone:'账户已重设',
+  resetAcct:'重设账户',rsCount:'重设',rsTimes:'次',rsCum:'累计',rsNote:'累计回报 = 每次重设前的回报和本轮回报连乘计算。',resetQ:'再点一次确认重设（清空此账户全部模拟交易）',resetDone:'账户已重设',
   paperTrades:'模拟交易记录',paperDivs:'模拟股息记录',noPaperTrades:'还没有模拟交易，按上方「模拟买入」开始。',
   quoting:'查询现价…',quotePrice:'现价',quoteDate:'日期',estFee:'预计手续费',totalBuy:'合计（买入需付）',totalSell:'合计（卖出可得）',availCash:'可用现金',heldNow:'目前持有',sharesU:'股',ordered:'模拟下单成功',pickStock:'请先选择股票',
   lbTitle:'排行榜',lbNote:'只显示回报率，不公开持股；不是投资建议。',myRank:'我的名次',lbEmpty:'暂无排行数据',lbTotal:'参与账户',
@@ -293,10 +301,10 @@ const DICT = {
   e_disabled:'This account is disabled',e_wait_minute:'Please wait 1 minute before resending',e_mail_fail:'Could not send email, try later',e_code_expired:'Code expired, please resend',e_bad_code:'Wrong code',
   e_bad_date:'Invalid date (no future dates)',e_bad_code_stock:'Please pick a stock',e_bad_price:'Enter a valid price',e_bad_qty:'Enter a valid quantity',e_bad_fee:'Invalid fee',
   e_oversell:'Selling more than you held on ',e_stock_not_found:'Stock code not found: ',e_not_found:'Record not found',e_auth:'Please log in again',e_network:'Network error, try again',e_server:'Server error: ',e_not_setup:'System not set up yet',
-  tabPaper:'Paper trading',tabUpgrade:'⭐ Upgrade',tabMember:'⭐ Member',
+  tabPaper:'Paper trading',hideAllOn:'All numbers hidden',hideAllOff:'All numbers shown',hidePage:'Hide amounts and shares',hideTrades:'Hide amounts and quantities',tabUpgrade:'⭐ Upgrade',tabMember:'⭐ Member',
   pEquity:'Paper equity',pCash:'Cash',pInit:'Starting cash',pRet:'Return',newAcct:'＋ New account',acctName:'Account name',acctNeedPrem:'Free plan has 1 paper account. Upgrade to have up to 5.',create:'Create',acctMax:'Paper account limit reached',
   vsTitle:'Paper vs real',vsPaper:'Paper return',vsReal:'Real account return',pMv:'Holdings value',paperBuy:'Paper buy',paperSell:'Paper sell',
-  resetAcct:'Reset account',resetQ:'Tap again to confirm (clears all paper trades in this account)',resetDone:'Account reset',
+  resetAcct:'Reset account',rsCount:'Reset',rsTimes:'×',rsCum:'Cumulative',rsNote:'Cumulative return compounds the return before each reset with the current round.',resetQ:'Tap again to confirm (clears all paper trades in this account)',resetDone:'Account reset',
   paperTrades:'Paper trades',paperDivs:'Paper dividends',noPaperTrades:'No paper trades yet — tap “Paper buy” above to start.',
   quoting:'Getting price…',quotePrice:'Price',quoteDate:'Date',estFee:'Est. fees',totalBuy:'Total (to pay)',totalSell:'Total (to receive)',availCash:'Available cash',heldNow:'Currently held',sharesU:'shares',ordered:'Paper order filled',pickStock:'Pick a stock first',
   lbTitle:'Leaderboard',lbNote:'Only returns are shown; holdings are not disclosed. Not investment advice.',myRank:'My rank',lbEmpty:'No ranking yet',lbTotal:'Accounts ranked',
@@ -356,6 +364,21 @@ function clearPaidUrl(){
   try{const u=new URL(location.href);u.searchParams.delete('paid');history.replaceState(null,'',u.pathname+(u.search||'')+u.hash)}catch(e){}
 }
 const $=id=>document.getElementById(id);
+/* ---------- 隐藏数字 ---------- */
+const HKEYS=['mv','unreal','totalRet','cost','realized','divTotal','divYear','div12','yoc','payout','yearly','upcoming','alloc','holdings','trades','dividends'];
+const HID=(()=>{try{return JSON.parse(LS.get('msl_hide')||'{}')||{}}catch(e){return {}}})();
+const isH=k=>!!HID[k];
+const allH=()=>HKEYS.every(isH);
+function saveH(){LS.set('msl_hide',JSON.stringify(HID))}
+function toggleH(k){HID[k]=!HID[k];saveH()}
+function toggleAllH(){const v=!allH();HKEYS.forEach(k=>HID[k]=v);saveH();toast(t(v?'hideAllOn':'hideAllOff'))}
+const EYE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const EYEOFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A17.5 17.5 0 0 0 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></svg>';
+const eyeBtn=k=>'<button type="button" class="eye'+(isH(k)?' off':'')+'" data-hide="'+k+'" aria-label="hide">'+(isH(k)?EYEOFF:EYE)+'</button>';
+const MASK='<span class="mask">****</span>';
+const hv=(k,v)=>isH(k)?MASK:v;
+const hm=(k,v)=>isH(k)?'RM '+MASK:v;
+function drawEye(){const b=$('bEye');if(!b)return;const a=allH();b.innerHTML=a?EYEOFF:EYE;b.classList.toggle('off',a);b.style.width='40px'}
 const t=k=>(DICT[S.lang]||DICT.zh)[k]||k;
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=(n,sign)=>{n=Number(n)||0;const s=Math.abs(n).toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2});return (n<0?'−':sign&&n>0?'+':'')+'RM '+s};
@@ -460,7 +483,7 @@ function render(){
   $('fab').classList.toggle('hidden',S.tab==='paper'||S.tab==='premium');
   const fn={overview:vOverview,holdings:vHoldings,trades:vTrades,dividends:vDividends,paper:vPaperTab,premium:vPremiumTab}[S.tab];
   $('view').innerHTML=fn(d);
-  afterRender();drawMenu();
+  afterRender();drawMenu();drawEye();
   const a=document.querySelector('#tabs .on'),tb=$('tabs');if(a&&tb&&tb.clientWidth)tb.scrollLeft=a.offsetLeft-(tb.clientWidth-a.offsetWidth)/2;
 }
 const emptyBox=()=>'<div class="card empty"><b>'+t('emptyT')+'</b>'+t('emptyS')+'</div>';
@@ -488,29 +511,29 @@ function vOverview(d){
   const s=d.summary;
   if(!d.trades.length)return installCard()+emptyBox();
   const pd=d.holdings.map(h=>h.priceDate).filter(Boolean).sort().pop()||'';
-  let h=installCard()+'<div class="hero"><small>'+t('mv')+'</small><div class="big num">'+money(s.value)+'</div>'+
-    '<span class="pill">'+t('unreal')+' '+money(s.unrealized,1)+' ('+pct(s.unrealizedPct)+')</span>'+
-    '<span class="pill">'+t('totalRet')+' '+money(s.totalReturn,1)+'</span></div>';
+  let h=installCard()+'<div class="hero"><small>'+t('mv')+'</small>'+eyeBtn('mv')+'<div class="big num">'+hm('mv',money(s.value))+'</div>'+
+    '<span class="pill">'+t('unreal')+' '+(isH('unreal')?'RM '+MASK:money(s.unrealized,1)+' ('+pct(s.unrealizedPct)+')')+eyeBtn('unreal')+'</span>'+
+    '<span class="pill">'+t('totalRet')+' '+hm('totalRet',money(s.totalReturn,1))+eyeBtn('totalRet')+'</span></div>';
   h+='<div class="kpis">'+
-    kpi(t('cost'),money(s.cost))+kpi(t('realized'),money(s.realized,1),cls(s.realized))+
-    kpi(t('divTotal'),money(s.divTotal),'',1)+kpi(t('divYear'),money(s.divThisYear),'',1)+
-    kpi(t('div12'),money(s.div12m),'',1)+kpi(t('yoc'),(s.yieldOnCost*100).toFixed(2)+'%','',1)+'</div>';
+    kpi(t('cost'),hm('cost',money(s.cost)),'',0,'cost')+kpi(t('realized'),hm('realized',money(s.realized,1)),isH('realized')?'':cls(s.realized),0,'realized')+
+    kpi(t('divTotal'),hm('divTotal',money(s.divTotal)),'',1,'divTotal')+kpi(t('divYear'),hm('divYear',money(s.divThisYear)),'',1,'divYear')+
+    kpi(t('div12'),hm('div12',money(s.div12m)),'',1,'div12')+kpi(t('yoc'),hv('yoc',(s.yieldOnCost*100).toFixed(2)+'%'),'',1,'yoc')+'</div>';
   h+=payoutCard(d);
-  h+='<div class="card"><h3>'+t('yearlyDiv')+'</h3>'+yearChart(d)+'</div>';
-  if(d.upcoming.length)h+='<div class="card"><h3>'+t('upcoming')+'</h3>'+d.upcoming.map(u=>
-    '<div class="item"><div class="main"><div class="t">'+esc(u.name)+'</div><div class="s">'+esc(u.code)+' · '+t('exDate')+' '+esc(u.exDate)+'</div></div><div class="r"><b>'+money(u.amount)+'</b><div class="s">'+dps(u.dps)+' × '+int(u.shares)+'</div></div></div>').join('')+'</div>';
-  if(d.holdings.length)h+='<div class="card"><h3>'+t('alloc')+'</h3>'+d.holdings.map(x=>
-    '<div class="wrow"><div><span><b>'+esc(x.name)+'</b> <span class="s" style="color:var(--mute)">'+esc(x.code)+'</span></span><span class="num">'+(x.weight*100).toFixed(1)+'% · '+money(x.value)+'</span></div><div class="wbar"><i style="width:'+(x.weight*100).toFixed(1)+'%"></i></div></div>').join('')+'</div>';
+  h+='<div class="card"><h3 class="hh">'+t('yearlyDiv')+eyeBtn('yearly')+'</h3>'+yearChart(d)+'</div>';
+  if(d.upcoming.length)h+='<div class="card"><h3 class="hh">'+t('upcoming')+eyeBtn('upcoming')+'</h3>'+d.upcoming.map(u=>
+    '<div class="item"><div class="main"><div class="t">'+esc(u.name)+'</div><div class="s">'+esc(u.code)+' · '+t('exDate')+' '+esc(u.exDate)+'</div></div><div class="r"><b>'+hm('upcoming',money(u.amount))+'</b><div class="s">'+dps(u.dps)+' × '+hv('upcoming',int(u.shares))+'</div></div></div>').join('')+'</div>';
+  if(d.holdings.length)h+='<div class="card"><h3 class="hh">'+t('alloc')+eyeBtn('alloc')+'</h3>'+d.holdings.map(x=>
+    '<div class="wrow"><div><span><b>'+esc(x.name)+'</b> <span class="s" style="color:var(--mute)">'+esc(x.code)+'</span></span><span class="num">'+(x.weight*100).toFixed(1)+'% · '+hm('alloc',money(x.value))+'</span></div><div class="wbar"><i style="width:'+(x.weight*100).toFixed(1)+'%"></i></div></div>').join('')+'</div>';
   h+='<div class="small">'+t('priceNote')+esc(pd||'—')+'</div>';
   h+=moomooCard(d.moomoo,1);
   return h;
 }
-function kpi(l,v,c,gold){return '<div class="kpi'+(gold?' gold':'')+'"><span>'+l+'</span><b class="'+(c||'')+'">'+v+'</b></div>'}
+function kpi(l,v,c,gold,hk){return '<div class="kpi'+(gold?' gold':'')+'"><span>'+l+(hk?eyeBtn(hk):'')+'</span><b class="'+(c||'')+'">'+v+'</b></div>'}
 
 function poRow(x){
   const pd=x.payDate,dt=pd?'<div class="po-dt"><b>'+(+pd.slice(8,10))+'</b>'+(S.lang==='en'?pd.slice(5,7)+'/'+pd.slice(2,4):(+pd.slice(5,7))+t('poMonth'))+'</div>':'<div class="po-dt"><b>—</b>'+t('poTbd')+'</div>';
   const tg={soon:'poTagSoon',pending:'poTagPending',paid:'poTagPaid'}[x.status];
-  return '<div class="item" style="align-items:center">'+dt+'<div class="main"><div class="t">'+esc(x.name)+'<span class="po-tag '+x.status+'">'+t(tg)+'</span></div><div class="s">'+esc(x.code)+' · '+dps(x.dps)+' × '+int(x.shares)+(x.status==='pending'?' · '+t('poPendingS'):'')+'</div></div><div class="r"><span class="po-amt'+(x.status==='pending'?' dim':'')+'">'+money(x.amount)+'</span></div></div>';
+  return '<div class="item" style="align-items:center">'+dt+'<div class="main"><div class="t">'+esc(x.name)+'<span class="po-tag '+x.status+'">'+t(tg)+'</span></div><div class="s">'+esc(x.code)+' · '+dps(x.dps)+' × '+hv('payout',int(x.shares))+(x.status==='pending'?' · '+t('poPendingS'):'')+'</div></div><div class="r"><span class="po-amt'+(x.status==='pending'?' dim':'')+'">'+hm('payout',money(x.amount))+'</span></div></div>';
 }
 function payoutCard(d){
   const prem=d.plan&&d.plan.premium;
@@ -521,14 +544,14 @@ function payoutCard(d){
   const P=d.payouts,yr=(d.today||today()).slice(0,4),soon=P.filter(x=>x.status==='soon'),pend=P.filter(x=>x.status==='pending'),
     paid=P.filter(x=>x.status==='paid'&&x.payDate.slice(0,4)===yr).sort((a,b)=>a.payDate<b.payDate?1:-1);
   const sumS=soon.reduce((a,x)=>a+x.amount,0),sumP=paid.reduce((a,x)=>a+x.amount,0);
-  let h='<div class="card"><div class="po-hd"><h3>'+t('poTitle')+'</h3><span class="po-badge">'+t('poMember')+'</span></div>'+
-    '<div class="kpis">'+kpi(t('poSoonSum'),money(sumS),'',1)+kpi(t('poPaidYear'),money(sumP),'',1)+'</div>';
+  let h='<div class="card"><div class="po-hd"><h3>'+t('poTitle')+'</h3><span><span class="po-badge">'+t('poMember')+'</span>'+eyeBtn('payout')+'</span></div>'+
+    '<div class="kpis">'+kpi(t('poSoonSum'),hm('payout',money(sumS)),'',1)+kpi(t('poPaidYear'),hm('payout',money(sumP)),'',1)+'</div>';
   if(!soon.length&&!pend.length&&!paid.length)h+='<div class="hint" style="margin-top:12px">'+t('poEmpty')+'</div>';
   if(soon.length)h+='<div class="po-sec">'+t('poSoon')+'</div>'+soon.map(poRow).join('');
   if(pend.length)h+='<div class="po-sec">'+t('poPending')+'</div>'+pend.map(poRow).join('');
   if(paid.length){
     const m=Array(12).fill(0);paid.forEach(x=>{m[+x.payDate.slice(5,7)-1]+=x.amount});const mx=Math.max(...m)||1;
-    h+='<div class="po-sec">'+t('poPaid')+'</div><div class="po-bars">'+m.map((v,i)=>'<i'+(v?'':' class="z"')+' style="height:'+(v?Math.max(4,Math.round(v/mx*100)):3)+(v?'%':'px')+'" title="'+(i+1)+' · '+money(v)+'"></i>').join('')+'</div><div class="po-ml">'+m.map((v,i)=>'<span>'+(i+1)+'</span>').join('')+'</div>'+paid.map(poRow).join('');
+    h+='<div class="po-sec">'+t('poPaid')+'</div><div class="po-bars">'+m.map((v,i)=>'<i'+(v?'':' class="z"')+' style="height:'+(v?Math.max(4,Math.round(v/mx*100)):3)+(v?'%':'px')+'" title="'+(i+1)+(isH('payout')?'':' · '+money(v))+'"></i>').join('')+'</div><div class="po-ml">'+m.map((v,i)=>'<span>'+(i+1)+'</span>').join('')+'</div>'+paid.map(poRow).join('');
   }
   return h+'<div class="small" style="margin-top:10px">'+t('poNote')+'</div></div>';
 }
@@ -545,35 +568,37 @@ function yearChart(d){
     const segs=top.map((c,i)=>[y.byCode[c]||0,PAL[i]]);const rest=y.total-segs.reduce((a,b)=>a+b[0],0);
     if(rest>0.005)segs.push([rest,PAL[5]]);
     const bh=Math.max(3,Math.round(y.total/max*160));
-    return '<div class="col" title="'+esc(y.year)+': '+money(y.total)+'"><div class="v"'+(y.year===cur?' style="color:var(--brand)"':'')+'>'+short(y.total)+'</div><div class="bar" style="height:'+bh+'px">'+
+    return '<div class="col" title="'+esc(y.year)+(isH('yearly')?'':': '+money(y.total))+'"><div class="v"'+(y.year===cur?' style="color:var(--brand)"':'')+'>'+(isH('yearly')?'**':short(y.total))+'</div><div class="bar" style="height:'+bh+'px">'+
       segs.map(s=>'<i style="height:'+(s[0]/y.total*bh).toFixed(1)+'px;background:'+s[1]+'"></i>').join('')+'</div></div>'}).join('')+'</div>';
   bars+='<div class="yrs">'+ys.map(y=>'<span'+(y.year===cur?' style="color:var(--brand);font-weight:700"':'')+'>'+esc(y.year)+'</span>').join('')+'</div>';
   bars+='<div class="legend">'+top.map((c,i)=>'<span><i style="background:'+PAL[i]+'"></i>'+esc(names[c]||c)+'</span>').join('')+(Object.keys(tot).length>5?'<span><i style="background:'+PAL[5]+'"></i>'+t('others')+'</span>':'')+'</div>';
   const codes=Object.keys(tot).sort((a,b)=>tot[b]-tot[a]);
   const yr=ys.slice().reverse();
   bars+='<div class="scroll" style="margin-top:14px"><table><thead><tr><th>'+t('byStock')+'</th>'+yr.map(y=>'<th>'+esc(y.year)+'</th>').join('')+'<th>'+t('total')+'</th></tr></thead><tbody>'+
-    codes.map(c=>'<tr><td title="'+esc(names[c]||c)+'">'+esc(names[c]||c)+'</td>'+yr.map(y=>'<td>'+(y.byCode[c]?n2(y.byCode[c]):'')+'</td>').join('')+'<td><b>'+n2(tot[c])+'</b></td></tr>').join('')+
-    '<tr><td><b>'+t('total')+'</b></td>'+yr.map(y=>'<td><b>'+n2(y.total)+'</b></td>').join('')+'<td><b>'+n2(d.summary.divTotal)+'</b></td></tr></tbody></table></div>';
+    codes.map(c=>'<tr><td title="'+esc(names[c]||c)+'">'+esc(names[c]||c)+'</td>'+yr.map(y=>'<td>'+(y.byCode[c]?hv('yearly',n2(y.byCode[c])):'')+'</td>').join('')+'<td><b>'+hv('yearly',n2(tot[c]))+'</b></td></tr>').join('')+
+    '<tr><td><b>'+t('total')+'</b></td>'+yr.map(y=>'<td><b>'+hv('yearly',n2(y.total))+'</b></td>').join('')+'<td><b>'+hv('yearly',n2(d.summary.divTotal))+'</b></td></tr></tbody></table></div>';
   return bars;
 }
 
 function vHoldings(d){
   if(!d.trades.length)return emptyBox();
-  let h='<div class="card">'+(d.holdings.length?holdRows(d.holdings)
+  let h=hideBar('holdings','hidePage')+'<div class="card">'+(d.holdings.length?holdRows(d.holdings)
     :'<div class="empty" style="padding:20px">—</div>')+'</div>';
   h+=closedCard(d);
   return h;
 }
-function holdRows(list){
+function hideBar(k,lbl){return '<div class="hbar"><span>'+t(lbl)+'</span><button type="button" class="sw'+(isH(k)?' on':'')+'" data-hide="'+k+'" role="switch" aria-checked="'+isH(k)+'"><i></i></button></div>'}
+function holdRows(list,k){
+  k=k||'holdings';
   return list.map(x=>
     '<div class="hold"><div class="item"><div class="main"><div class="t">'+esc(x.name)+'</div><div class="s">'+esc(x.code)+' · '+t('avg')+' '+px(x.avgCost)+' · '+t('price')+' '+(x.price?px(x.price):t('noPrice'))+'</div></div>'+
-    '<div class="r"><b class="num">'+money(x.value)+'</b><div class="'+cls(x.pl)+'">'+(x.pl==null?'—':money(x.pl,1))+' <span class="s">'+pct(x.plPct)+'</span></div></div></div>'+
-    '<div class="kv"><div>'+t('shares')+'<b>'+int(x.shares)+(x.shares%100===0?' <span class="s">('+int(x.shares/100)+' '+t('lots')+')</span>':'')+'</b></div><div>'+t('cost')+'<b>'+money(x.cost)+'</b></div><div>'+t('divGot')+'<b style="color:var(--gold)">'+money(x.dividends)+'</b></div></div></div>').join('');
+    '<div class="r"><b class="num">'+hm(k,money(x.value))+'</b><div class="'+cls(x.pl)+'">'+(x.pl==null?'—':hm(k,money(x.pl,1)))+' <span class="s">'+pct(x.plPct)+'</span></div></div></div>'+
+    '<div class="kv"><div>'+t('shares')+'<b>'+(isH(k)?MASK:int(x.shares)+(x.shares%100===0?' <span class="s">('+int(x.shares/100)+' '+t('lots')+')</span>':''))+'</b></div><div>'+t('cost')+'<b>'+hm(k,money(x.cost))+'</b></div><div>'+t('divGot')+'<b style="color:var(--gold)">'+hm(k,money(x.dividends))+'</b></div></div></div>').join('');
 }
 function closedCard(d){
   let h='';
   if(d.closed.length)h+='<div class="card"><h3>'+t('closed')+'</h3>'+d.closed.map(x=>
-    '<div class="item"><div class="main"><div class="t">'+esc(x.name)+'</div><div class="s">'+esc(x.code)+' · '+t('divGot')+' '+money(x.dividends)+'</div></div><div class="r"><span class="s">'+t('realized')+'</span><div class="'+cls(x.realized)+'"><b>'+money(x.realized,1)+'</b></div></div></div>').join('')+'</div>';
+    '<div class="item"><div class="main"><div class="t">'+esc(x.name)+'</div><div class="s">'+esc(x.code)+' · '+t('divGot')+' '+hm('holdings',money(x.dividends))+'</div></div><div class="r"><span class="s">'+t('realized')+'</span><div class="'+(isH('holdings')?'':cls(x.realized))+'"><b>'+hm('holdings',money(x.realized,1))+'</b></div></div></div>').join('')+'</div>';
   return h;
 }
 
@@ -582,10 +607,11 @@ function vTrades(d){
   const names={};d.holdings.concat(d.closed).forEach(x=>names[x.code]=x.name);
   const q=S.q.toLowerCase();
   const list=d.trades.slice().sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0).filter(x=>!q||(x.code+' '+(names[x.code]||'')+' '+x.note).toLowerCase().includes(q));
-  return exportBar()+'<div class="card"><input id="tq" placeholder="'+esc(t('search'))+'" value="'+esc(S.q)+'">'+list.map(x=>
+  const hk='trades';
+  return exportBar()+hideBar(hk,'hideTrades')+'<div class="card"><input id="tq" placeholder="'+esc(t('search'))+'" value="'+esc(S.q)+'">'+list.map(x=>
     '<div class="item"><div class="main"><div class="t"><span class="tag '+x.type+'">'+t(x.type==='BUY'?'buy':'sell')+'</span>'+esc(names[x.code]||x.code)+'</div>'+
-    '<div class="s">'+esc(x.date)+' · '+esc(x.code)+' · '+int(x.qty)+' × '+px(x.price)+(x.fee?' · '+t('fee').split(' ')[0]+' '+(+x.fee).toFixed(2):'')+(x.note?' · '+esc(x.note):'')+'</div></div>'+
-    '<div class="r"><b>'+money(x.price*x.qty)+'</b><div><button class="link" data-edit="'+esc(x.id)+'">'+t('edit')+'</button></div></div></div>').join('')+'</div>';
+    '<div class="s">'+esc(x.date)+' · '+esc(x.code)+' · '+hv(hk,int(x.qty))+' × '+px(x.price)+(x.fee?' · '+t('fee').split(' ')[0]+' '+hv(hk,(+x.fee).toFixed(2)):'')+(x.note?' · '+esc(x.note):'')+'</div></div>'+
+    '<div class="r"><b>'+hm(hk,money(x.price*x.qty))+'</b><div><button class="link" data-edit="'+esc(x.id)+'">'+t('edit')+'</button></div></div></div>').join('')+'</div>';
 }
 
 const DIV_TAX_LIMIT=100000;
@@ -597,17 +623,17 @@ function yearDivCard(d){
   if(!ys.length)return '';
   return '<div class="card ydcard"><h3>'+t('ydTitle')+'</h3>'+ys.map(y=>
     '<div class="item"><div class="main"><div class="t">'+esc(y)+'</div><div class="s">'+cnt[y]+' '+t('ydCount')+(tot[y]>DIV_TAX_LIMIT?' · <span class="down ydwarn">'+t('ydWarn')+'</span>':'')+'</div></div>'+
-    '<div class="r"><b style="color:var(--gold)">'+money(tot[y])+'</b></div></div>').join('')+'</div>';
+    '<div class="r"><b style="color:var(--gold)">'+hm('dividends',money(tot[y]))+'</b></div></div>').join('')+'</div>';
 }
 function vDividends(d){
   const years=[...new Set(d.dividends.map(x=>x.exDate.slice(0,4)))];
   const sel=S.divYear,list=d.dividends.filter(x=>sel==='all'||x.exDate.startsWith(sel));
   const sum=list.reduce((a,b)=>a+b.amount,0);
   let h=exportBar()+yearDivCard(d)+'<div class="chips"><button class="chip'+(sel==='all'?' on':'')+'" data-y="all">'+t('all')+'</button>'+years.map(y=>'<button class="chip'+(sel===y?' on':'')+'" data-y="'+esc(y)+'">'+esc(y)+'</button>').join('')+'</div>';
-  h+='<div class="kpis" style="grid-template-columns:1fr"><div class="kpi gold"><span>'+(sel==='all'?t('divTotal'):sel+' '+t('dividends'))+'</span><b>'+money(sum)+'</b></div></div>';
+  h+='<div class="kpis" style="grid-template-columns:1fr"><div class="kpi gold"><span>'+(sel==='all'?t('divTotal'):sel+' '+t('dividends'))+'</span><b>'+hm('dividends',money(sum))+'</b></div></div>';
   h+='<div class="card">'+(list.length?list.map(x=>
     '<div class="item"><div class="main"><div class="t">'+esc(x.name)+'</div><div class="s">'+esc(x.code)+' · '+t('exDate')+' '+esc(x.exDate)+'</div></div>'+
-    '<div class="r"><b style="color:var(--gold)">'+money(x.amount)+'</b><div class="s">'+dps(x.dps)+' × '+int(x.shares)+'</div></div></div>').join(''):'<div class="empty" style="padding:24px">'+t('noDiv')+'</div>')+'</div>';
+    '<div class="r"><b style="color:var(--gold)">'+hm('dividends',money(x.amount))+'</b><div class="s">'+dps(x.dps)+' × '+hv('dividends',int(x.shares))+'</div></div></div>').join(''):'<div class="empty" style="padding:24px">'+t('noDiv')+'</div>')+'</div>';
   h+='<div class="small">'+t('divNote')+'</div>';
   return h;
 }
@@ -690,6 +716,8 @@ function isPrem(){
   if(S.data&&S.data.plan)return !!S.data.plan.premium;
   return !!(S.paper&&S.paper.plan&&S.paper.plan.premium);
 }
+const lbName=n=>String(n==null?'':n).split('@')[0];
+const rsLine=(n,c)=>(+n>0?'<span class="rs">'+t('rsCount')+' '+int(n)+' '+t('rsTimes')+(c==null?'':' · '+t('rsCum')+' <b class="'+cls(c)+'">'+pct(c)+'</b>')+'</span>':'');
 const acn=n=>{n=String(n==null?'':n);const m=S.lang==='en'&&/^模拟账户\s*(\d+)$/.exec(n);return m?'Paper account '+m[1]:n};
 function moomooCard(m,small){
   if(!m||!m.url||String(m.url).indexOf('https://')!==0)return '';
@@ -1004,7 +1032,7 @@ function vPaper(p){
   let h='<div class="chips">'+accts.map(x=>'<button class="chip'+(x.id===p.accountId?' on':'')+'" data-pa="'+esc(x.id)+'">'+esc(acn(x.name))+'</button>').join('')+'<button class="chip" data-pnew="1">'+t('newAcct')+'</button></div>';
   h+='<div class="hero"><small>'+t('pEquity')+'</small><div class="big num">'+money(a.equity)+'</div>'+
     '<span class="pill">'+t('pRet')+' '+money(a.returnAmt,1)+' ('+(a.returnPct==null?'—':pct(a.returnPct))+')</span>'+
-    '<span class="pill">'+t('pCash')+' '+money(a.cash)+'</span><span class="pill">'+t('pInit')+' '+money(a.cash0)+'</span></div>';
+    '<span class="pill">'+t('pCash')+' '+money(a.cash)+'</span><span class="pill">'+t('pInit')+' '+money(a.cash0)+'</span>'+(+a.resets>0?'<span class="pill">'+t('rsCount')+' '+int(a.resets)+' '+t('rsTimes')+(a.cumPct==null?'':' · '+t('rsCum')+' '+pct(a.cumPct))+'</span>':'')+'</div>';
   h+='<div class="card"><h3>'+t('vsTitle')+'</h3><div class="vs"><div class="kpi"><span>'+t('vsPaper')+'</span><b class="'+cls(a.returnPct)+'">'+(a.returnPct==null?'—':pct(a.returnPct))+'</b></div>'+
     '<div class="kpi"><span>'+t('vsReal')+'</span><b class="'+cls(p.realReturnPct)+'">'+(p.realReturnPct==null?'—':pct(p.realReturnPct))+'</b></div></div></div>';
   h+='<div class="kpis">'+kpi(t('pMv'),money(s.value))+kpi(t('realized'),money(s.realized,1),cls(s.realized))+kpi(t('divTotal'),money(s.divTotal),'',1)+kpi(t('divYear'),money(s.divThisYear),'',1)+'</div>';
@@ -1031,9 +1059,9 @@ function vLeaderboard(lb){
   if(!lb||!lb.list||!lb.list.length)h+='<div class="empty" style="padding:20px">'+t('lbEmpty')+'</div>';
   else{
     if(lb.myRank)h+='<div class="hint" style="margin:0 0 8px"><b>'+t('myRank')+' #'+esc(lb.myRank)+'</b>'+(lb.total?' / '+esc(lb.total)+' '+t('lbTotal'):'')+'</div>';
-    h+=lb.list.map(r=>'<div class="lbrow'+(r.me?' me':'')+'"><span class="rk">'+esc(r.rank)+'</span><span class="main"><b>'+esc(r.name)+'</b> <span class="s" style="color:var(--mute)">'+esc(acn(r.account||''))+'</span></span><b class="num '+cls(r.returnPct)+'">'+pct(r.returnPct)+'</b></div>').join('');
+    h+=lb.list.map(r=>'<div class="lbrow'+(r.me?' me':'')+'"><span class="rk">'+esc(r.rank)+'</span><span class="main"><b>'+esc(lbName(r.name))+'</b> <span class="s" style="color:var(--mute)">'+esc(acn(r.account||''))+'</span>'+rsLine(r.resets,r.cumPct)+'</span><b class="num '+cls(r.returnPct)+'">'+pct(r.returnPct)+'</b></div>').join('');
   }
-  return h+'<div class="small">'+(lb&&lb.updated?t('lbUpd')+esc(String(lb.updated).slice(5,16))+t('lbPrice')+' ':'')+t('lbNote')+'</div></div>';
+  return h+'<div class="small">'+(lb&&lb.list&&lb.list.some(r=>+r.resets>0)?t('rsNote')+' ':'')+(lb&&lb.updated?t('lbUpd')+esc(String(lb.updated).slice(5,16))+t('lbPrice')+' ':'')+t('lbNote')+'</div></div>';
 }
 async function paperReset(b){
   if(!b.dataset.sure){b.dataset.sure=1;b.textContent=t('resetQ');clearTimeout(paperReset.h);paperReset.h=setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent=t('resetAcct')}},5000);return}
@@ -1135,6 +1163,7 @@ $('aResend').onclick=async()=>{try{await call('resend',{email:$('aEmail').value.
 $('aLang').onclick=$('bLang').onclick=toggleLang;
 $('tabs').addEventListener('click',e=>{const v=e.target.dataset.v;if(v)setTab(v)});
 $('fab').onclick=()=>openTrade(null);
+$('bEye').onclick=()=>{toggleAllH();render()};
 $('bMenu').onclick=e=>{e.stopPropagation();$('menu').classList.toggle('hidden')};
 document.addEventListener('click',e=>{if(!$('menu').contains(e.target))$('menu').classList.add('hidden')});
 $('mRemind').onclick=toggleRemind;
@@ -1142,6 +1171,7 @@ $('mOut').onclick=async()=>{try{await call('logout')}catch(e){}logoutLocal()};
 $('mPw').onclick=()=>{$('menu').classList.add('hidden');openPw()};
 $('bRefresh').onclick=async()=>{const b=$('bRefresh');b.disabled=true;try{const r=await call('refreshMine');toast(r.wait?t('refreshWait'):t('refreshed'));await load()}catch(e){toast(errMsg(e))}finally{b.disabled=false}};
 $('view').addEventListener('click',e=>{
+  const hd=e.target.closest('[data-hide]');if(hd){toggleH(hd.dataset.hide);render();return}
   if(e.target.closest('[data-poup]')){setTab('premium');return}
   if(e.target.closest('[data-inst]')){doInstall();return}
   if(e.target.closest('[data-inst-later]')){LS.set('msl_inst_later',String(Date.now()+30*864e5));render();return}
