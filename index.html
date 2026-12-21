@@ -139,6 +139,7 @@ th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:
 #toast.show{opacity:1}
 .loading{padding:60px 0;text-align:center;color:var(--mute)}
 .small{font-size:12px;color:var(--mute);margin-top:10px}
+.vst{margin-top:10px;background:var(--brand2);border-radius:10px;padding:8px 10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;cursor:pointer}.vst>div>span{font-size:11.5px;color:var(--mute)}.vst>div>b{display:block;font-size:14px;margin-top:1px}.vtag{display:inline-block;font-size:10.5px;border-radius:5px;padding:0 5px;margin-left:4px;font-weight:600;vertical-align:1px;background:#d9efe3;color:var(--up)}.vtag.w{background:var(--gold2);color:var(--gold)}.vlk{display:flex;justify-content:space-between;align-items:center;margin-top:8px;background:var(--gold2);color:var(--gold);border-radius:9px;padding:7px 10px;font-size:12.5px;cursor:pointer}.vrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.vrow .k{color:var(--mute)}.vrow input{width:120px;text-align:right;border:2px solid var(--brand);border-radius:8px;padding:5px 8px;font-weight:700;margin:0}.vbig{background:var(--brand);color:#fff;border-radius:12px;padding:12px 14px;margin-top:12px;display:flex;justify-content:space-between;align-items:center}.vbig b{font-size:22px}.vdisc{font-size:11.5px;color:var(--mute);margin-top:8px}
 .menu{position:absolute;right:14px;top:54px;background:var(--card);border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.18);padding:6px;min-width:190px;z-index:9}
 .menu button{display:block;width:100%;text-align:left;padding:11px 12px;border-radius:8px}.menu button:hover{background:var(--brand2)}
 .menu div{padding:8px 12px;font-size:12.5px;color:var(--mute);border-bottom:1px solid var(--line);overflow:hidden;text-overflow:ellipsis}
@@ -244,7 +245,7 @@ const DICT = {
   paperNote:'模拟交易以 Yahoo Finance 最新收盘／延迟价成交；股息在除权日记入现金，按除权日前一天持股计算，税前；手续费为估算。现金 = 初始资金 − 买入 + 卖出 + 股息。',
   moomooBtn:'用真钱开户 →',payDefault:'请转账到：（银行／TNG 资料，由管理员在后台填写），备注写你的注册电邮',moomooFine:'推荐连结：你经此连结开户，本站可能获得奖励。投资有风险，本站不提供投资建议。',
   memberUntil:'会员有效至',memberOn:'已开通：最多 5 个模拟账户、导出 Excel 报表、除权日电邮提醒',planMonth:'月费',planYear:'年费',perMonth:'/ 月',perYear:'/ 年',savePct:'省',
-  featTitle:'功能对照',featFree:'免费',featPaid:'付费',f1:'记账与历年股息',f2:'1 个模拟账户',f3:'最多 5 个模拟账户',f4:'导出 Excel 报表',f5:'除权日电邮提醒',f6:'排行榜',
+  vPE:'本益比',vFPE:'预期本益比',vPay:'派息比率',vX:' 倍',vStable:'稳',vWatch:'留意',vReit:'REIT',vNA:'资料不足',vDisc:'仅供参考，不是买卖建议。',vLock:'计算器、和 5 年平均及同行比较',vMem:'会员',vTitle:'估值',vCalc:'预期盈利计算器',vTtm:'过去 12 个月净利（百万）',vOne:'扣一次性收入（百万）',vG:'最新一季同比增长（%）',vSh:'股数（百万）',vEps:'预期每股盈利',vRes:'预期本益比',vCmp:'和过去比、和同行比',vNow:'现在本益比',v5:'过去 5 年平均',v5n:'（{n} 年有盈利）',vPeer:'同行中位数',vPeerN:'（{g}，{n} 家）',vLow:'低',vHigh:'高',vGrow:'预期本益比比现在低：盈利在增长',vFall:'预期本益比比现在高：盈利在减少',vYoung:'上市未满 5 年',vAsOf:'数据更新于 ',vClose:'关闭',vOpen:'打开计算器和比较',vPayNote:'派息比率 = 股息 ÷ 盈利。100% 以下：盈利够付股息；REIT 规定派大部分盈利，90% 以上属正常；超过 100%：派的比赚的多。',vCalcNote:'预期盈利 =（过去 12 个月净利 − 一次性收入）×（1 + 最新一季同比增长）。框内数字可以改。',f7:'每笔股息的派发日和入账金额',f8:'本益比、预期本益比、派息比率',f9:'可改数字的估值计算器',f10:'和过去 5 年、同行的估值比较',f11:'模拟交易里打开计算器和比较',featTitle:'功能对照',featFree:'免费',featPaid:'付费',f1:'记账与历年股息',f2:'1 个模拟账户',f3:'最多 5 个模拟账户',f4:'导出 Excel 报表',f5:'除权日电邮提醒',f6:'排行榜',
   payTitle:'付款与升级',payStep:'先按下方资料付款，再选择方案、填写付款参考号并提交，管理员审核后开通。',choosePlan:'选择方案',refLabel:'付款参考号（转账单号或备注，必填）',submitUp:'提交付款',upSent:'已提交，等待审核',myReqs:'申请记录',noReqs:'还没有申请记录',
   st_pending:'待审核',st_active:'已开通',st_rejected:'已拒绝',st_revoked:'已撤销',plan_month:'月费',plan_year:'年费',plan_manual:'手动开通',until:'到期',
   exportCsv:'导出 Excel 报表',exportNeedPrem:'导出是会员功能，请先升级',exported:'已导出',remindOn:'除权日提醒：开',remindOff:'除权日提醒：关',remindNeedPrem:'除权日提醒是会员功能，请先升级',
@@ -311,7 +312,7 @@ const DICT = {
   paperNote:'Paper trades fill at the latest Yahoo Finance close / delayed price. Dividends are credited to cash on the ex-date, based on shares held the day before, gross. Fees are estimates. Cash = starting cash − buys + sells + dividends.',
   moomooBtn:'Open a real account →',payDefault:'Transfer to: (bank / TNG details, to be filled in by the administrator). Put your registered email in the transfer reference.',moomooFine:'Referral link: you may earn the site a reward if you open an account through it. Investing involves risk; this site gives no investment advice.',
   memberUntil:'Member until',memberOn:'Active: up to 5 paper accounts, Excel report export, ex-date email reminders',planMonth:'Monthly',planYear:'Yearly',perMonth:'/ month',perYear:'/ year',savePct:'Save',
-  featTitle:'Free vs paid',featFree:'Free',featPaid:'Paid',f1:'Trade log & yearly dividends',f2:'1 paper account',f3:'Up to 5 paper accounts',f4:'Export Excel report',f5:'Ex-date email reminders',f6:'Leaderboard',
+  vPE:'P/E',vFPE:'Forward P/E',vPay:'Payout',vX:'x',vStable:'OK',vWatch:'Watch',vReit:'REIT',vNA:'Not enough data',vDisc:'For reference only. Not a buy or sell recommendation.',vLock:'Calculator, 5-year and peer comparison',vMem:'Member',vTitle:'Valuation',vCalc:'Forward earnings calculator',vTtm:'Net profit, last 12 months (m)',vOne:'Less one-off income (m)',vG:'Latest quarter YoY growth (%)',vSh:'Shares (m)',vEps:'Forward EPS',vRes:'Forward P/E',vCmp:'Versus its past and its peers',vNow:'P/E now',v5:'5-year average',v5n:' ({n} profitable years)',vPeer:'Peer median',vPeerN:' ({g}, {n} companies)',vLow:'lower',vHigh:'higher',vGrow:'Forward P/E is below today: earnings are growing',vFall:'Forward P/E is above today: earnings are falling',vYoung:'Listed under 5 years',vAsOf:'Data as of ',vClose:'Close',vOpen:'Open calculator and comparison',vPayNote:'Payout = dividends ÷ earnings. Under 100%: earnings cover the dividend. REITs must pay out most earnings, so 90%+ is normal. Over 100%: paying more than it earns.',vCalcNote:'Forward earnings = (last 12 months net profit − one-off income) × (1 + latest quarter YoY growth). You can edit the boxes.',f7:'Payment date and amount of every dividend',f8:'P/E, forward P/E, payout ratio',f9:'Editable valuation calculator',f10:'5-year and peer valuation comparison',f11:'Calculator and comparison in paper trading',featTitle:'Free vs paid',featFree:'Free',featPaid:'Paid',f1:'Trade log & yearly dividends',f2:'1 paper account',f3:'Up to 5 paper accounts',f4:'Export Excel report',f5:'Ex-date email reminders',f6:'Leaderboard',
   payTitle:'Pay & upgrade',payStep:'Pay using the details below, then choose a plan, enter your payment reference and submit. An administrator will activate it.',choosePlan:'Choose a plan',refLabel:'Payment reference (transfer ID or note, required)',submitUp:'Submit payment',upSent:'Submitted — awaiting review',myReqs:'My requests',noReqs:'No requests yet',
   st_pending:'Pending',st_active:'Active',st_rejected:'Rejected',st_revoked:'Revoked',plan_month:'Monthly',plan_year:'Yearly',plan_manual:'Granted',until:'until',
   exportCsv:'Export Excel report',exportNeedPrem:'Export is a member feature — please upgrade',exported:'Exported',remindOn:'Ex-date reminders: on',remindOff:'Ex-date reminders: off',remindNeedPrem:'Ex-date reminders are a member feature — please upgrade',
@@ -590,12 +591,54 @@ function vHoldings(d){
   return h;
 }
 function hideBar(k,lbl){return '<div class="hbar"><span>'+t(lbl)+'</span><button type="button" class="sw'+(isH(k)?' on':'')+'" data-hide="'+k+'" role="switch" aria-checked="'+isH(k)+'"><i></i></button></div>'}
+
+/* ---------- 估值 ---------- */
+const PVAL={};
+function valOf(c){return (S.data&&S.data.val&&S.data.val[c])||(S.paper&&S.paper.val&&S.paper.val[c])||PVAL[c]||null}
+const vNum=x=>x==null||!isFinite(x)?null:+x;
+function vFwd(v,one,g){v=v||{};const ttm=vNum(v.ttm),sh=vNum(v.sh),px=vNum(v.px);if(ttm==null||!sh||!px)return null;
+  const e=(ttm-(+one||0))*(1+(g==null?(+v.g||0):g))/sh;return e>0?{eps:e,pe:px/e}:null}
+const vX=x=>x==null?'—':(Math.round(x*10)/10).toFixed(1)+t('vX');
+function vPayTag(v){const p=vNum(v.payout);if(p==null)return '<b>—</b>';
+  const tg=v.reit?'<span class="vtag">'+t('vReit')+'</span>':p>1?'<span class="vtag w">'+t('vWatch')+'</span>':'<span class="vtag">'+t('vStable')+'</span>';
+  return '<b>'+Math.round(p*100)+'%'+tg+'</b>'}
+function valStrip(c){const v=valOf(c);if(!v)return '';const f=vFwd(v,0);
+  return '<div class="vst" data-val="'+esc(c)+'"><div><span>'+t('vPE')+'</span><b>'+(vNum(v.pe)>0?vX(+v.pe):t('vNA'))+'</b></div><div><span>'+t('vFPE')+'</span><b>'+(f?vX(f.pe):'—')+'</b></div><div><span>'+t('vPay')+'</span>'+vPayTag(v)+'</div></div>'+
+   (isPrem()?'':'<div class="vlk" data-val="'+esc(c)+'"><span>🔒 '+t('vLock')+'</span><span class="vtag w">'+t('vMem')+'</span></div>')}
+function vOneGet(c){return +LS.get('msl_one_'+c)||0}
+function valBody(c){const v=valOf(c)||{},prem=isPrem();
+  let h='<div class="vrow"><span class="k">'+t('vPE')+'</span><b>'+(vNum(v.pe)>0?vX(+v.pe):t('vNA'))+'</b></div><div class="vrow"><span class="k">'+t('vPay')+'</span>'+vPayTag(v)+'</div>';
+  if(!prem){const f0=vFwd(v,0);return h+'<div class="vrow"><span class="k">'+t('vFPE')+'</span><b>'+(f0?vX(f0.pe):'—')+'</b></div>'+'<div class="vlk" data-vup="1"><span>🔒 '+t('vLock')+'</span><span class="vtag w">'+t('vMem')+'</span></div><div class="vdisc">'+t('vDisc')+'</div>'}
+  const one=vOneGet(c),g=v.g==null?0:+v.g;
+  h+='<h3 style="margin-top:14px">'+t('vCalc')+'</h3><div data-vc="'+esc(c)+'">'+
+   '<div class="vrow"><span class="k">'+t('vTtm')+'</span><b>'+(vNum(v.ttm)==null?'—':n2(+v.ttm))+'</b></div>'+
+   '<div class="vrow"><span class="k">'+t('vOne')+'</span><input type="number" inputmode="decimal" data-vin="one" value="'+one+'"></div>'+
+   '<div class="vrow"><span class="k">'+t('vG')+'</span><input type="number" inputmode="decimal" data-vin="g" value="'+(Math.round(g*1000)/10)+'"></div>'+
+   '<div class="vrow"><span class="k">'+t('vSh')+'</span><b>'+(vNum(v.sh)==null?'—':n2(+v.sh))+'</b></div>'+
+   '<div class="vbig"><span>'+t('vRes')+'<br><small data-vo="eps"></small></span><b data-vo="pe"></b></div><div class="vdisc">'+t('vCalcNote')+'</div></div>';
+  const pe=vNum(v.pe),f=vFwd(v,one),d=(a,b)=>a&&b?Math.round((a/b-1)*100):null,dd=x=>x==null?'':' <span class="s">'+(x<=0?t('vLow'):t('vHigh'))+' '+Math.abs(x)+'%</span>';
+  h+='<h3 style="margin-top:14px">'+t('vCmp')+'</h3>'+
+   '<div class="vrow"><span class="k">'+t('vNow')+'</span><b>'+(pe>0?vX(pe):t('vNA'))+'</b></div>'+
+   '<div class="vrow"><span class="k">'+t('vFPE')+'</span><b data-vo2="'+esc(c)+'">'+(f?vX(f.pe):'—')+'</b></div>'+
+   (pe>0&&f?'<div class="hint">'+t(f.pe<pe?'vGrow':'vFall')+'</div>':'')+
+   '<div class="vrow"><span class="k">'+t('v5')+(v.n5?t('v5n').replace('{n}',v.n5):'')+'</span><b>'+(v.avg5?vX(+v.avg5)+dd(d(pe,+v.avg5)):(v.young?t('vYoung'):t('vNA')))+'</b></div>'+
+   '<div class="vrow"><span class="k">'+t('vPeer')+(v.peer&&v.peer.n?t('vPeerN').replace('{g}',esc(v.peer.g||'')).replace('{n}',v.peer.n):'')+'</span><b>'+(v.peer&&v.peer.med?vX(+v.peer.med)+dd(d(pe,+v.peer.med)):t('vNA'))+'</b></div>'+
+   '<div class="vdisc">'+t('vDisc')+(v.asOf?' '+t('vAsOf')+esc(v.asOf):'')+'</div>';
+  return h}
+function valCalc(box){if(!box)return;const c=box.dataset.vc,v=valOf(c);if(!v)return;
+  const one=+(box.querySelector('[data-vin="one"]')||{}).value||0,gi=box.querySelector('[data-vin="g"]'),g=gi&&gi.value!==''?(+gi.value)/100:null;
+  LS.set('msl_one_'+c,one?String(one):null);
+  const f=vFwd(v,one,g),pe=box.querySelector('[data-vo="pe"]'),ep=box.querySelector('[data-vo="eps"]');
+  if(pe)pe.textContent=f?vX(f.pe):'—';if(ep)ep.textContent=f?t('vEps')+' RM '+px(f.eps):'';document.querySelectorAll('[data-vo2]').forEach(el=>{if(el.dataset.vo2===c)el.textContent=f?vX(f.pe):'—'})}
+function openVal(c){PF=null;F=null;const v=valOf(c)||{};
+  $('sheet').innerHTML='<h2>'+esc(v.name||c)+' · '+t('vTitle')+'</h2>'+valBody(c)+'<div class="acts"><button class="btn ghost" type="button" data-vclose="1">'+t('vClose')+'</button></div>';
+  $('modal').classList.remove('hidden');valCalc(document.querySelector('#sheet [data-vc]'))}
 function holdRows(list,k){
   k=k||'holdings';
   return list.map(x=>
     '<div class="hold"><div class="item"><div class="main"><div class="t">'+esc(x.name)+'</div><div class="s">'+esc(x.code)+' · '+t('avg')+' '+px(x.avgCost)+' · '+t('price')+' '+(x.price?px(x.price):t('noPrice'))+'</div></div>'+
     '<div class="r"><b class="num">'+hm(k,money(x.value))+'</b><div class="'+cls(x.pl)+'">'+(x.pl==null?'—':hm(k,money(x.pl,1)))+' <span class="s">'+pct(x.plPct)+'</span></div></div></div>'+
-    '<div class="kv"><div>'+t('shares')+'<b>'+(isH(k)?MASK:int(x.shares)+(x.shares%100===0?' <span class="s">('+int(x.shares/100)+' '+t('lots')+')</span>':''))+'</b></div><div>'+t('cost')+'<b>'+hm(k,money(x.cost))+'</b></div><div>'+t('divGot')+'<b style="color:var(--gold)">'+hm(k,money(x.dividends))+'</b></div></div></div>').join('');
+    '<div class="kv"><div>'+t('shares')+'<b>'+(isH(k)?MASK:int(x.shares)+(x.shares%100===0?' <span class="s">('+int(x.shares/100)+' '+t('lots')+')</span>':''))+'</b></div><div>'+t('cost')+'<b>'+hm(k,money(x.cost))+'</b></div><div>'+t('divGot')+'<b style="color:var(--gold)">'+hm(k,money(x.dividends))+'</b></div></div>'+(k==='holdings'?valStrip(x.code):'')+'</div>').join('')+(k==='holdings'&&list.some(x=>valOf(x.code))?'<div class="vdisc">'+t('vDisc')+'</div>':'');
 }
 function closedCard(d){
   let h='';
@@ -635,8 +678,8 @@ function vDividends(d){
   h+='<div class="kpis" style="grid-template-columns:1fr"><div class="kpi gold"><span>'+(sel==='all'?t('divTotal'):sel+' '+t('dividends'))+'</span><b>'+hm('dividends',money(sum))+'</b></div></div>';
   h+='<div class="card">'+(list.length?list.map(x=>
     '<div class="item"><div class="main"><div class="t">'+esc(x.name)+'</div><div class="s">'+esc(x.code)+' · '+t('exDate')+' '+esc(x.exDate)+'</div></div>'+
-    '<div class="r"><b style="color:var(--gold)">'+hm('dividends',money(x.amount))+'</b><div class="s">'+dps(x.dps)+' × '+hv('dividends',int(x.shares))+'</div></div></div>').join(''):'<div class="empty" style="padding:24px">'+t('noDiv')+'</div>')+'</div>';
-  h+='<div class="small">'+t('divNote')+'</div>';
+    '<div class="r"><b style="color:var(--gold)">'+hm('dividends',money(x.amount))+'</b><div class="s">'+dps(x.dps)+' × '+hv('dividends',int(x.shares))+'</div>'+(valOf(x.code)&&vNum(valOf(x.code).payout)!=null?'<div class="s">'+t('vPay')+' '+vPayTag(valOf(x.code)).replace(/<\/?b>/g,'')+'</div>':'')+'</div></div>').join(''):'<div class="empty" style="padding:24px">'+t('noDiv')+'</div>')+'</div>';
+  h+='<div class="small">'+t('divNote')+'</div><div class="small">'+t('vPayNote')+' '+t('vDisc')+'</div>';
   return h;
 }
 
@@ -759,7 +802,7 @@ function vPremium(pl){
     (S.stUrl&&/^https:\/\//.test(S.stUrl)?'<a class="btn" href="'+esc(S.stUrl)+'" target="'+(GAS?'_top':'_self')+'" rel="noopener">'+t('stGo')+'</a>':'')+
     '<div class="hint">'+t('stPayNote')+'</div><div class="err" id="stErr"></div></div>';
   const ck='<b class="up">✓</b>',no='<span class="s">✗</span>';
-  const rows=[['f1',1,1],['f2',1,1],['f3',0,1],['f4',0,1],['f5',0,1],['f6',1,1]];
+  const rows=[['f1',1,1],['f6',1,1],['f8',1,1],['f2',1,1],['f3',0,1],['f4',0,1],['f5',0,1],['f7',0,1],['f9',0,1],['f10',0,1],['f11',0,1]];
   h+='<div class="card"><h3>'+t('featTitle')+'</h3><div class="scroll"><table class="ft"><thead><tr><th></th><th>'+t('featFree')+'</th><th>'+t('featPaid')+'</th></tr></thead><tbody>'+
     rows.map(r=>'<tr><td>'+t(r[0])+'</td><td>'+(r[1]?ck:no)+'</td><td>'+(r[2]?ck:no)+'</td></tr>').join('')+'</tbody></table></div></div>';
   h+='<div class="card">'+(stOn?'<details class="alt"><summary>'+t('altBank')+'</summary>':'<h3>'+t('payTitle')+'</h3>')+'<div class="hint" style="margin:0 0 10px">'+t('payStep')+'</div><div class="payinfo" id="payInfo"></div>'+
@@ -1101,7 +1144,7 @@ function openPaperOrder(type){
   PF={mode:'order',type:type==='SELL'?'SELL':'BUY',code:'',name:'',quote:null,qerr:'',loading:false};
   $('sheet').innerHTML='<h2>'+t('tabPaper')+'</h2>'+
    '<div class="seg" id="pfType"><button type="button" class="BUY" data-pty="BUY">'+t('paperBuy')+'</button><button type="button" class="SELL" data-pty="SELL">'+t('paperSell')+'</button></div>'+
-   '<label>'+t('stock')+'</label><div id="pfStock"></div><div class="hint" id="pfQuote"></div>'+
+   '<label>'+t('stock')+'</label><div id="pfStock"></div><div class="hint" id="pfQuote"></div><div id="pfVal"></div>'+
    '<label>'+t('qty')+'</label><input id="pfQty" type="number" inputmode="numeric" step="100" min="100" value=""><div class="qbtn"><button type="button" data-pq="100">+1 '+t('lots')+'</button><button type="button" data-pq="1000">+10 '+t('lots')+'</button><button type="button" data-pq="10000">+100 '+t('lots')+'</button></div><div class="hint" id="pfLots">'+t('lotHint')+'</div>'+
    '<div class="rows"><div><span>'+t('tradeAmt')+'</span><span class="num" id="pfAmt">RM 0.00</span></div><div><span>'+t('estFee')+'</span><span class="num" id="pfFee">RM 0.00</span></div><div class="tt"><span id="pfTotLbl"></span><span class="num" id="pfTot">RM 0.00</span></div><div><span>'+t('availCash')+'</span><span class="num" id="pfCash"></span></div></div>'+
    '<div class="err" id="pfErr"></div>'+
@@ -1127,12 +1170,13 @@ function pfCalc(){
   $('pfLots').textContent=(q&&q%100===0?(q/100).toLocaleString()+' '+t('lots')+' · ':'')+t('lotHint')+(!buy&&PF.code?' · '+t('heldNow')+' '+int(held)+' '+t('sharesU'):'');
   const qb=$('pfQuote');
   qb.className=PF.qerr?'err':'hint';
+  const pv=$('pfVal');const vk=PF.code+'|'+PF.vx+'|'+PF.loading+'|'+!!valOf(PF.code);if(pv&&pv.dataset.k!==vk){pv.dataset.k=vk;const c=PF.code,on=c&&valOf(c)&&!PF.loading;pv.innerHTML=on?(PF.vx?valBody(c):valStrip(c)+'<div class="vdisc">'+t('vDisc')+'</div>'+(isPrem()?'<button type="button" class="link" data-vexp="1">'+t('vOpen')+'</button>':'')):'';if(on&&PF.vx)valCalc(pv.querySelector('[data-vc]'))}
   qb.textContent=PF.loading?t('quoting'):PF.qerr?PF.qerr:PF.quote?t('quotePrice')+' RM '+px(PF.quote.price)+' · '+t('quoteDate')+' '+(PF.quote.date||'—'):'';
 }
 async function pfPick(code,name){
   PF.code=code;PF.name=name;PF.quote=null;PF.qerr='';PF.loading=true;drawPFStock();pfCalc();
   const my=++pqSeq;
-  try{const r=await call('paperQuote',{code});if(!PF||my!==pqSeq)return;PF.quote={price:+r.price,date:r.priceDate};PF.loading=false}
+  try{const r=await call('paperQuote',{code});if(!PF||my!==pqSeq)return;PF.quote={price:+r.price,date:r.priceDate};if(r.val)PVAL[code]=r.val;PF.loading=false}
   catch(e){if(!PF||my!==pqSeq)return;PF.loading=false;PF.qerr=errMsg(e)}
   pfCalc();
 }
@@ -1156,6 +1200,8 @@ function pfClick(e){
   if(id==='pfChange'){PF.code='';PF.name='';PF.quote=null;PF.qerr='';PF.loading=false;++pqSeq;drawPFStock();pfCalc();const i=$('pfSearch');i&&i.focus();return}
   const q=e.target.closest('[data-pq]');if(q){$('pfQty').value=(+$('pfQty').value||0)+(+q.dataset.pq);pfCalc();return}
   if(id==='pfSave')return pfSubmit();
+  if(e.target.closest('[data-vexp]')||e.target.closest('#pfVal [data-val]')){if(isPrem()){PF.vx=1;pfCalc()}return}
+  if(e.target.closest('[data-vup]')){closeModal();setTab('premium');return}
 }
 
 /* ---------- events ---------- */
@@ -1176,6 +1222,7 @@ $('mPw').onclick=()=>{$('menu').classList.add('hidden');openPw()};
 $('bRefresh').onclick=async()=>{const b=$('bRefresh');b.disabled=true;try{const r=await call('refreshMine');toast(r.wait?t('refreshWait'):t('refreshed'));await load()}catch(e){toast(errMsg(e))}finally{b.disabled=false}};
 $('view').addEventListener('click',e=>{
   const hd=e.target.closest('[data-hide]');if(hd){toggleH(hd.dataset.hide);render();return}
+  const vv=e.target.closest('[data-val]');if(vv){openVal(vv.dataset.val);return}
   if(e.target.closest('[data-poup]')){setTab('premium');return}
   if(e.target.closest('[data-inst]')){doInstall();return}
   if(e.target.closest('[data-inst-later]')){LS.set('msl_inst_later',String(Date.now()+30*864e5));render();return}
@@ -1193,6 +1240,8 @@ $('view').addEventListener('click',e=>{
 $('view').addEventListener('input',e=>{if(e.target.id==='upRef'){S.upRef=e.target.value;return}if(e.target.id==='tq'){S.q=e.target.value;const pos=e.target.selectionStart;render();const i=$('tq');i.focus();i.setSelectionRange(pos,pos)}});
 $('modal').addEventListener('click',e=>{
   if(e.target.id==='modal'||e.target.id==='fCancel'||e.target.id==='pCancel')return closeModal();
+  if(e.target.closest('[data-vclose]'))return closeModal();
+  if(e.target.closest('[data-vup]')){closeModal();setTab('premium');return}
   if(PF)return pfClick(e);
   const ty=e.target.closest('[data-ty]');if(ty){F.type=ty.dataset.ty;drawType();return}
   if(e.target.closest('#fBonus')){F.bonus=true;$('fPrice').value='0';$('fFee').value='0';if(!$('fNote').value)$('fNote').value=t('bonusNote');calc();drawType();return}
@@ -1203,7 +1252,7 @@ $('modal').addEventListener('click',e=>{
   if(e.target.id==='fDel')return delTrade();
   if(e.target.id==='pSave'){(async()=>{try{await call('changePassword',{oldPassword:$('pOld').value,password:$('pNew').value});closeModal();toast(t('pwChanged'))}catch(er){$('pErr').textContent=errMsg(er)}})()}
 });
-$('modal').addEventListener('input',e=>{if(e.target.id==='pfSearch')onSearch(e.target.value,'pfSug');else if(e.target.id==='pfQty')pfCalc();else if(e.target.id==='fSearch')onSearch(e.target.value);else if(['fPrice','fQty','fFee'].includes(e.target.id)){if(e.target.id==='fPrice'&&F&&F.bonus&&+e.target.value!==0){F.bonus=false;drawType()}calc()}});
+$('modal').addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.vin){valCalc(e.target.closest('[data-vc]'));return}if(e.target.id==='pfSearch')onSearch(e.target.value,'pfSug');else if(e.target.id==='pfQty')pfCalc();else if(e.target.id==='fSearch')onSearch(e.target.value);else if(['fPrice','fQty','fFee'].includes(e.target.id)){if(e.target.id==='fPrice'&&F&&F.bonus&&+e.target.value!==0){F.bonus=false;drawType()}calc()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modal').classList.contains('hidden'))closeModal()});
 
 initSite('');
