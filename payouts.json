@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13",
+ "updated": "2026-12-23",
  "note": "Payment dates from company entitlement notices on Bursa Malaysia (as relayed by i3investor / news). Updated weekly. 'backfilled' = codes whose full-year (2026 ex-date) dividends have been checked.",
  "payouts": [
   {
@@ -365,6 +365,34 @@
    "exDate": "2026-12-10",
    "dps": 0.018,
    "payDate": "2026-12-28"
+  },
+  {
+   "code": "3204",
+   "name": "George Kent (Malaysia) Berhad",
+   "exDate": "2026-06-16",
+   "dps": 0.0075,
+   "payDate": "2026-07-09"
+  },
+  {
+   "code": "5027",
+   "name": "Kim Loong Resources Berhad",
+   "exDate": "2026-01-19",
+   "dps": 0.03,
+   "payDate": "2026-02-10"
+  },
+  {
+   "code": "5027",
+   "name": "Kim Loong Resources Berhad",
+   "exDate": "2026-04-23",
+   "dps": 0.06,
+   "payDate": "2026-05-18"
+  },
+  {
+   "code": "0138",
+   "name": "Zetrix AI Berhad",
+   "exDate": "2026-08-18",
+   "dps": 0.0289,
+   "payDate": "2026-09-18"
   }
  ],
  "backfilled": [
