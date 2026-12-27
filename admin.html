@@ -52,7 +52,7 @@ tr:hover td{background:color-mix(in srgb,var(--brand2) 45%,transparent)}
 .tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:6px;padding:1px 7px}
 .tag.BUY,.tag.active,.tag.auto{background:var(--brand2);color:var(--brand)}
 .tag.SELL,.tag.disabled,.tag.ignored,.tag.rejected,.tag.revoked,.tag.expired{background:#fde8e8;color:var(--down)}
-.tag.manual,.tag.unverified,.tag.pending,.tag.checkout,.tag.stripe{background:var(--gold2);color:var(--gold)}
+.tag.manual,.tag.unverified,.tag.pending,.tag.checkout,.tag.tp_wait,.tag.stripe{background:var(--gold2);color:var(--gold)}
 @media(prefers-color-scheme:dark){.tag.SELL,.tag.disabled,.tag.ignored,.tag.rejected,.tag.revoked,.tag.expired{background:#3a1f1f}}
 .filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;align-items:end;margin-bottom:10px}
 .mute{color:var(--mute);font-size:12.5px}
@@ -119,6 +119,8 @@ const DICT={
   memberUntil:'会员到期日',notMember:'非会员',paperAccs:'模拟账户',equity:'总资产',retPct:'回报率',noPaper:'没有模拟账户',
   e_not_found:'找不到该用户',e_not_pending:'这笔申请不是待审核状态',e_need_premium:'需要会员',e_bad_url:'连结必须以 https:// 开头',
   stripeBox:'Stripe 线上付款',stripeOn:'开启 Stripe 付款',stripeKey:'Stripe Secret Key（留空表示不修改）',keyNone:'未设定',modeTest:'测试模式',modeLive:'正式模式',clearKey:'清除金钥',syncNow:'立即同步 Stripe',syncDone:'已检查 / 已开通：',stripeNote:'金钥存放在 Apps Script 的 Script Properties，不会出现在试算表。建议先用 sk_test_ 测试。',stCheckout:'等待付款',stExpired:'已过期',
+  tpBox:'toyyibPay 网上银行付款（FPX）',tpKeyL:'toyyibPay User Secret Key（留空表示不修改）',tpMode:'谁看得到付款按钮',tpOff:'关闭',tpTest:'只有测试电邮',tpOn:'所有会员',tpMail:'测试电邮（你自己在网站的登录电邮）',tpSave:'保存 toyyibPay 设定',tpSync:'立即检查付款',tpNote:'金钥只存放在 Apps Script 的 Script Properties，不会出现在试算表，保存后只显示最后 4 位。保存时会用它在 toyyibPay 开一个收款类别来确认金钥正确。',tpWaiting:'等待付款的账单：',tpTrig:'自动检查（每 10 分钟）：',tpYes:'已开启',tpNo:'未开启',tpUnk:'，问不到：',tpNoBack:'后台程序还没更新到有 toyyibPay 的版本。',
+  e_tp_badkey:'toyyibPay 不接受这个金钥，请重新复制再试（没有保存）',e_tp_nokey:'请先贴上 toyyibPay 金钥',e_tp_testmail:'请填测试电邮',e_tp_error:'toyyibPay 错误：',
   e_stripe_off:'尚未设定 Stripe 金钥',e_stripe_error:'Stripe 错误：'},
  en:{admin:'Admin',adminPw:'Admin password',login:'Log in',logout:'Log out',overview:'Overview',users:'Users',trades:'Trades',stocks:'Stocks & dividends',settings:'Settings',
   nUsers:'Users',nVerified:'Verified',new7:'New in 7 days',nTrades:'Trades',nStocks:'Stocks',top:'Most-held stocks (current)',holders:'Holders',totalShares:'Total shares',totalCost:'Total cost',price:'Price',mv:'Value',
@@ -140,6 +142,8 @@ const DICT={
   memberUntil:'Member until',notMember:'Not a member',paperAccs:'Paper accounts',equity:'Equity',retPct:'Return',noPaper:'No paper accounts',
   e_not_found:'User not found',e_not_pending:'This request is not pending',e_need_premium:'Premium required',e_bad_url:'Link must start with https://',
   stripeBox:'Stripe online payment',stripeOn:'Enable Stripe payments',stripeKey:'Stripe Secret Key (leave blank to keep)',keyNone:'Not set',modeTest:'Test mode',modeLive:'Live mode',clearKey:'Clear key',syncNow:'Sync Stripe now',syncDone:'Checked / activated: ',stripeNote:'The key is stored in Apps Script Script Properties and never appears in the spreadsheet. Try sk_test_ first.',stCheckout:'Awaiting payment',stExpired:'Expired',
+  tpBox:'toyyibPay online banking (FPX)',tpKeyL:'toyyibPay User Secret Key (leave blank to keep)',tpMode:'Who sees the payment button',tpOff:'Off',tpTest:'Test email only',tpOn:'All members',tpMail:'Test email (your own login email on the site)',tpSave:'Save toyyibPay settings',tpSync:'Check payments now',tpNote:'The key is stored only in Apps Script Script Properties and never appears in the spreadsheet. Only its last 4 characters are shown after saving. Saving creates a category in toyyibPay to confirm the key works.',tpWaiting:'Bills awaiting payment: ',tpTrig:'Automatic check (every 10 minutes): ',tpYes:'on',tpNo:'off',tpUnk:', no answer: ',tpNoBack:'The back end has not been updated with toyyibPay yet.',
+  e_tp_badkey:'toyyibPay did not accept this key. Copy it again and retry (nothing was saved)',e_tp_nokey:'Paste the toyyibPay key first',e_tp_testmail:'Enter the test email',e_tp_error:'toyyibPay error: ',
   e_stripe_off:'Stripe key is not set',e_stripe_error:'Stripe error: '}
 };
 const LS={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){}}};
@@ -152,7 +156,7 @@ const money=n=>(Number(n)<0?'−':'')+'RM '+Math.abs(Number(n)||0).toLocaleStrin
 const px=n=>n==null||n===''?'—':(+n).toFixed(3).replace(/0$/,'');
 const int=n=>(Number(n)||0).toLocaleString('en-MY');
 const cls=n=>n>0?'up':n<0?'down':'';
-const errMsg=e=>{const k='e_'+(e&&e.err||'server');return (DICT[S.lang][k]?t(k):t('e_server'))+(['server','stock_not_found','stripe_error'].includes(e&&e.err)?(e.msg||''):'')};
+const errMsg=e=>{const k='e_'+(e&&e.err||'server');return (DICT[S.lang][k]?t(k):t('e_server'))+(['server','stock_not_found','stripe_error','tp_error'].includes(e&&e.err)?(e.msg||''):'')};
 function toast(m){const x=$('toast');x.textContent=m;x.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>x.classList.remove('show'),2600)}
 function call(action,p){
   const req=Object.assign({action,token:S.token},p||{});
@@ -194,6 +198,7 @@ async function go(tab){
 function render(){
   const d=S.cache[S.tab];if(!d)return;
   $('view').innerHTML={overview:vOverview,users:vUsers,trades:vTrades,stocks:vStocks,subs:vSubs,settings:vSettings}[S.tab](d);
+  if(S.tab==='settings'&&!S.tp)loadToyyib();
 }
 const kpi=(l,v)=>'<div class="kpi"><span>'+l+'</span><b>'+v+'</b></div>';
 const tag=(c,l)=>'<span class="tag '+esc(c)+'">'+esc(l)+'</span>';
@@ -255,8 +260,8 @@ function vStocks(d){
 }
 
 const planLabel=p=>t(p==='month'?'pMonth':p==='year'?'pYear':'pManual');
-const planCell=x=>esc(planLabel(x.plan))+(x.note==='stripe'?' '+tag('stripe','Stripe'):'');
-const stLabel=s=>t({pending:'stPending',active:'stActive',rejected:'stRejected',revoked:'stRevoked',checkout:'stCheckout',expired:'stExpired'}[s]||'stPending');
+const planCell=x=>esc(planLabel(x.plan))+(x.note==='stripe'?' '+tag('stripe','Stripe'):/^toyyibpay/.test(x.note||'')?' '+tag('stripe','toyyibPay'):'');
+const stLabel=s=>t({pending:'stPending',active:'stActive',rejected:'stRejected',revoked:'stRevoked',checkout:'stCheckout',tp_wait:'stCheckout',expired:'stExpired'}[s]||'stPending');
 function subsFiltered(list){return (list||[]).filter(x=>!S.sf||x.status===S.sf)}
 function subsTable(list){
   const rows=subsFiltered(list);
@@ -273,7 +278,7 @@ function vSubs(d){
   h+='</div>';
   h+='<div class="cols"><div class="card"><h3>'+t('grantForm')+'</h3><div class="filters"><div><label>'+t('email')+'</label><input id="gEmail" type="email" autocomplete="off"></div><div><label>'+t('months')+'</label><input id="gMonths" type="number" min="1" max="120" step="1" value="1"></div><div><label>'+t('note')+'</label><input id="gNote" maxlength="80"></div><div><button class="btn" id="gSave" style="width:100%">'+t('grantBtn')+'</button></div></div><div class="err" id="gErr"></div></div>'+
     '<div class="card"><h3>'+t('premiumNow')+' ('+prem.length+')</h3><div class="list">'+(prem.length?prem.map(u=>'<div><span>'+esc(u.email)+'</span><span class="mute">'+t('endDate')+' '+esc(u.end||'—')+'</span></div>').join(''):'<div class="mute">'+t('noRecords')+'</div>')+'</div></div></div>';
-  h+='<div class="card"><h3>'+t('allSubs')+' ('+list.length+')<select id="sfSel" data-sf="1" style="max-width:180px"><option value="">'+t('all')+'</option>'+['pending','checkout','active','rejected','revoked','expired'].map(s=>'<option value="'+s+'"'+(S.sf===s?' selected':'')+'>'+esc(stLabel(s))+'</option>').join('')+'</select></h3><div class="scroll" id="sbody">'+subsTable(list)+'</div></div>';
+  h+='<div class="card"><h3>'+t('allSubs')+' ('+list.length+')<select id="sfSel" data-sf="1" style="max-width:180px"><option value="">'+t('all')+'</option>'+['pending','checkout','tp_wait','active','rejected','revoked','expired'].map(s=>'<option value="'+s+'"'+(S.sf===s?' selected':'')+'>'+esc(stLabel(s))+(s==='tp_wait'?' · toyyibPay':'')+'</option>').join('')+'</select></h3><div class="scroll" id="sbody">'+subsTable(list)+'</div></div>';
   return h;
 }
 function paperRows(paper){
@@ -303,8 +308,29 @@ function vSettings(d){
    '<div class="row" style="margin-top:8px"><button type="button" class="btn red sm" id="sStClear"'+(d.stripe_key_masked?'':' disabled')+'>'+t('clearKey')+'</button><button type="button" class="btn ghost sm" id="sStSync">'+t('syncNow')+'</button></div>'+
    '<div class="mute" style="margin-top:6px">'+t('stripeNote')+'</div>'+
    '<div class="err" id="sSErr"></div><div style="margin-top:12px"><button class="btn" id="sSave">'+t('save')+'</button></div></div>'+
+   vToyyib()+
    '<div class="card" style="max-width:560px"><h3>'+t('changeAdminPw')+'</h3><label>'+t('newPw')+'</label><input id="sPw" type="password" autocomplete="new-password" minlength="8"><div class="err" id="sErr"></div><button class="btn" id="sPwSave">'+t('save')+'</button></div>'+
    '<div class="card" style="max-width:560px"><a href="'+esc(d.sheetUrl)+'" target="_blank" rel="noopener">'+t('openSheet')+' ↗</a></div>';
+}
+/* toyyibPay 设定：独立一张卡、自己的保存按钮，不影响其他设定 */
+function vToyyib(){
+  const d=S.tp;
+  if(!d)return '<div class="card" style="max-width:560px" id="tpCard"><h3>'+t('tpBox')+'</h3><div class="mute">'+(S.tpErr?esc(S.tpErr):'…')+'</div></div>';
+  const m=d.mode||'off';
+  return '<div class="card" style="max-width:560px" id="tpCard"><h3>'+t('tpBox')+' '+tag(m==='on'?'active':m==='test'?'manual':'',t(m==='on'?'tpOn':m==='test'?'tpTest':'tpOff'))+'</h3>'+
+   '<label>'+t('tpKeyL')+'</label><input id="tpKey" type="password" autocomplete="new-password" spellcheck="false" placeholder="'+esc(d.keyMask||t('keyNone'))+'">'+
+   '<label>'+t('tpMode')+'</label><select id="tpModeSel">'+[['off','tpOff'],['test','tpTest'],['on','tpOn']].map(x=>'<option value="'+x[0]+'"'+(x[0]===m?' selected':'')+'>'+t(x[1])+'</option>').join('')+'</select>'+
+   '<label>'+t('tpMail')+'</label><input id="tpMailIn" type="email" autocomplete="off" value="'+esc(d.testEmail||'')+'">'+
+   '<div class="mute" style="margin-top:8px">'+t('tpWaiting')+int(d.waiting)+'　'+t('tpTrig')+t(d.trigger?'tpYes':'tpNo')+'</div>'+
+   '<div class="mute" style="margin-top:6px">'+t('tpNote')+'</div><div class="err" id="tpErr"></div>'+
+   '<div class="row" style="margin-top:12px"><button type="button" class="btn" id="tpSaveB">'+t('tpSave')+'</button><button type="button" class="btn ghost sm" id="tpSyncB"'+(d.hasKey?'':' disabled')+'>'+t('tpSync')+'</button><button type="button" class="btn red sm" id="tpClearB"'+(d.hasKey?'':' disabled')+'>'+t('clearKey')+'</button></div></div>';
+}
+function paintToyyib(){const c=$('tpCard');if(c)c.outerHTML=vToyyib()}
+async function loadToyyib(){try{S.tp=await call('tpSettings');S.tpErr=''}catch(e){S.tp=null;S.tpErr=t('tpNoBack')}paintToyyib()}
+async function saveToyyib(b){
+  $('tpErr').textContent='';b.disabled=true;
+  const q={mode:$('tpModeSel').value,testEmail:$('tpMailIn').value.trim(),key:$('tpKey').value.trim()};$('tpKey').value='';
+  try{S.tp=await call('tpSave',q);paintToyyib();toast(t('saved'))}catch(e){const x=$('tpErr');if(x)x.textContent=errMsg(e);b.disabled=false}
 }
 function collectSettings(){
   const v=id=>$(id).value,s={site_name:v('sName'),site_name_en:v('sNameEn'),require_verify:$('sVer').checked,moomoo_url:v('sMmUrl').trim(),moomoo_text:v('sMmText'),moomoo_text_en:v('sMmTextEn'),pay_info:v('sPayInfo'),pay_info_en:v('sPayInfoEn'),site_url:v('sSiteUrl').trim(),
@@ -371,6 +397,11 @@ $('view').addEventListener('click',async e=>{
     if(S.arm!=='clrkey'){S.arm='clrkey';b.classList.add('arm');b.dataset.lbl=b.textContent;b.textContent=t('confirmAgain');clearTimeout(armed.h);armed.h=setTimeout(()=>{if(S.arm==='clrkey'){S.arm='';b.classList.remove('arm');b.textContent=b.dataset.lbl}},4000);return}
     S.arm='';clearTimeout(armed.h);b.disabled=true;
     try{S.cache.settings=await call('saveSettings',{settings:{stripe_key_clear:true}});toast(t('saved'));render()}catch(er){toast(errMsg(er));b.disabled=false;b.textContent=b.dataset.lbl||b.textContent}return}
+  if(b.id==='tpSaveB'){saveToyyib(b);return}
+  if(b.id==='tpSyncB'){b.disabled=true;try{const r=await call('tpSync');toast(t('syncDone')+(r.checked|0)+' / '+(r.activated|0)+(r.unknown?t('tpUnk')+r.unknown:''));await loadToyyib()}catch(er){toast(errMsg(er));b.disabled=false}return}
+  if(b.id==='tpClearB'){
+    if(S.arm!=='tpclr'){S.arm='tpclr';b.classList.add('arm');b.textContent=t('confirmAgain');setTimeout(()=>{if(S.arm==='tpclr'){S.arm='';if(b.isConnected){b.classList.remove('arm');b.textContent=t('clearKey')}}},4000);return}
+    S.arm='';b.disabled=true;try{S.tp=await call('tpSave',{clear:true});paintToyyib();toast(t('saved'))}catch(er){toast(errMsg(er));b.disabled=false}return}
   if(b.id==='sStSync'){b.disabled=true;try{const r=await call('stripeSyncNow');toast(t('syncDone')+(r.checked|0)+' / '+(r.activated|0))}catch(er){toast(errMsg(er))}b.disabled=false;return}
   if(b.id==='sPwSave'){$('sErr').textContent='';try{await call('changeAdminPassword',{password:$('sPw').value});$('sPw').value='';toast(t('saved'))}catch(er){$('sErr').textContent=errMsg(er)}return}
 });
