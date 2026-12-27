@@ -51,9 +51,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 tr:hover td{background:color-mix(in srgb,var(--brand2) 45%,transparent)}
 .tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:6px;padding:1px 7px}
 .tag.BUY,.tag.active,.tag.auto{background:var(--brand2);color:var(--brand)}
-.tag.SELL,.tag.disabled,.tag.ignored,.tag.rejected,.tag.revoked,.tag.expired{background:#fde8e8;color:var(--down)}
+.tag.SELL,.tag.disabled,.tag.ignored,.tag.rejected,.tag.revoked,.tag.expired,.tag.tp_failed{background:#fde8e8;color:var(--down)}
 .tag.manual,.tag.unverified,.tag.pending,.tag.checkout,.tag.tp_wait,.tag.stripe{background:var(--gold2);color:var(--gold)}
-@media(prefers-color-scheme:dark){.tag.SELL,.tag.disabled,.tag.ignored,.tag.rejected,.tag.revoked,.tag.expired{background:#3a1f1f}}
+@media(prefers-color-scheme:dark){.tag.SELL,.tag.disabled,.tag.ignored,.tag.rejected,.tag.revoked,.tag.expired,.tag.tp_failed{background:#3a1f1f}}
 .filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;align-items:end;margin-bottom:10px}
 .mute{color:var(--mute);font-size:12.5px}
 .err{color:var(--down);font-size:13px;min-height:18px;margin-top:6px}
@@ -118,7 +118,7 @@ const DICT={
   paperBox:'模拟交易',paperCash0:'模拟初始资金 (RM)',paperBrokPct:'佣金 %',paperBrokMin:'最低佣金 (RM)',paperStampPct:'印花税 % （最高 RM1,000）',paperClearPct:'清算费 % （最高 RM1,000）',
   memberUntil:'会员到期日',notMember:'非会员',paperAccs:'模拟账户',equity:'总资产',retPct:'回报率',noPaper:'没有模拟账户',
   e_not_found:'找不到该用户',e_not_pending:'这笔申请不是待审核状态',e_need_premium:'需要会员',e_bad_url:'连结必须以 https:// 开头',
-  stripeBox:'Stripe 线上付款',stripeOn:'开启 Stripe 付款',stripeKey:'Stripe Secret Key（留空表示不修改）',keyNone:'未设定',modeTest:'测试模式',modeLive:'正式模式',clearKey:'清除金钥',syncNow:'立即同步 Stripe',syncDone:'已检查 / 已开通：',stripeNote:'金钥存放在 Apps Script 的 Script Properties，不会出现在试算表。建议先用 sk_test_ 测试。',stCheckout:'等待付款',stExpired:'已过期',
+  stripeBox:'Stripe 线上付款',stripeOn:'开启 Stripe 付款',stripeKey:'Stripe Secret Key（留空表示不修改）',keyNone:'未设定',modeTest:'测试模式',modeLive:'正式模式',clearKey:'清除金钥',syncNow:'立即同步 Stripe',syncDone:'已检查 / 已开通：',stripeNote:'金钥存放在 Apps Script 的 Script Properties，不会出现在试算表。建议先用 sk_test_ 测试。',stCheckout:'等待付款',stTpFail:'付款失败',stExpired:'已过期',
   tpBox:'toyyibPay 网上银行付款（FPX）',pTrial:'体验',tpKeyL:'toyyibPay User Secret Key（留空表示不修改）',tpMode:'谁看得到付款按钮',tpOff:'关闭',tpTest:'只有测试电邮',tpOn:'所有会员',tpMail:'测试电邮（你自己在网站的登录电邮）',tpSave:'保存 toyyibPay 设定',tpSync:'立即检查付款',tpNote:'金钥只存放在 Apps Script 的 Script Properties，不会出现在试算表，保存后只显示最后 4 位。保存时会用它在 toyyibPay 开一个收款类别来确认金钥正确。',tpWaiting:'等待付款的账单：',tpTrig:'自动检查（每 10 分钟）：',tpYes:'已开启',tpNo:'未开启',tpUnk:'，问不到：',tpNoBack:'后台程序还没更新到有 toyyibPay 的版本。',
   e_tp_badkey:'toyyibPay 不接受这个金钥，请重新复制再试（没有保存）',e_tp_nokey:'请先贴上 toyyibPay 金钥',e_tp_testmail:'请填测试电邮',e_tp_error:'toyyibPay 错误：',
   e_stripe_off:'尚未设定 Stripe 金钥',e_stripe_error:'Stripe 错误：'},
@@ -141,7 +141,7 @@ const DICT={
   paperBox:'Paper trading',paperCash0:'Paper starting cash (RM)',paperBrokPct:'Brokerage %',paperBrokMin:'Minimum brokerage (RM)',paperStampPct:'Stamp duty % (cap RM1,000)',paperClearPct:'Clearing fee % (cap RM1,000)',
   memberUntil:'Member until',notMember:'Not a member',paperAccs:'Paper accounts',equity:'Equity',retPct:'Return',noPaper:'No paper accounts',
   e_not_found:'User not found',e_not_pending:'This request is not pending',e_need_premium:'Premium required',e_bad_url:'Link must start with https://',
-  stripeBox:'Stripe online payment',stripeOn:'Enable Stripe payments',stripeKey:'Stripe Secret Key (leave blank to keep)',keyNone:'Not set',modeTest:'Test mode',modeLive:'Live mode',clearKey:'Clear key',syncNow:'Sync Stripe now',syncDone:'Checked / activated: ',stripeNote:'The key is stored in Apps Script Script Properties and never appears in the spreadsheet. Try sk_test_ first.',stCheckout:'Awaiting payment',stExpired:'Expired',
+  stripeBox:'Stripe online payment',stripeOn:'Enable Stripe payments',stripeKey:'Stripe Secret Key (leave blank to keep)',keyNone:'Not set',modeTest:'Test mode',modeLive:'Live mode',clearKey:'Clear key',syncNow:'Sync Stripe now',syncDone:'Checked / activated: ',stripeNote:'The key is stored in Apps Script Script Properties and never appears in the spreadsheet. Try sk_test_ first.',stCheckout:'Awaiting payment',stTpFail:'Payment failed',stExpired:'Expired',
   tpBox:'toyyibPay online banking (FPX)',pTrial:'Trial',tpKeyL:'toyyibPay User Secret Key (leave blank to keep)',tpMode:'Who sees the payment button',tpOff:'Off',tpTest:'Test email only',tpOn:'All members',tpMail:'Test email (your own login email on the site)',tpSave:'Save toyyibPay settings',tpSync:'Check payments now',tpNote:'The key is stored only in Apps Script Script Properties and never appears in the spreadsheet. Only its last 4 characters are shown after saving. Saving creates a category in toyyibPay to confirm the key works.',tpWaiting:'Bills awaiting payment: ',tpTrig:'Automatic check (every 10 minutes): ',tpYes:'on',tpNo:'off',tpUnk:', no answer: ',tpNoBack:'The back end has not been updated with toyyibPay yet.',
   e_tp_badkey:'toyyibPay did not accept this key. Copy it again and retry (nothing was saved)',e_tp_nokey:'Paste the toyyibPay key first',e_tp_testmail:'Enter the test email',e_tp_error:'toyyibPay error: ',
   e_stripe_off:'Stripe key is not set',e_stripe_error:'Stripe error: '}
@@ -261,7 +261,7 @@ function vStocks(d){
 
 const planLabel=p=>t(p==='month'?'pMonth':p==='year'?'pYear':p==='trial'?'pTrial':'pManual');
 const planCell=x=>esc(planLabel(x.plan))+(x.note==='stripe'?' '+tag('stripe','Stripe'):/^toyyibpay/.test(x.note||'')?' '+tag('stripe','toyyibPay'):'');
-const stLabel=s=>t({pending:'stPending',active:'stActive',rejected:'stRejected',revoked:'stRevoked',checkout:'stCheckout',tp_wait:'stCheckout',expired:'stExpired'}[s]||'stPending');
+const stLabel=s=>t({pending:'stPending',active:'stActive',rejected:'stRejected',revoked:'stRevoked',checkout:'stCheckout',tp_wait:'stCheckout',tp_failed:'stTpFail',expired:'stExpired'}[s]||'stPending');
 function subsFiltered(list){return (list||[]).filter(x=>!S.sf||x.status===S.sf)}
 function subsTable(list){
   const rows=subsFiltered(list);
@@ -278,7 +278,7 @@ function vSubs(d){
   h+='</div>';
   h+='<div class="cols"><div class="card"><h3>'+t('grantForm')+'</h3><div class="filters"><div><label>'+t('email')+'</label><input id="gEmail" type="email" autocomplete="off"></div><div><label>'+t('months')+'</label><input id="gMonths" type="number" min="1" max="120" step="1" value="1"></div><div><label>'+t('note')+'</label><input id="gNote" maxlength="80"></div><div><button class="btn" id="gSave" style="width:100%">'+t('grantBtn')+'</button></div></div><div class="err" id="gErr"></div></div>'+
     '<div class="card"><h3>'+t('premiumNow')+' ('+prem.length+')</h3><div class="list">'+(prem.length?prem.map(u=>'<div><span>'+esc(u.email)+'</span><span class="mute">'+t('endDate')+' '+esc(u.end||'—')+'</span></div>').join(''):'<div class="mute">'+t('noRecords')+'</div>')+'</div></div></div>';
-  h+='<div class="card"><h3>'+t('allSubs')+' ('+list.length+')<select id="sfSel" data-sf="1" style="max-width:180px"><option value="">'+t('all')+'</option>'+['pending','checkout','tp_wait','active','rejected','revoked','expired'].map(s=>'<option value="'+s+'"'+(S.sf===s?' selected':'')+'>'+esc(stLabel(s))+(s==='tp_wait'?' · toyyibPay':'')+'</option>').join('')+'</select></h3><div class="scroll" id="sbody">'+subsTable(list)+'</div></div>';
+  h+='<div class="card"><h3>'+t('allSubs')+' ('+list.length+')<select id="sfSel" data-sf="1" style="max-width:180px"><option value="">'+t('all')+'</option>'+['pending','checkout','tp_wait','tp_failed','active','rejected','revoked','expired'].map(s=>'<option value="'+s+'"'+(S.sf===s?' selected':'')+'>'+esc(stLabel(s))+(s==='tp_wait'||s==='tp_failed'?' · toyyibPay':'')+'</option>').join('')+'</select></h3><div class="scroll" id="sbody">'+subsTable(list)+'</div></div>';
   return h;
 }
 function paperRows(paper){

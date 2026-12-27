@@ -159,8 +159,8 @@ th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:
 .plan .sv{display:inline-block;background:var(--gold);color:#fff;border-radius:6px;padding:0 7px;font-size:12px;font-weight:700;margin-left:6px}
 .ft td,.ft th{text-align:center}.ft td:first-child,.ft th:first-child{text-align:left;position:static;max-width:none;white-space:normal}
 .payinfo{white-space:pre-wrap;word-break:break-word;background:var(--bg);border-radius:10px;padding:12px;font-size:14px}
-.st{display:inline-block;font-size:11.5px;font-weight:700;border-radius:6px;padding:1px 7px;background:var(--bg);color:var(--mute)}.st.active{background:var(--brand2);color:var(--brand)}.st.pending{background:var(--gold2);color:var(--gold)}.st.rejected,.st.revoked,.st.expired{color:var(--down)}.st.checkout,.st.tp_wait{background:var(--gold2);color:var(--gold)}
-.reqck{margin-top:6px;padding:0 12px;min-height:44px;font-size:13px}.stripebox{border:1px solid var(--brand);margin-top:12px}.stripebox a.btn{display:block;text-decoration:none;text-align:center;width:100%;margin-top:10px}
+.st{display:inline-block;font-size:11.5px;font-weight:700;border-radius:6px;padding:1px 7px;background:var(--bg);color:var(--mute)}.st.active{background:var(--brand2);color:var(--brand)}.st.pending{background:var(--gold2);color:var(--gold)}.st.rejected,.st.revoked,.st.expired,.st.tp_failed{color:var(--down)}.st.checkout,.st.tp_wait{background:var(--gold2);color:var(--gold)}
+.tprow{margin-top:4px;font-size:13px;line-height:1.5;color:var(--mute)}.tprow.bad{color:var(--down)}.reqck{margin-top:6px;padding:0 12px;min-height:44px;font-size:13px}.stripebox{border:1px solid var(--brand);margin-top:12px}.stripebox a.btn{display:block;text-decoration:none;text-align:center;width:100%;margin-top:10px}
 details.alt summary{cursor:pointer;font-weight:700;padding:2px 0}details.alt[open] summary{margin-bottom:10px}
 /* 导航：手机底部列 / 电脑左侧栏 */
 .tabs{display:none}
@@ -296,7 +296,7 @@ const DICT = {
   exportCsv:'导出 Excel 报表',exportNeedPrem:'导出是会员功能，请先升级',exported:'已导出',remindOn:'除权日提醒：开',remindOff:'除权日提醒：关',remindNeedPrem:'除权日提醒是会员功能，请先升级',
   e_no_price:'暂时没有这只股票的价格',e_bad_lot:'数量必须是 100 股（1 手）的倍数',e_no_cash:'模拟现金不足',e_need_premium:'这是会员功能，请先升级',e_pending_exists:'你已有一笔待审核的付款',csvFallback:'已开始下载。如果没有出现文件，请点下面的框，全选（Ctrl+A）复制，贴到 Excel。',e_bad_input:'输入不正确',e_bad_ref:'请填写付款参考号（80 字以内）',
   stPay:'用卡／FPX 付款',stPayNote:'付款完成后会自动返回本站并开通会员',stGo:'前往 Stripe 安全付款 →',stWait:'正在建立付款…',altBank:'或：银行转账（人工审核）',payConfirming:'正在确认付款…',payOk:'付款成功，会员已开通至 ',st_checkout:'等待付款',st_expired:'已过期',
-  tpPay:'网上银行付款（FPX）',tpTrial:'天体验',tpTrialNote:'体验只有测试电邮看得到，其他会员看不到。',plan_trial:'体验',tpNote:'会转到 toyyibPay 选你的银行付款。付完回到本站，会员自动开通；一次付一期，不会自动续扣。',tpWait:'正在建立付款…',tpGo:'前往 toyyibPay 付款 →',tpAgain:'仍要再付一次 →',tpCheck:'我已付款，检查',tpChecking:'正在向 toyyibPay 确认付款…',tpLogin:'登录后会自动确认你的付款',tpPhone:'手机号码（toyyibPay 要求）',tpLate:'银行还在处理。不用再付一次，确认后会自动开通（通常 10 分钟内）。',st_tp_wait:'等待付款',
+  tpPay:'网上银行付款（FPX）',tpTrial:'天体验',tpTrialNote:'体验只有测试电邮看得到，其他会员看不到。',plan_trial:'体验',tpNote:'会转到 toyyibPay 选你的银行付款。付完回到本站，会员自动开通；一次付一期，不会自动续扣。',tpWait:'正在建立付款…',tpGo:'前往 toyyibPay 付款 →',tpAgain:'仍要再付一次 →',tpCheck:'我已付款，检查',tpChecking:'正在向 toyyibPay 确认付款…',tpLogin:'登录后会自动确认你的付款',tpPhone:'手机号码（toyyibPay 要求）',tpLate:'银行还在处理。不用再付一次，确认后会自动开通（通常 10 分钟内）。',st_tp_wait:'等待付款',st_tp_failed:'付款失败',tpRetry:'再付一次',tpFailRow:'这次付款没有成功，可以再试一次。',
   e_tp_off:'目前未开放网上银行付款',e_tp_price:'这个方案的价格不能用网上银行付款',e_tp_busy:'正在处理上一次的点击，请等几秒再试',e_tp_error:'toyyibPay 没有接受这次请求，请稍后再试或改用银行转账。',e_tp_phone:'请填手机号码后再按一次',e_tp_notfound:'找不到这笔付款',e_tp_closed:'这笔付款已结束，请联系我们',e_tp_review:'已收到付款，但需要人工核对，我们会尽快处理',e_tp_pending:'银行还在处理，请不要重复付款',e_tp_failed:'这次付款没有成功，可以再试一次',e_tp_unpaid:'还没有收到这笔付款',
   e_stripe_off:'目前未开放线上付款',e_stripe_error:'付款系统错误：',e_not_paid:'付款尚未完成',
   rpTitle:'投资报表',rpEmail:'用户电邮',rpGenerated:'产生时间',
@@ -365,7 +365,7 @@ const DICT = {
   exportCsv:'Export Excel report',exportNeedPrem:'Export is a member feature — please upgrade',exported:'Exported',remindOn:'Ex-date reminders: on',remindOff:'Ex-date reminders: off',remindNeedPrem:'Ex-date reminders are a member feature — please upgrade',
   e_no_price:'No price available for this stock yet',e_bad_lot:'Quantity must be a multiple of 100 shares (1 lot)',e_no_cash:'Not enough paper cash',e_need_premium:'This is a member feature — please upgrade',e_pending_exists:'You already have a payment awaiting review',csvFallback:'Download started. If no file appears, tap the box below, select all (Ctrl+A), copy and paste into Excel.',e_bad_input:'Invalid input',e_bad_ref:'Enter a payment reference (max 80 characters)',
   stPay:'Pay by card / FPX',stPayNote:'After payment you will return here and your membership is activated automatically',stGo:'Go to Stripe secure checkout →',stWait:'Creating payment…',altBank:'Or: bank transfer (manual review)',payConfirming:'Confirming payment…',payOk:'Payment received. Membership active until ',st_checkout:'Awaiting payment',st_expired:'Expired',
-  tpPay:'Pay by online banking (FPX)',tpTrial:'-day trial',tpTrialNote:'Only the test email sees this trial. Other members do not.',plan_trial:'Trial',tpNote:'You will choose your bank on toyyibPay. When you return, your membership is activated automatically. One payment covers one period, with no auto-renewal.',tpWait:'Creating payment…',tpGo:'Continue to toyyibPay →',tpAgain:'Pay again anyway →',tpCheck:'I have paid, check',tpChecking:'Checking your payment with toyyibPay…',tpLogin:'Log in and we will confirm your payment',tpPhone:'Mobile number (required by toyyibPay)',tpLate:'Your bank is still processing. Please do not pay again. Membership activates once it is confirmed, usually within 10 minutes.',st_tp_wait:'Awaiting payment',
+  tpPay:'Pay by online banking (FPX)',tpTrial:'-day trial',tpTrialNote:'Only the test email sees this trial. Other members do not.',plan_trial:'Trial',tpNote:'You will choose your bank on toyyibPay. When you return, your membership is activated automatically. One payment covers one period, with no auto-renewal.',tpWait:'Creating payment…',tpGo:'Continue to toyyibPay →',tpAgain:'Pay again anyway →',tpCheck:'I have paid, check',tpChecking:'Checking your payment with toyyibPay…',tpLogin:'Log in and we will confirm your payment',tpPhone:'Mobile number (required by toyyibPay)',tpLate:'Your bank is still processing. Please do not pay again. Membership activates once it is confirmed, usually within 10 minutes.',st_tp_wait:'Awaiting payment',st_tp_failed:'Payment failed',tpRetry:'Pay again',tpFailRow:'This payment did not go through. You can try again.',
   e_tp_off:'Online banking payment is not available right now',e_tp_price:'This plan cannot be paid by online banking',e_tp_busy:'Still handling your last tap, please wait a few seconds',e_tp_error:'toyyibPay did not accept this request. Please try again later or use bank transfer.',e_tp_phone:'Enter your mobile number, then tap again',e_tp_notfound:'Payment not found',e_tp_closed:'This payment is closed, please contact us',e_tp_review:'Payment received, but it needs a manual check. We will handle it soon',e_tp_pending:'Your bank is still processing, please do not pay again',e_tp_failed:'This payment did not go through, you can try again',e_tp_unpaid:'This payment has not been received yet',
   e_stripe_off:'Online payment is not available right now',e_stripe_error:'Payment system error: ',e_not_paid:'Payment not completed yet',
   rpTitle:'Investment report',rpEmail:'User email',rpGenerated:'Generated',
@@ -903,8 +903,8 @@ function vPremium(pl){
     '<label>'+t('refLabel')+'</label><input id="upRef" maxlength="80" autocomplete="off" value="'+esc(S.upRef)+'">'+
     '<div class="err" id="upErr"></div><button class="btn" style="width:100%" id="upSubmit" type="button">'+t('submitUp')+'</button>'+(anyOn?'</details>':'')+'</div>';
   const rq=pl.requests||[];
-  h+='<div class="card"><h3>'+t('myReqs')+'</h3>'+(rq.length?rq.map(r=>
-    '<div class="item"><div class="main"><div class="t">'+t('plan_'+r.plan)+' · RM '+esc(n2(r.amount||0).replace(/\.00$/,''))+'</div><div class="s">'+esc(r.created||'')+' · '+esc(r.ref||'')+(r.status==='active'&&r.end?' · '+t('until')+' '+esc(r.end):'')+'</div></div><div class="r"><span class="st '+esc(r.status)+'">'+t('st_'+r.status)+'</span>'+(r.status==='tp_wait'&&TPCODE(r.ref)?'<br><button type="button" class="btn ghost reqck" data-tpck="'+esc(TPCODE(r.ref))+'">'+t('tpCheck')+'</button>':'')+'</div></div>').join(''):'<div class="empty" style="padding:20px">'+t('noReqs')+'</div>')+'</div>';
+  h+='<div class="card"><h3>'+t('myReqs')+'</h3>'+(rq.length?rq.map((r,i)=>
+    '<div class="item"><div class="main"><div class="t">'+t('plan_'+r.plan)+' · RM '+esc(n2(r.amount||0).replace(/\.00$/,''))+'</div><div class="s">'+esc(r.created||'')+' · '+esc(r.ref||'')+(r.status==='active'&&r.end?' · '+t('until')+' '+esc(r.end):'')+'</div>'+tpRowNote(r)+'</div><div class="r"><span class="st '+esc(r.status)+'">'+t('st_'+r.status)+'</span>'+(r.status==='tp_wait'&&TPCODE(r.ref)?'<br><button type="button" class="btn ghost reqck" data-tpck="'+esc(TPCODE(r.ref))+'">'+t('tpCheck')+'</button>':'')+(tpCanRetry(pl,rq,r,i)?'<br><button type="button" class="btn ghost reqck" data-tpre="'+esc(r.plan)+'" data-code="'+esc(TPCODE(r.ref))+'"'+(S.tpBusy?' disabled':'')+'>'+t('tpRetry')+'</button>':'')+'</div></div>').join(''):'<div class="empty" style="padding:20px">'+t('noReqs')+'</div>')+'</div>';
   return h;
 }
 async function startStripe(){
@@ -927,11 +927,23 @@ async function confirmPaid(){
   }catch(e){toast(errMsg(e))}
   finally{clearPaidUrl()}
 }
-async function startToyyib(plan){
+/* 付款记录那一格：结果直接写在格子里，不用滑回页面上面看 */
+function tpRowNote(r){
+  if(r.status!=='tp_wait'&&r.status!=='tp_failed')return '';
+  const c=TPCODE(r.ref),m=S.tpRow&&S.tpRow.code===c?S.tpRow.msg:'',f=r.status==='tp_failed',x=m||(f?t('tpFailRow'):'');
+  return x?'<div class="tprow'+(f&&!S.tpBusy?' bad':'')+'">'+esc(x)+'</div>':'';
+}
+/* 失败的单可以再付；同方案后来已付成功或正在付就不再显示，免得付两次 */
+function tpCanRetry(pl,rq,r,i){
+  if(r.status!=='tp_failed'||!pl.toyyibEnabled||r.plan==='trial'&&!pl.toyyibTrial)return false;
+  const at=x=>String(x.created||'');
+  return !rq.some((x,k)=>k!==i&&(at(x)>at(r)||at(x)===at(r)&&k<i)&&x.plan===r.plan&&['active','tp_wait','tp_failed','pending'].includes(x.status));
+}
+async function startToyyib(plan,row){
   if(S.tpBusy)return;
   const ph=$('tpPhone');if(ph)S.tpPhone=ph.value.trim();
   if(S.tpAskPhone&&!/^\+?[0-9][0-9 -]{7,15}$/.test(S.tpPhone)){$('tpErr').textContent=t('e_tp_phone');return}
-  S.tpBusy=true;S.tpUrl='';S.tpMsg='';S.tpPend=false;render();
+  S.tpBusy=true;S.tpUrl='';S.tpMsg='';S.tpPend=false;S.tpRow=row?{code:row,msg:t('tpWait')}:null;render();
   try{
     const r=await call('tpCheckout',{plan:plan||(S.upPlan==='month'?'month':'year'),phone:S.tpPhone});
     if(r&&r.activated){S.tpBusy=false;await tpDone(r);return}
@@ -940,18 +952,19 @@ async function startToyyib(plan){
     LS.set('msl_tp',TPCODE(r.billCode)+'|'+Date.now());
     if(r.pending){S.tpUrl=u;S.tpPend=true;S.tpMsg=t('tpLate')}
     else if(GAS)S.tpUrl=u;
-    else{location.href=u;setTimeout(()=>{S.tpBusy=false;S.tpUrl=u;render()},8000);return}
+    else{location.href=u;setTimeout(()=>{S.tpBusy=false;S.tpRow=null;S.tpUrl=u;render()},8000);return}
   }catch(e){if(e&&e.err==='tp_phone')S.tpAskPhone=true;S.tpMsg=errMsg(e)}
-  S.tpBusy=false;render();
+  S.tpBusy=false;S.tpRow=row&&S.tpMsg?{code:row,msg:S.tpMsg}:null;render();
+  if(S.tpAskPhone&&row){const x=$('tpPhone');if(x)x.scrollIntoView({block:'center'})}
 }
 async function tpDone(r){
   LS.set('msl_tp',null);toast(t('payOk')+(r&&r.end||''));
-  S.planData=null;S.lb=null;S.paper=null;S.tpUrl='';S.tpMsg='';S.tpPend=false;S.tab='premium';
+  S.planData=null;S.lb=null;S.paper=null;S.tpUrl='';S.tpMsg='';S.tpRow=null;S.tpPend=false;S.tab='premium';
   try{S.data=await call('report');RC.set(S.data)}catch(e){}
   await loadPlan();
 }
 /* 向服务器确认一张单；银行还在处理就隔几秒再问，最多 3 次 */
-async function tpCheck(code,quiet){
+async function tpCheck(code,quiet,row){
   if(S.tpChk||!code||!S.token)return;
   S.tpChk=true;if(!quiet)toast(t('tpChecking'));
   try{
@@ -961,7 +974,11 @@ async function tpCheck(code,quiet){
         const w=e&&(e.err==='tp_pending'||e.err==='tp_unpaid'&&code===TPB&&!quiet);
         if(w&&i<2){await new Promise(z=>setTimeout(z,4000));continue}
         if(['tp_failed','tp_notfound','tp_closed','tp_review'].includes(e&&e.err))LS.set('msl_tp',null);
-        if(!quiet){S.tpMsg=e&&e.err==='tp_pending'?t('tpLate'):errMsg(e);S.tab='premium';toast(S.tpMsg);if(S.planData)render();else loadPlan()}
+        const f=e&&e.err==='tp_failed',m=e&&e.err==='tp_pending'?t('tpLate'):errMsg(e);
+        if(row)S.tpRow=f?null:{code:code,msg:m};               // 从格子里按的：结果写回那一格
+        else if(!quiet){S.tpMsg=m;S.tab='premium';toast(m)}
+        if(!quiet&&S.planData)render();
+        if(!quiet||f)await loadPlan(!!S.planData);             // 重新读一次，让那一格的状态跟着变
         return;
       }
     }
@@ -1385,7 +1402,8 @@ $('view').addEventListener('click',e=>{
   if(e.target.closest('#stBtn'))startStripe();
   if(e.target.closest('#tpBtn')){startToyyib();return}
   if(e.target.closest('#tpTrialBtn')){startToyyib('trial');return}
-  const tk=e.target.closest('[data-tpck]');if(tk){tk.disabled=true;tpCheck(tk.dataset.tpck).then(()=>{if(tk.isConnected)tk.disabled=false});return}
+  const tr=e.target.closest('[data-tpre]');if(tr){startToyyib(tr.dataset.tpre,tr.dataset.code);return}
+  const tk=e.target.closest('[data-tpck]');if(tk){tk.disabled=true;tpCheck(tk.dataset.tpck,false,true).then(()=>{if(tk.isConnected)tk.disabled=false});return}
 });
 $('view').addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.vin){valCalc(e.target.closest('[data-vc]'));return}if(e.target.id==='upRef'){S.upRef=e.target.value;return}if(e.target.id==='tq'){S.q=e.target.value;const pos=e.target.selectionStart;render();const i=$('tq');i.focus();i.setSelectionRange(pos,pos)}});
 $('modal').addEventListener('click',e=>{
