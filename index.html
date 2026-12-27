@@ -296,7 +296,7 @@ const DICT = {
   exportCsv:'导出 Excel 报表',exportNeedPrem:'导出是会员功能，请先升级',exported:'已导出',remindOn:'除权日提醒：开',remindOff:'除权日提醒：关',remindNeedPrem:'除权日提醒是会员功能，请先升级',
   e_no_price:'暂时没有这只股票的价格',e_bad_lot:'数量必须是 100 股（1 手）的倍数',e_no_cash:'模拟现金不足',e_need_premium:'这是会员功能，请先升级',e_pending_exists:'你已有一笔待审核的付款',csvFallback:'已开始下载。如果没有出现文件，请点下面的框，全选（Ctrl+A）复制，贴到 Excel。',e_bad_input:'输入不正确',e_bad_ref:'请填写付款参考号（80 字以内）',
   stPay:'用卡／FPX 付款',stPayNote:'付款完成后会自动返回本站并开通会员',stGo:'前往 Stripe 安全付款 →',stWait:'正在建立付款…',altBank:'或：银行转账（人工审核）',payConfirming:'正在确认付款…',payOk:'付款成功，会员已开通至 ',st_checkout:'等待付款',st_expired:'已过期',
-  tpPay:'网上银行付款（FPX）',tpNote:'会转到 toyyibPay 选你的银行付款。付完回到本站，会员自动开通；一次付一期，不会自动续扣。',tpWait:'正在建立付款…',tpGo:'前往 toyyibPay 付款 →',tpAgain:'仍要再付一次 →',tpCheck:'我已付款，检查',tpChecking:'正在向 toyyibPay 确认付款…',tpLogin:'登录后会自动确认你的付款',tpPhone:'手机号码（toyyibPay 要求）',tpLate:'银行还在处理。不用再付一次，确认后会自动开通（通常 10 分钟内）。',st_tp_wait:'等待付款',
+  tpPay:'网上银行付款（FPX）',tpTrial:'天体验',tpTrialNote:'体验只有测试电邮看得到，其他会员看不到。',plan_trial:'体验',tpNote:'会转到 toyyibPay 选你的银行付款。付完回到本站，会员自动开通；一次付一期，不会自动续扣。',tpWait:'正在建立付款…',tpGo:'前往 toyyibPay 付款 →',tpAgain:'仍要再付一次 →',tpCheck:'我已付款，检查',tpChecking:'正在向 toyyibPay 确认付款…',tpLogin:'登录后会自动确认你的付款',tpPhone:'手机号码（toyyibPay 要求）',tpLate:'银行还在处理。不用再付一次，确认后会自动开通（通常 10 分钟内）。',st_tp_wait:'等待付款',
   e_tp_off:'目前未开放网上银行付款',e_tp_price:'这个方案的价格不能用网上银行付款',e_tp_busy:'正在处理上一次的点击，请等几秒再试',e_tp_error:'toyyibPay 没有接受这次请求，请稍后再试或改用银行转账。',e_tp_phone:'请填手机号码后再按一次',e_tp_notfound:'找不到这笔付款',e_tp_closed:'这笔付款已结束，请联系我们',e_tp_review:'已收到付款，但需要人工核对，我们会尽快处理',e_tp_pending:'银行还在处理，请不要重复付款',e_tp_failed:'这次付款没有成功，可以再试一次',e_tp_unpaid:'还没有收到这笔付款',
   e_stripe_off:'目前未开放线上付款',e_stripe_error:'付款系统错误：',e_not_paid:'付款尚未完成',
   rpTitle:'投资报表',rpEmail:'用户电邮',rpGenerated:'产生时间',
@@ -365,7 +365,7 @@ const DICT = {
   exportCsv:'Export Excel report',exportNeedPrem:'Export is a member feature — please upgrade',exported:'Exported',remindOn:'Ex-date reminders: on',remindOff:'Ex-date reminders: off',remindNeedPrem:'Ex-date reminders are a member feature — please upgrade',
   e_no_price:'No price available for this stock yet',e_bad_lot:'Quantity must be a multiple of 100 shares (1 lot)',e_no_cash:'Not enough paper cash',e_need_premium:'This is a member feature — please upgrade',e_pending_exists:'You already have a payment awaiting review',csvFallback:'Download started. If no file appears, tap the box below, select all (Ctrl+A), copy and paste into Excel.',e_bad_input:'Invalid input',e_bad_ref:'Enter a payment reference (max 80 characters)',
   stPay:'Pay by card / FPX',stPayNote:'After payment you will return here and your membership is activated automatically',stGo:'Go to Stripe secure checkout →',stWait:'Creating payment…',altBank:'Or: bank transfer (manual review)',payConfirming:'Confirming payment…',payOk:'Payment received. Membership active until ',st_checkout:'Awaiting payment',st_expired:'Expired',
-  tpPay:'Pay by online banking (FPX)',tpNote:'You will choose your bank on toyyibPay. When you return, your membership is activated automatically. One payment covers one period, with no auto-renewal.',tpWait:'Creating payment…',tpGo:'Continue to toyyibPay →',tpAgain:'Pay again anyway →',tpCheck:'I have paid, check',tpChecking:'Checking your payment with toyyibPay…',tpLogin:'Log in and we will confirm your payment',tpPhone:'Mobile number (required by toyyibPay)',tpLate:'Your bank is still processing. Please do not pay again. Membership activates once it is confirmed, usually within 10 minutes.',st_tp_wait:'Awaiting payment',
+  tpPay:'Pay by online banking (FPX)',tpTrial:'-day trial',tpTrialNote:'Only the test email sees this trial. Other members do not.',plan_trial:'Trial',tpNote:'You will choose your bank on toyyibPay. When you return, your membership is activated automatically. One payment covers one period, with no auto-renewal.',tpWait:'Creating payment…',tpGo:'Continue to toyyibPay →',tpAgain:'Pay again anyway →',tpCheck:'I have paid, check',tpChecking:'Checking your payment with toyyibPay…',tpLogin:'Log in and we will confirm your payment',tpPhone:'Mobile number (required by toyyibPay)',tpLate:'Your bank is still processing. Please do not pay again. Membership activates once it is confirmed, usually within 10 minutes.',st_tp_wait:'Awaiting payment',
   e_tp_off:'Online banking payment is not available right now',e_tp_price:'This plan cannot be paid by online banking',e_tp_busy:'Still handling your last tap, please wait a few seconds',e_tp_error:'toyyibPay did not accept this request. Please try again later or use bank transfer.',e_tp_phone:'Enter your mobile number, then tap again',e_tp_notfound:'Payment not found',e_tp_closed:'This payment is closed, please contact us',e_tp_review:'Payment received, but it needs a manual check. We will handle it soon',e_tp_pending:'Your bank is still processing, please do not pay again',e_tp_failed:'This payment did not go through, you can try again',e_tp_unpaid:'This payment has not been received yet',
   e_stripe_off:'Online payment is not available right now',e_stripe_error:'Payment system error: ',e_not_paid:'Payment not completed yet',
   rpTitle:'Investment report',rpEmail:'User email',rpGenerated:'Generated',
@@ -889,6 +889,7 @@ function vPremium(pl){
     (S.tpAskPhone?'<label>'+t('tpPhone')+'</label><input id="tpPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" value="'+esc(S.tpPhone)+'">':'')+
     (S.tpMsg?'<div class="err" id="tpErr" style="margin-top:8px">'+esc(S.tpMsg)+'</div>':'<div class="err" id="tpErr" style="min-height:0"></div>')+
     (S.tpUrl?'<a class="btn'+(S.tpPend?' ghost':'')+'" href="'+esc(S.tpUrl)+'" target="'+(GAS?'_top':'_self')+'" rel="noopener">'+t(S.tpPend?'tpAgain':'tpGo')+'</a>':'')+
+    (pl.toyyibTrial?'<button type="button" class="btn ghost" style="width:100%;margin-top:10px" id="tpTrialBtn"'+(S.tpBusy?' disabled':'')+'>'+esc(pl.toyyibTrial.days)+(S.lang==='zh'?' ':'')+t('tpTrial')+' RM'+esc(pl.toyyibTrial.price)+'</button><div class="hint">'+t('tpTrialNote')+'</div>':'')+
     '<div class="hint">'+t('tpNote')+'</div></div>';
   if(stOn)h+='<div class="card stripebox"><button type="button" class="btn" style="width:100%" id="stBtn"'+(S.stBusy?' disabled':'')+'>'+t('stPay')+' RM'+esc(n2(price).replace(/\.00$/,''))+'</button>'+
     (S.stUrl&&/^https:\/\//.test(S.stUrl)?'<a class="btn" href="'+esc(S.stUrl)+'" target="'+(GAS?'_top':'_self')+'" rel="noopener">'+t('stGo')+'</a>':'')+
@@ -926,13 +927,13 @@ async function confirmPaid(){
   }catch(e){toast(errMsg(e))}
   finally{clearPaidUrl()}
 }
-async function startToyyib(){
+async function startToyyib(plan){
   if(S.tpBusy)return;
   const ph=$('tpPhone');if(ph)S.tpPhone=ph.value.trim();
   if(S.tpAskPhone&&!/^\+?[0-9][0-9 -]{7,15}$/.test(S.tpPhone)){$('tpErr').textContent=t('e_tp_phone');return}
   S.tpBusy=true;S.tpUrl='';S.tpMsg='';S.tpPend=false;render();
   try{
-    const r=await call('tpCheckout',{plan:S.upPlan==='month'?'month':'year',phone:S.tpPhone});
+    const r=await call('tpCheckout',{plan:plan||(S.upPlan==='month'?'month':'year'),phone:S.tpPhone});
     if(r&&r.activated){S.tpBusy=false;await tpDone(r);return}
     const u=String(r&&r.url||'');
     if(!/^https:\/\/toyyibpay\.com\/[A-Za-z0-9]+$/.test(u))throw {err:'tp_error'};
@@ -1383,6 +1384,7 @@ $('view').addEventListener('click',e=>{
   if(e.target.closest('#upSubmit'))submitUpgrade();
   if(e.target.closest('#stBtn'))startStripe();
   if(e.target.closest('#tpBtn')){startToyyib();return}
+  if(e.target.closest('#tpTrialBtn')){startToyyib('trial');return}
   const tk=e.target.closest('[data-tpck]');if(tk){tk.disabled=true;tpCheck(tk.dataset.tpck).then(()=>{if(tk.isConnected)tk.disabled=false});return}
 });
 $('view').addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.vin){valCalc(e.target.closest('[data-vc]'));return}if(e.target.id==='upRef'){S.upRef=e.target.value;return}if(e.target.id==='tq'){S.q=e.target.value;const pos=e.target.selectionStart;render();const i=$('tq');i.focus();i.setSelectionRange(pos,pos)}});
