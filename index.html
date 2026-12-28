@@ -149,6 +149,7 @@ th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.btns .btn{flex:1 0 auto}
 .tool{display:flex;justify-content:flex-end;margin:12px 0 10px}.tool .btn{padding:8px 14px;min-height:38px;font-size:13.5px}
 .lbhd{display:flex;align-items:center;justify-content:space-between;gap:10px}.card .lbhd h3{margin:0}.lbhd .link{font-size:13.5px;padding:10px 0;margin:-10px 0}.lbhd+.hint{margin-top:10px!important}.lbme{font-size:11.5px;font-weight:700;background:var(--brand);color:#fff;border-radius:6px;padding:0 6px;margin-left:4px}
+.pnm{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}.pnm b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pnm button{flex:none;color:#fff;background:rgba(255,255,255,.16);border-radius:99px;font-size:13px;font-weight:600;padding:8px 14px;margin:-4px 0}
 .lbrow{display:flex;align-items:center;gap:10px;padding:10px 8px;border-bottom:1px solid var(--line);border-radius:8px}.lbrow:last-child{border:0}
 .lbrow.me{background:var(--brand2)}.lbrow .rs{display:block;font-size:12px;color:var(--mute);font-weight:500}.lbrow .rs b{font-weight:700}.lbrow .rk{flex:none;width:28px;font-weight:800;color:var(--mute);text-align:center}.lbrow .main{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .moo{border:1px dashed var(--gold)}.moo.sm{padding:12px 14px}.moo.sm .btn{padding:8px 14px;min-height:38px;font-size:13.5px}
@@ -282,7 +283,7 @@ const DICT = {
   e_bad_date:'日期不正确（不能是未来日期）',e_bad_code_stock:'请选择股票',e_bad_price:'请输入正确价格',e_bad_qty:'请输入正确数量',e_bad_fee:'手续费不正确',
   e_oversell:'卖出数量超过当时持股：',e_stock_not_found:'找不到这个股票代码：',e_not_found:'找不到记录',e_auth:'请重新登录',e_network:'网络错误，请再试',e_server:'系统错误：',e_not_setup:'系统尚未安装完成',
   tabPaper:'模拟交易',hideAllOn:'已隐藏全部数字',hideAllOff:'已显示全部数字',hidePage:'隐藏金额和股数',hideTrades:'隐藏金额和数量',tabUpgrade:'升级会员',tabMember:'会员',
-  pEquity:'模拟总资产',pCash:'现金',pInit:'初始资金',pRet:'回报',newAcct:'＋ 新账户',acctName:'账户名称',acctNeedPrem:'免费版只能有 1 个模拟账户，升级会员可建立最多 5 个。',create:'建立',acctMax:'模拟账户已达上限',
+  pEquity:'模拟总资产',pCash:'现金',pInit:'初始资金',pRet:'回报',newAcct:'＋ 新账户',acctName:'账户名称',rnBtn:'改名',rnTitle:'改账户名称',rnLabel:'账户名称（2 至 20 个字）',rnHint:'只改名字，交易、现金和排名都不变。上了排行榜的话，其他会员也会看到这个名字，请不要用电邮、电话或真名。',rnSaved:'账户名称已改',e_bad_acctname:'请用 2 至 20 个中文字、英文字母或数字，不能只有数字，也不能是电邮或电话',e_acctname_taken:'你已经有另一个账户用这个名字',acctNeedPrem:'免费版只能有 1 个模拟账户，升级会员可建立最多 5 个。',create:'建立',acctMax:'模拟账户已达上限',
   vsTitle:'模拟 vs 真实',vsPaper:'模拟回报率',vsReal:'真实账户回报率',pMv:'持仓市值',paperBuy:'模拟买入',paperSell:'模拟卖出',
   resetAcct:'重设账户',rsCount:'重设',rsTimes:'次',rsCum:'累计',rsNote:'累计回报 = 每次重设前的回报和本轮回报连乘计算。',resetQ:'再点一次确认重设（清空此账户全部模拟交易）',resetDone:'账户已重设',
   paperTrades:'模拟交易记录',paperDivs:'模拟股息记录',noPaperTrades:'还没有模拟交易，按上方「模拟买入」开始。',
@@ -351,7 +352,7 @@ const DICT = {
   e_bad_date:'Invalid date (no future dates)',e_bad_code_stock:'Please pick a stock',e_bad_price:'Enter a valid price',e_bad_qty:'Enter a valid quantity',e_bad_fee:'Invalid fee',
   e_oversell:'Selling more than you held on ',e_stock_not_found:'Stock code not found: ',e_not_found:'Record not found',e_auth:'Please log in again',e_network:'Network error, try again',e_server:'Server error: ',e_not_setup:'System not set up yet',
   tabPaper:'Paper trading',hideAllOn:'All numbers hidden',hideAllOff:'All numbers shown',hidePage:'Hide amounts and shares',hideTrades:'Hide amounts and quantities',tabUpgrade:'Upgrade',tabMember:'Membership',
-  pEquity:'Paper equity',pCash:'Cash',pInit:'Starting cash',pRet:'Return',newAcct:'＋ New account',acctName:'Account name',acctNeedPrem:'Free plan has 1 paper account. Upgrade to have up to 5.',create:'Create',acctMax:'Paper account limit reached',
+  pEquity:'Paper equity',pCash:'Cash',pInit:'Starting cash',pRet:'Return',newAcct:'＋ New account',acctName:'Account name',rnBtn:'Rename',rnTitle:'Rename account',rnLabel:'Account name (2 to 20 characters)',rnHint:'Only the name changes. Trades, cash and ranking stay the same. If this account is on the leaderboard, other members see this name, so do not use your email, phone number or real name.',rnSaved:'Account renamed',e_bad_acctname:'Use 2 to 20 letters, Chinese characters or numbers, not numbers alone. No email or phone number',e_acctname_taken:'You already have another account with this name',acctNeedPrem:'Free plan has 1 paper account. Upgrade to have up to 5.',create:'Create',acctMax:'Paper account limit reached',
   vsTitle:'Paper vs real',vsPaper:'Paper return',vsReal:'Real account return',pMv:'Holdings value',paperBuy:'Paper buy',paperSell:'Paper sell',
   resetAcct:'Reset account',rsCount:'Reset',rsTimes:'×',rsCum:'Cumulative',rsNote:'Cumulative return compounds the return before each reset with the current round.',resetQ:'Tap again to confirm (clears all paper trades in this account)',resetDone:'Account reset',
   paperTrades:'Paper trades',paperDivs:'Paper dividends',noPaperTrades:'No paper trades yet — tap “Paper buy” above to start.',
@@ -1233,7 +1234,8 @@ function vPaper(p){
   const s=a.summary||{};
   const accts=p.accounts||[];
   let h='<div class="chips">'+accts.map(x=>'<button class="chip'+(x.id===p.accountId?' on':'')+'" data-pa="'+esc(x.id)+'">'+esc(acn(x.name))+'</button>').join('')+'<button class="chip" data-pnew="1">'+t('newAcct')+'</button></div>';
-  h+='<div class="hero"><small>'+t('pEquity')+'</small><div class="big num">'+money(a.equity)+'</div>'+
+  const cur=accts.find(x=>x.id===p.accountId);
+  h+='<div class="hero">'+(cur?'<div class="pnm"><b>'+esc(acn(cur.name))+'</b><button type="button" data-pren="1">'+t('rnBtn')+'</button></div>':'')+'<small>'+t('pEquity')+'</small><div class="big num">'+money(a.equity)+'</div>'+
     '<span class="pill">'+t('pRet')+' '+money(a.returnAmt,1)+' ('+(a.returnPct==null?'—':pct(a.returnPct))+')</span>'+
     '<span class="pill">'+t('pCash')+' '+money(a.cash)+'</span><span class="pill">'+t('pInit')+' '+money(a.cash0)+'</span>'+(+a.resets>0?'<span class="pill">'+t('rsCount')+' '+int(a.resets)+' '+t('rsTimes')+(a.cumPct==null?'':' · '+t('rsCum')+' '+pct(a.cumPct))+'</span>':'')+'</div>';
   h+='<div class="card"><h3>'+t('vsTitle')+'</h3><div class="vs"><div class="kpi"><span>'+t('vsPaper')+'</span><b class="'+cls(a.returnPct)+'">'+(a.returnPct==null?'—':pct(a.returnPct))+'</b></div>'+
@@ -1256,6 +1258,24 @@ function vPaper(p){
   h+=moomooCard(p.moomoo);
   h+='<div class="small">'+t('paperNote')+'</div>';
   return h;
+}
+function openRename(){
+  const a=((S.paper&&S.paper.accounts)||[]).find(x=>x.id===S.paperId);if(!a)return;
+  $('sheet').innerHTML='<h2>'+t('rnTitle')+'</h2><label for="rnIn">'+t('rnLabel')+'</label><input id="rnIn" maxlength="20" autocomplete="off" data-id="'+esc(a.id)+'" data-old="'+esc(acn(a.name))+'" value="'+esc(acn(a.name))+'"><div class="hint">'+t('rnHint')+'</div><div class="err" id="rnErr"></div><div class="acts"><button class="btn ghost" type="button" data-vclose="1">'+t('cancel')+'</button><button class="btn" id="rnSave" type="button">'+t('save')+'</button></div>';
+  $('modal').classList.remove('hidden');
+}
+async function saveRename(){
+  const i=$('rnIn'),b=$('rnSave'),id=i.dataset.id,old=i.dataset.old,v=i.value.trim();
+  if(v===old)return closeModal();
+  b.disabled=true;$('rnErr').textContent='';
+  try{
+    const r=await call('paperRename',{accountId:id,name:v}),pk='msl_pc_'+(S.email||'');
+    const fix=p=>((p&&p.accounts)||[]).forEach(x=>{if(x.id===r.id)x.name=r.name});
+    fix(S.paper);try{const c=JSON.parse(LS.get(pk)||'null');if(c){fix(c.p);localStorage.setItem(pk,JSON.stringify(c))}}catch(e){}
+    if($('rnIn')===i)closeModal();toast(t('rnSaved'));if(S.tab==='paper')render();
+    S.lb=await call('leaderboard').catch(()=>S.lb);if(S.tab==='paper'&&$('modal').classList.contains('hidden'))render();
+    try{const c=JSON.parse(LS.get(pk)||'null');if(c){c.lb=S.lb;localStorage.setItem(pk,JSON.stringify(c))}}catch(e){}
+  }catch(e){const x=$('rnErr');if(x)x.textContent=errMsg(e);b.disabled=false}
 }
 function openNick(){
   $('sheet').innerHTML='<h2>'+t('nkTitle')+'</h2><label for="nkIn">'+t('nkLabel')+'</label><input id="nkIn" maxlength="12" autocomplete="off" value="'+esc((S.lb&&S.lb.myNick)||'')+'"><div class="hint">'+t('nkHint')+'</div><div class="err" id="nkErr"></div><div class="acts"><button class="btn ghost" type="button" data-vclose="1">'+t('cancel')+'</button><button class="btn" id="nkSave" type="button">'+t('save')+'</button></div>';
@@ -1405,6 +1425,7 @@ $('view').addEventListener('click',e=>{
   const ex=e.target.closest('[data-export]');if(ex){exportReport(ex);return}
   const pa=e.target.closest('[data-pa]');if(pa){loadPaper(pa.dataset.pa);return}
   if(e.target.closest('[data-pnew]')){newAccount();return}
+  if(e.target.closest('[data-pren]')){openRename();return}
   if(e.target.closest('[data-nick]')){openNick();return}
   const po=e.target.closest('[data-pord]');if(po){openPaperOrder(po.dataset.pord);return}
   const rs=e.target.closest('#prReset');if(rs){paperReset(rs);return}
@@ -1421,6 +1442,7 @@ $('modal').addEventListener('click',e=>{
   if(e.target.id==='modal'||e.target.id==='fCancel'||e.target.id==='pCancel')return closeModal();
   if(e.target.closest('[data-vclose]'))return closeModal();
   if(e.target.id==='nkSave')return saveNick();
+  if(e.target.id==='rnSave')return saveRename();
   if(e.target.closest('[data-vup]')){closeModal();setTab('premium');return}
   if(PF)return pfClick(e);
   const ty=e.target.closest('[data-ty]');if(ty){F.type=ty.dataset.ty;drawType();return}
