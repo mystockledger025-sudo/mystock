@@ -148,6 +148,7 @@ th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:
 .vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.vs .kpi{background:var(--bg);box-shadow:none}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.btns .btn{flex:1 0 auto}
 .tool{display:flex;justify-content:flex-end;margin:12px 0 10px}.tool .btn{padding:8px 14px;min-height:38px;font-size:13.5px}
+.lbhd{display:flex;align-items:center;justify-content:space-between;gap:10px}.card .lbhd h3{margin:0}.lbhd .link{font-size:13.5px;padding:10px 0;margin:-10px 0}.lbhd+.hint{margin-top:10px!important}.lbme{font-size:11.5px;font-weight:700;background:var(--brand);color:#fff;border-radius:6px;padding:0 6px;margin-left:4px}
 .lbrow{display:flex;align-items:center;gap:10px;padding:10px 8px;border-bottom:1px solid var(--line);border-radius:8px}.lbrow:last-child{border:0}
 .lbrow.me{background:var(--brand2)}.lbrow .rs{display:block;font-size:12px;color:var(--mute);font-weight:500}.lbrow .rs b{font-weight:700}.lbrow .rk{flex:none;width:28px;font-weight:800;color:var(--mute);text-align:center}.lbrow .main{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .moo{border:1px dashed var(--gold)}.moo.sm{padding:12px 14px}.moo.sm .btn{padding:8px 14px;min-height:38px;font-size:13.5px}
@@ -286,7 +287,7 @@ const DICT = {
   resetAcct:'重设账户',rsCount:'重设',rsTimes:'次',rsCum:'累计',rsNote:'累计回报 = 每次重设前的回报和本轮回报连乘计算。',resetQ:'再点一次确认重设（清空此账户全部模拟交易）',resetDone:'账户已重设',
   paperTrades:'模拟交易记录',paperDivs:'模拟股息记录',noPaperTrades:'还没有模拟交易，按上方「模拟买入」开始。',
   quoting:'查询现价…',quotePrice:'现价',quoteDate:'日期',estFee:'预计手续费',totalBuy:'合计（买入需付）',totalSell:'合计（卖出可得）',availCash:'可用现金',heldNow:'目前持有',sharesU:'股',ordered:'模拟下单成功',pickStock:'请先选择股票',
-  lbTitle:'排行榜',lbNote:'只显示回报率，不公开持股；不是投资建议。',myRank:'我的名次',lbEmpty:'暂无排行数据',lbTotal:'参与账户',
+  lbTitle:'排行榜',nkBtn:'改昵称',nkTitle:'排行榜昵称',nkLabel:'昵称（2 至 12 个字）',nkHint:'其他会员会看到这个名字。请不要用电邮、电话或真名。',nkMe:'我',nkAnon:'会员',nkSaved:'昵称已保存',e_bad_nick:'请用 2 至 12 个中文字、英文字母或数字，不能是电邮、电话，也不能用「会员」开头',e_nick_taken:'这个昵称已经有人用了',lbNote:'只显示回报率，不公开持股；不是投资建议。',myRank:'我的名次',lbEmpty:'暂无排行数据',lbTotal:'参与账户',
   paperNote:'模拟交易以 Yahoo Finance 最新收盘／延迟价成交；股息在除权日记入现金，按除权日前一天持股计算，税前；手续费为估算。现金 = 初始资金 − 买入 + 卖出 + 股息。',
   moomooBtn:'用真钱开户 →',payDefault:'请转账到：（银行／TNG 资料，由管理员在后台填写），备注写你的注册电邮',moomooFine:'推荐连结：你经此连结开户，本站可能获得奖励。投资有风险，本站不提供投资建议。',
   memberUntil:'会员有效至',memberOn:'已开通：最多 5 个模拟账户、导出 Excel 报表、除权日电邮提醒',planMonth:'月费',planYear:'年费',perMonth:'/ 月',perYear:'/ 年',savePct:'省',
@@ -355,7 +356,7 @@ const DICT = {
   resetAcct:'Reset account',rsCount:'Reset',rsTimes:'×',rsCum:'Cumulative',rsNote:'Cumulative return compounds the return before each reset with the current round.',resetQ:'Tap again to confirm (clears all paper trades in this account)',resetDone:'Account reset',
   paperTrades:'Paper trades',paperDivs:'Paper dividends',noPaperTrades:'No paper trades yet — tap “Paper buy” above to start.',
   quoting:'Getting price…',quotePrice:'Price',quoteDate:'Date',estFee:'Est. fees',totalBuy:'Total (to pay)',totalSell:'Total (to receive)',availCash:'Available cash',heldNow:'Currently held',sharesU:'shares',ordered:'Paper order filled',pickStock:'Pick a stock first',
-  lbTitle:'Leaderboard',lbNote:'Only returns are shown; holdings are not disclosed. Not investment advice.',myRank:'My rank',lbEmpty:'No ranking yet',lbTotal:'Accounts ranked',
+  lbTitle:'Leaderboard',nkBtn:'Change nickname',nkTitle:'Leaderboard nickname',nkLabel:'Nickname (2 to 12 characters)',nkHint:'Other members will see this name. Do not use your email, phone number or real name.',nkMe:'me',nkAnon:'Member',nkSaved:'Nickname saved',e_bad_nick:'Use 2 to 12 letters, Chinese characters or numbers. No email or phone number, and it cannot start with "Member"',e_nick_taken:'This nickname is taken',lbNote:'Only returns are shown; holdings are not disclosed. Not investment advice.',myRank:'My rank',lbEmpty:'No ranking yet',lbTotal:'Accounts ranked',
   paperNote:'Paper trades fill at the latest Yahoo Finance close / delayed price. Dividends are credited to cash on the ex-date, based on shares held the day before, gross. Fees are estimates. Cash = starting cash − buys + sells + dividends.',
   moomooBtn:'Open a real account →',payDefault:'Transfer to: (bank / TNG details, to be filled in by the administrator). Put your registered email in the transfer reference.',moomooFine:'Referral link: you may earn the site a reward if you open an account through it. Investing involves risk; this site gives no investment advice.',
   memberUntil:'Member until',memberOn:'Active: up to 5 paper accounts, Excel report export, ex-date email reminders',planMonth:'Monthly',planYear:'Yearly',perMonth:'/ month',perYear:'/ year',savePct:'Save',
@@ -848,7 +849,7 @@ function isPrem(){
   if(S.data&&S.data.plan)return !!S.data.plan.premium;
   return !!(S.paper&&S.paper.plan&&S.paper.plan.premium);
 }
-const lbName=n=>String(n==null?'':n).split('@')[0];
+const lbName=r=>r.nick||(t('nkAnon')+(r.no?' '+r.no:''));
 const rsLine=(n,c)=>(+n>0?'<span class="rs">'+t('rsCount')+' '+int(n)+' '+t('rsTimes')+(c==null?'':' · '+t('rsCum')+' <b class="'+cls(c)+'">'+pct(c)+'</b>')+'</span>':'');
 const acn=n=>{n=String(n==null?'':n);const m=S.lang==='en'&&/^模拟账户\s*(\d+)$/.exec(n);return m?'Paper account '+m[1]:n};
 function moomooCard(m,small){
@@ -1256,12 +1257,21 @@ function vPaper(p){
   h+='<div class="small">'+t('paperNote')+'</div>';
   return h;
 }
+function openNick(){
+  $('sheet').innerHTML='<h2>'+t('nkTitle')+'</h2><label for="nkIn">'+t('nkLabel')+'</label><input id="nkIn" maxlength="12" autocomplete="off" value="'+esc((S.lb&&S.lb.myNick)||'')+'"><div class="hint">'+t('nkHint')+'</div><div class="err" id="nkErr"></div><div class="acts"><button class="btn ghost" type="button" data-vclose="1">'+t('cancel')+'</button><button class="btn" id="nkSave" type="button">'+t('save')+'</button></div>';
+  $('modal').classList.remove('hidden');
+}
+async function saveNick(){
+  const v=$('nkIn').value.trim(),b=$('nkSave');b.disabled=true;$('nkErr').textContent='';
+  try{const r=await call('setNick',{nick:v});if(S.lb){S.lb.myNick=r.nick;(S.lb.list||[]).forEach(x=>{if(x.me)x.nick=r.nick})}closeModal();toast(t('nkSaved'));render()}
+  catch(e){const x=$('nkErr');if(x)x.textContent=errMsg(e);b.disabled=false}
+}
 function vLeaderboard(lb){
-  let h='<div class="card"><h3>'+t('lbTitle')+'</h3>';
+  let h='<div class="card"><div class="lbhd"><h3>'+t('lbTitle')+'</h3><button class="link" type="button" data-nick="1">'+t('nkBtn')+'</button></div>';
   if(!lb||!lb.list||!lb.list.length)h+='<div class="empty" style="padding:20px">'+t('lbEmpty')+'</div>';
   else{
     if(lb.myRank)h+='<div class="hint" style="margin:0 0 8px"><b>'+t('myRank')+' #'+esc(lb.myRank)+'</b>'+(lb.total?' / '+esc(lb.total)+' '+t('lbTotal'):'')+'</div>';
-    h+=lb.list.map(r=>'<div class="lbrow'+(r.me?' me':'')+'"><span class="rk">'+esc(r.rank)+'</span><span class="main"><b>'+esc(lbName(r.name))+'</b> <span class="s" style="color:var(--mute)">'+esc(acn(r.account||''))+'</span>'+rsLine(r.resets,r.cumPct)+'</span><b class="num '+cls(r.returnPct)+'">'+pct(r.returnPct)+'</b></div>').join('');
+    h+=lb.list.map(r=>'<div class="lbrow'+(r.me?' me':'')+'"><span class="rk">'+esc(r.rank)+'</span><span class="main"><b>'+esc(lbName(r))+'</b>'+(r.me?'<span class="lbme">'+t('nkMe')+'</span>':'')+' <span class="s" style="color:var(--mute)">'+esc(acn(r.account||''))+'</span>'+rsLine(r.resets,r.cumPct)+'</span><b class="num '+cls(r.returnPct)+'">'+pct(r.returnPct)+'</b></div>').join('');
   }
   return h+'<div class="small">'+(lb&&lb.list&&lb.list.some(r=>+r.resets>0)?t('rsNote')+' ':'')+(lb&&lb.updated?t('lbUpd')+esc(String(lb.updated).slice(5,16))+t('lbPrice')+' ':'')+t('lbNote')+'</div></div>';
 }
@@ -1395,6 +1405,7 @@ $('view').addEventListener('click',e=>{
   const ex=e.target.closest('[data-export]');if(ex){exportReport(ex);return}
   const pa=e.target.closest('[data-pa]');if(pa){loadPaper(pa.dataset.pa);return}
   if(e.target.closest('[data-pnew]')){newAccount();return}
+  if(e.target.closest('[data-nick]')){openNick();return}
   const po=e.target.closest('[data-pord]');if(po){openPaperOrder(po.dataset.pord);return}
   const rs=e.target.closest('#prReset');if(rs){paperReset(rs);return}
   const pl=e.target.closest('[data-plan]');if(pl){const r=$('upRef');if(r)S.upRef=r.value;S.upPlan=pl.dataset.plan;S.stUrl='';const tp=$('tpPhone');if(tp)S.tpPhone=tp.value;S.tpUrl='';S.tpMsg='';S.tpPend=false;render();return}
@@ -1409,6 +1420,7 @@ $('view').addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.vin
 $('modal').addEventListener('click',e=>{
   if(e.target.id==='modal'||e.target.id==='fCancel'||e.target.id==='pCancel')return closeModal();
   if(e.target.closest('[data-vclose]'))return closeModal();
+  if(e.target.id==='nkSave')return saveNick();
   if(e.target.closest('[data-vup]')){closeModal();setTab('premium');return}
   if(PF)return pfClick(e);
   const ty=e.target.closest('[data-ty]');if(ty){F.type=ty.dataset.ty;drawType();return}
