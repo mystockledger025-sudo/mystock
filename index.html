@@ -196,6 +196,26 @@ details.alt summary{cursor:pointer;font-weight:700;padding:2px 0}details.alt[ope
 @media(min-width:900px){.wide .hlist{display:none}.wide .htab{display:block}.htab table{font-size:14.5px}.htab th,.htab td{padding:12px 8px}.htab th:first-child,.htab td:first-child{max-width:none;padding-left:0}.htab th:last-child,.htab td:last-child{padding-right:0}.htab td:first-child span{color:var(--mute);font-size:12.5px;margin-left:6px}
 .htab thead th,.htab thead th:first-child{position:sticky;top:61px;left:auto;z-index:3;background:var(--card);border-bottom:0;box-shadow:inset 0 -1px 0 var(--line)}.htab td:first-child{position:static}
 .htab tbody tr:last-child td{border-bottom:1.5px solid var(--ink)}.htab tfoot td{font-weight:700;border-bottom:4px double var(--ink)}}
+/* 股息养家 */
+.hs h3.hh{margin-bottom:10px}.hs h3 .cnt{white-space:nowrap}.hs-r{display:flex;align-items:center;gap:2px}.hs-ed{white-space:nowrap;color:var(--brand);font-weight:700;font-size:13.5px;min-height:44px;padding:0 8px;margin:-10px 0}
+.hs-f{width:36px;height:44px;margin:-10px -8px -10px 0;display:grid;place-items:center;color:var(--mute)}.hs-f svg{width:18px;height:18px}.hs.shut .hs-f svg{transform:rotate(180deg)}.hs.shut{padding-top:12px;padding-bottom:12px}.hs.shut h3{margin:0}
+.hs-sc{border-radius:12px;overflow:hidden;line-height:0;-webkit-user-select:none;user-select:none}.hs-sc svg{width:100%;height:auto;display:block}
+.hs-sc .rm,.hs-sc .cat{cursor:pointer;outline:none}.hs-sc .rm:focus-visible .fr,.hs-sc .rm.sel .fr{stroke:#fff;stroke-width:2}.hs-sc .cat:focus-visible{filter:drop-shadow(0 0 2px #fff)}
+.hs-sc text{font:700 10.5px -apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;pointer-events:none}
+.hs-n{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:12px}.hs-n b{font-size:22px;line-height:1.2;color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}.hs-n b small{font-size:14px;font-weight:600;color:var(--mute)}.hs-n span{font-size:13px;color:var(--mute);white-space:nowrap}.hs-n span strong{color:var(--ink);font-size:15px}
+.hs.sim .hs-n b{color:#3b74c7}
+.hs-sl{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;min-height:0;margin:0;padding:0;border:0;background:none;cursor:grab;touch-action:pan-y}
+.hs-sl::-webkit-slider-runnable-track{height:10px;border-radius:9px;background:linear-gradient(90deg,var(--gold) var(--p),var(--gold2) var(--p))}.hs-sl::-moz-range-track{height:10px;border-radius:9px;background:linear-gradient(90deg,var(--gold) var(--p),var(--gold2) var(--p))}
+.hs-sl::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-8px;border-radius:50%;background:var(--card);border:3px solid var(--gold);box-shadow:0 1px 4px rgba(0,0,0,.25)}.hs-sl::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--card);border:3px solid var(--gold)}
+.hs.sim .hs-sl{--gold:#3b74c7;--gold2:#dbe6f6}
+.hs-d{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;color:var(--mute);margin-top:-6px;min-height:32px}.hs-d button{color:#3b74c7;font-weight:700;min-height:44px;margin:-6px 0;padding:0 4px;white-space:nowrap}
+.hs-m{background:var(--bg);border-radius:12px;padding:11px 13px;margin-top:6px;min-height:92px;font-size:14px}.hs-m b{display:block;font-size:15px}.hs-m .s{font-size:12.5px;color:var(--mute);margin-top:3px}
+.hs-l{display:none}.hs-e{text-align:center;padding-top:14px}.hs-e p{margin:0 auto 14px;max-width:24em;color:var(--mute);font-size:14px}.hs-e b{font-size:17px}.hs-e .btns{margin-top:0}
+.hs-b{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}.hs-b b{display:block;font-size:15px}.hs-b span{font-size:12.5px;color:var(--mute)}.hs-b div:last-child{position:relative}.hs-b i{position:absolute;left:11px;top:11px;font-style:normal;color:var(--mute);font-size:14px}.hs-b input{padding-left:38px;text-align:right}
+.hs-t{position:sticky;bottom:-24px;background:var(--card);margin:0 -18px -24px;padding:10px 18px 20px;box-shadow:0 -1px 0 var(--line)}.hs-t .total{margin-top:0}.hs-t .num{text-align:right}.hs-b input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}.hs-b input{-moz-appearance:textfield;appearance:textfield}.hs-t .total small{display:block;font-weight:500;color:var(--mute);font-size:12.5px;text-align:right}.hs-t .acts{margin-top:10px}
+@media(min-width:700px){.hs:not(.none) .hs-g{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:0 18px}.hs-l{display:block}.hs-l button{display:grid;grid-template-columns:14px minmax(0,1fr) auto 44px;gap:8px;align-items:center;width:100%;min-height:34px;text-align:left;font-size:13.5px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}.hs-l button.sel{background:var(--brand2)}.hs-l button:last-child{border:0}.hs-l i{width:12px;height:12px;border-radius:50%;background:var(--line)}.hs-l .a{color:var(--mute)}.hs-l .p{text-align:right;font-weight:700;color:var(--gold);font-size:12.5px}.hs.none .hs-sc{max-width:460px;margin:0 auto}.hs-m{min-height:74px}}
+@media(prefers-reduced-motion:no-preference){.hs-sc .gl{animation:hsl .5s ease-out both}@keyframes hsl{0%,30%{opacity:0}45%{opacity:.8}60%{opacity:.25}100%{opacity:1}}.hs-sc .tail{animation:hst 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:0 100%}@keyframes hst{50%{transform:rotate(14deg)}}}
+.hs.wait .hs-e>*{visibility:hidden}
 /* 收放 */
 .xbtn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:44px;margin-top:10px;border-radius:10px;background:var(--brand2);color:var(--brand);font-weight:700;font-size:14px}.xbtn svg{width:16px;height:16px;flex:none}.xbtn.on svg{transform:rotate(180deg)}
 .xbtn.on{position:sticky;bottom:calc(70px + env(safe-area-inset-bottom));z-index:2;box-shadow:0 0 0 5px var(--card)}
@@ -428,8 +448,9 @@ function clearPaidUrl(){
 }
 const $=id=>document.getElementById(id);
 /* ---------- 隐藏数字 ---------- */
-const HKEYS=['mv','unreal','totalRet','cost','realized','divTotal','divYear','div12','yoc','payout','yearly','upcoming','alloc','holdings','trades','dividends'];
+const HKEYS=['mv','unreal','totalRet','cost','realized','divTotal','divYear','div12','yoc','payout','yearly','upcoming','alloc','holdings','trades','dividends','goal'];
 const HID=(()=>{try{return JSON.parse(LS.get('msl_hide')||'{}')||{}}catch(e){return {}}})();
+if(HID.goal==null&&HID.div12)HID.goal=true;
 const isH=k=>!!HID[k];
 const allH=()=>HKEYS.every(isH);
 function saveH(){LS.set('msl_hide',JSON.stringify(HID))}
@@ -530,7 +551,7 @@ async function submitAuth(ev){
   finally{btn.disabled=false}
 }
 function showAuth(){if(TPB&&!S.paidDone)setTimeout(()=>toast(t('tpLogin')),300);$('app').classList.add('hidden');$('auth').classList.remove('hidden');if(S.email)$('aEmail').value=S.email;setMode('login')}
-function logoutLocal(){RC.clear();S.token=null;S.data=null;S.paper=null;S.lb=null;LS.set('msl_token',null);showAuth()}
+function logoutLocal(){RC.clear();hsGot=false;hsSim=null;hsSel=null;hsFresh=true;S.token=null;S.data=null;S.paper=null;S.lb=null;LS.set('msl_token',null);showAuth()}
 
 /* ---------- app ---------- */
 function startApp(){
@@ -541,7 +562,7 @@ function startApp(){
 const RC={k:()=>'msl_rc_'+(S.email||''),get(){try{return JSON.parse(LS.get(RC.k())||'null')}catch(e){return null}},set(d){try{localStorage.setItem(RC.k(),JSON.stringify(d))}catch(e){}},clear(){try{Object.keys(localStorage).forEach(k=>{if(/^msl_(rc|pc)_/.test(k))localStorage.removeItem(k)})}catch(e){}}};
 async function load(){
   if(!S.data){const c=RC.get();if(c){S.data=c;render()}}
-  try{S.data=await call('report');RC.set(S.data);render();if(!S.planData)loadPlan(true);confirmPaid();tpResume()}
+  try{S.data=await call('report');RC.set(S.data);render();hsLoad();if(!S.planData)loadPlan(true);confirmPaid();tpResume()}
   catch(e){if(e.err!=='auth')$('view').innerHTML='<div class="empty">'+esc(errMsg(e))+'</div>'}
 }
 function setTab(v){S.tab=v;render();window.scrollTo(0,0);if(v==='paper')loadPaper(S.paperId);else if(v==='premium')loadPlan()}
@@ -576,6 +597,148 @@ async function doInstall(){
   S.instHelp=true;render();
 }
 if(window.MSL_API_URL&&typeof navigator!=='undefined'&&'serviceWorker' in navigator&&typeof window.addEventListener==='function'){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+/* ---------- 股息养家：每月目标 ---------- */
+const HT={zh:{t:'股息养家',lit:'{a}/{b} 盏灯亮了',ed:'改账单',fold:'收起',open:'打开',
+ e1:'这间屋子还没开灯',e2:'填上每个月要付的家用，<br>股息够付一笔，就亮一盏灯。',go:'开始点灯',no:'先不用',
+ mo:'/月',goal:'目标的',drag:'拖一拖，看股息多一点会亮到哪里',sim:'这是想象，不是预测',back:'回到现在',
+ next:'下一盏灯：{n}',nextS:'每月平均再多 RM {x}，这盏就亮了。',done:'天亮了，这个家股息养',doneS:'每一笔家用，过去 12 个月的股息都够付。',
+ on:'{n}有着落了',half:'{n}亮了 {p}',off:'{n}还在排队',offS:'小的账单先亮。每月平均到 RM {x}，就轮到这一盏亮。',who:'付账的是 {w}',whoH:'已经在付的是 {w}',etc:' 等 {n} 只',and:'、',
+ simOn:'想象每月有 RM {x}',simS:'会亮 {a} 盏灯。拖回去或按「回到现在」就恢复。',
+ cat:'喵，上一笔是 {n}',catS:'{d} 除权，RM {x}。我睡最新亮的那间。',cat0:'喵，我在门口等开灯',cat0S:'亮了第一盏，我就搬进去。',
+ note:'每月平均 = 近 12 个月股息 ÷ 12，按除权日计算，没有预估。股息少了，灯也会暗。',
+ st:'每个月，股息要养什么？',keep:'存在你的帐户里，手机和电脑都看得到。',ss:'填你自己的数字，没有的留空。',ex:'先用示范数字试试',sum:'每月目标',yr:'一年 RM {x}',err:'先填一笔',day:'{m}月{d}日'},
+ en:{t:'Lights on',lit:'{a}/{b} lit',ed:'Edit bills',fold:'Fold',open:'Open',
+ e1:'No lights on yet',e2:'Enter your monthly bills. Each one your dividends can cover lights a room.',go:'Light it up',no:'Not now',
+ mo:'/mo',goal:'of goal',drag:'Drag to see what more dividends would light',sim:'Imagined, not a forecast',back:'Back to now',
+ next:'Next light: {n}',nextS:'RM {x} more a month on average and it turns on.',done:'Daybreak. Dividends run this home',doneS:'The last 12 months of dividends cover every bill.',
+ on:'{n}: covered',half:'{n}: {p} lit',off:'{n}: in the queue',offS:'Small bills light first. This one turns on at RM {x} a month.',who:'Paid by {w}',whoH:'Paid so far by {w}',etc:' and {n} more',and:', ',
+ simOn:'Imagine RM {x} a month',simS:'{a} rooms would be lit. Drag back or press Back to now.',
+ cat:'Meow. The last one was {n}',catS:'Ex-date {d}, RM {x}. I sleep in the newest lit room.',cat0:'Meow. Waiting at the gate',cat0S:'I move in when the first light is on.',
+ note:'Monthly average = dividends in the last 12 months ÷ 12, by ex-date, no estimates. If dividends fall, lights go out.',
+ st:'What should dividends pay for each month?',keep:'Saved to your account, on phone and computer.',ss:'Your own numbers. None? Leave it blank.',ex:'Try samples',sum:'Monthly goal',yr:'RM {x} a year',err:'Fill in at least one',day:'{d}/{m}'}};
+/* id, 示范金额, 中文[名, 牌子, 说明, 亮了说的话], 英文 */
+const HB=[['kopi',75,['Kopi','Kopi','一天一杯','今天这杯，股息请。'],['Kopi','Kopi','One cup a day','Today’s cup is on dividends.']],
+['water',20,['水费','水费','冲凉、洗衣','冲凉可以多唱一首。'],['Water','Water','Showers, laundry','Sing one more song in the shower.']],
+['net',120,['电话和上网','上网','手机月费、Wi-Fi','今晚追剧，网费不用你出。'],['Phone and Wi-Fi','Wi-Fi','Mobile plan, home internet','Tonight’s series streams for free.']],
+['power',180,['电费','电费','冷气、冰箱、电灯','冷气开吧，股息出钱。'],['Electricity','Power','Aircon, fridge, lights','Turn on the aircon, dividends pay.']],
+['petrol',250,['汽油和 toll','汽油','油站、过路费','油站见，股息结账。'],['Petrol and tolls','Petrol','Fuel, highway tolls','Fill her up, dividends pay.']],
+['parents',300,['给爸妈','爸妈','每月家用','这份心意，股息替你准备好了。'],['For parents','Parents','Monthly allowance','Dividends help you look after them.']],
+['food',600,['买菜吃饭','买菜','巴刹、打包、外食','冰箱满了，股息买的。'],['Groceries and meals','Food','Market, takeaway, eating out','The fridge is full, thanks to dividends.']],
+['home',1100,['房租或房贷','房贷','屋顶这一笔','连屋顶都是股息撑着。'],['Rent or mortgage','Home','The roof itself','Even the roof is held up by dividends.']],
+['fun',0,['随便花','随便花','不想列账单，总数填这里就好','没有理由，就是想花。'],['Fun money','Fun','Prefer one total? Put it here','No reason needed.']]];
+const hi=b=>b[S.lang==='en'?3:2],ht=(k,o)=>{let s=(HT[S.lang]||HT.zh)[k];Object.keys(o||{}).forEach(i=>{s=s.replace('{'+i+'}',o[i])});return s};
+/* 目标存在帐户里；这台装置留一份，打开马上看得到，登出时和其他缓存一起清掉 */
+const HGK=()=>'msl_pc_goal_'+(S.email||'');let hsGot=false,hsBusy=false;
+const HG=()=>{try{return JSON.parse(LS.get(HGK())||'null')||{}}catch(e){return {}}};
+function hsLoad(){
+  if(hsGot||hsBusy)return;hsBusy=true;const em=S.email;
+  call('goal').then(r=>{if(S.email!==em)return;hsGot=true;const n=JSON.stringify((r&&r.bills)||{}),o=JSON.stringify(HG());if(n!==o)LS.set(HGK(),n==='{}'?null:n);if(S.data&&S.tab==='overview'&&hsSim==null&&(n!==o||n==='{}'))render()}).catch(()=>{}).then(()=>{hsBusy=false});
+}
+let hsSel=null,hsSim=null,hsFresh=true;
+const mixC=(a,b,f)=>{f=Math.max(0,Math.min(1,f));const p=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),x=p(a),y=p(b);return '#'+x.map((v,i)=>Math.round(v+(y[i]-v)*f).toString(16).padStart(2,'0')).join('')};
+const ramp=(r,st)=>{for(let i=1;i<st.length;i++)if(r<=st[i][0])return mixC(st[i-1][1],st[i][1],(r-st[i-1][0])/(st[i][0]-st[i-1][0]));return st[st.length-1][1]};
+/* 账单从小到大排队，股息一笔一笔付过去；随便花永远最后 */
+function hsCalc(d,sim){
+  const g=HG(),bills=HB.filter(b=>g[b[0]]>0).map(b=>({id:b[0],b,amt:+g[b[0]]})).sort((a,b)=>(a.id==='fun')-(b.id==='fun')||a.amt-b.amt);
+  const goal=bills.reduce((a,x)=>a+x.amt,0),real=(+d.summary.div12m||0)/12,avg=sim==null?real:sim;
+  const y=new Date(d.today+'T00:00:00Z');y.setUTCFullYear(y.getUTCFullYear()-1);const from=y.toISOString().slice(0,10),by={};
+  d.dividends.forEach(x=>{if(x.exDate>from&&x.exDate<=d.today){const o=by[x.code]=by[x.code]||{n:sn(x.code,x.name),a:0};o.a+=x.amount/12}});
+  let c=0;const pay=Object.values(by).sort((a,b)=>b.a-a.a).map(o=>({n:o.n,s:c,e:c+=o.a}));
+  let acc=0;bills.forEach(x=>{x.s=acc;acc+=x.amt;x.e=acc;x.f=Math.max(0,Math.min(1,(avg-x.s)/x.amt));if(x.f>.99999)x.f=1;x.who=pay.filter(p=>p.s<Math.min(x.e,real)-.004&&p.e>x.s+.004).map(p=>p.n)});
+  return {bills,goal,real,avg,r:goal?Math.min(1,avg/goal):0,lit:bills.filter(x=>x.f===1).length,next:bills.find(x=>x.f<1)};
+}
+const HR={ /* 房间：x y w h，猫坐的位置，家具（A 木 B 主色 C 次色 L 亮面） */
+ fun:[14,100,74,50,30],water:[92,96,60,52,140],parents:[154,96,68,52,207],net:[224,96,60,52,236],power:[92,152,104,52,122],food:[198,152,86,52,250],petrol:[14,152,74,52,80],kopi:[296,132,56,72,338],home:[80,46,216,46,216]};
+const HF={
+ water:'<path d="M98 132h34v6q0 7-7 7h-20q-7 0-7-7z" fill="B"/><path d="M96 131h38v3H96z" fill="L"/><path d="M129 131v-12h-6" stroke="A" stroke-width="2" fill="none"/><circle cx="107" cy="128" r="3.2" fill="L"/><circle cx="113" cy="126" r="4" fill="L"/><circle cx="119" cy="129" r="2.6" fill="L"/>',
+ parents:'<path d="M160 134h42v8h-42z" fill="B"/><path d="M158 122h4v26h-4zM200 134h4v14h-4z" fill="A"/><circle cx="169" cy="130" r="4.2" fill="S"/><circle cx="179" cy="130" r="4.2" fill="S"/><path d="M165 129a4.4 4.4 0 0 1 8.6 0zM174.600 129a4.400 4.400 0 0 1 8.800 0z" fill="L"/><path d="M184 133h16v3h-16z" fill="L"/>',
+ net:'<path d="M246 132h34v3h-34zM249 135h3v13h-3zM274 135h3v13h-3z" fill="A"/><path d="M256 119h18v11h-18z" fill="C"/><path d="M258 121h14v7h-14z" fill="L"/><path d="M253 130h24v2h-24z" fill="B"/>',
+ power:'<path d="M152 156h32v8h-32z" fill="L"/><path d="M155 161h26v1.500h-26z" fill="C"/><path d="M158 168q-3 3 0 6M168 168q-3 3 0 6M178 168q-3 3 0 6" stroke="C" stroke-width="1.500" fill="none"/><path d="M134 186h42v12h-42z" fill="B"/><path d="M130 183h7v18h-7zM173 183h7v18h-7z" fill="B"/><path d="M138 181h34v7h-34z" fill="C"/><path d="M186 176h2v28h-2z" fill="A"/><path d="M182 168h10l3 9h-16z" fill="L"/>',
+ food:'<path d="M264 167h15v37h-15z" fill="L"/><path d="M264 180h15v1.500h-15zM275 171h1.500v6h-1.500zM275 184h1.500v8h-1.500z" fill="A"/><path d="M203 184h36v20h-36z" fill="A"/><path d="M201 181h40v4h-40z" fill="L"/><path d="M220 173h16v8h-16z" fill="B"/><path d="M216 175h4v2h-4zM236 175h4v2h-4z" fill="B"/><path d="M225 170q-2-3 0-5M232 170q-2-3 0-5" stroke="L" stroke-width="1.500" fill="none"/>',
+ petrol:'<path d="M20 189q1-5 7-5l5-8q1-2 4-2h16q3 0 5 3l6 7q8 1 8 6v7H20z" fill="B"/><path d="M34 184l4-7h7v7zM48 184v-7h5l5 7z" fill="L"/><circle cx="33" cy="198" r="6" fill="K"/><circle cx="60" cy="198" r="6" fill="K"/><circle cx="33" cy="198" r="2.300" fill="L"/><circle cx="60" cy="198" r="2.300" fill="L"/><path d="M68 188h3v3h-3z" fill="Y"/>',
+ kopi:'<path d="M322 152h2v52h-2z" fill="A"/><path d="M298 160q4-20 25-22 21 2 25 22z" fill="B"/><path d="M313 160q2-16 10-22 8 6 10 22z" fill="L"/><path d="M308 184h30v3h-30z" fill="A"/><path d="M301 193h9v11h-9z" fill="C"/><path d="M327 176h8v6q0 2-2 2h-4q-2 0-2-2z" fill="L"/><path d="M327 178h8v2h-8z" fill="A"/><path d="M335 178q4 0 0 4" stroke="L" stroke-width="1.500" fill="none"/><path d="M330 174q-2-3 0-5" stroke="L" stroke-width="1.400" fill="none"/>',
+ fun:'<path d="M20 116q17 10 34 0t32 0" stroke="A" stroke-width="1.200" fill="none"/><circle cx="29" cy="121" r="2.600" fill="Y"/><circle cx="41" cy="121" r="2.600" fill="L"/><circle cx="63" cy="113" r="2.600" fill="Y"/><circle cx="76" cy="115" r="2.600" fill="L"/><path d="M42 144l10-1 8-14 3 1-7 14 14 2v2H42z" fill="B"/><path d="M45 146h2v4h-2zM66 146h2v4h-2z" fill="A"/>',
+ home:''};
+function hsScene(k,o){
+  o=o||{};const r=k.r,W=mixC('#33406a','#f4e6cc',.15+r*.85),G=mixC('#142a33','#6fae5c',r*r),by={};k.bills.forEach(x=>by[x.id]=x);
+  const top=ramp(r,[[0,'#0b1431'],[.55,'#1f2c5c'],[.85,'#6a5a94'],[1,'#6fbfe6']]),bot=ramp(r,[[0,'#22315f'],[.55,'#5a4c86'],[.85,'#f2a071'],[1,'#e3f4f6']]);
+  const pal=f=>{const m=(a,b)=>mixC(a,b,f);return {A:m('#3f4f78','#7b4a26'),B:m('#46598a','#d4573a'),C:m('#3a4b74','#2f7d6b'),L:m('#5a6c99','#fffaf0'),S:m('#54658f','#e8b48c'),K:m('#1b2643','#2b2b33'),Y:m('#54658f','#ffb52e')}};
+  const paint=(s,f)=>{const p=pal(f);return s.replace(/"([ABCLSKY])"/g,(q,c)=>'"'+p[c]+'"')};
+  let s='<svg viewBox="0 0 360 222" role="group" aria-label="'+esc(ht('t'))+'"><defs><linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+top+'"/><stop offset="1" stop-color="'+bot+'"/></linearGradient><radialGradient id="hglow"><stop offset="0" stop-color="#ffdc8c" stop-opacity=".75"/><stop offset=".55" stop-color="#ffdc8c" stop-opacity=".3"/><stop offset="1" stop-color="#ffdc8c" stop-opacity="0"/></radialGradient></defs><rect width="360" height="222" fill="url(#hsky)"/>';
+  const so=Math.max(0,1-r*1.15);s+='<g fill="#fff" opacity="'+so.toFixed(2)+'">'+[[24,22],[58,44],[92,16],[140,28],[204,14],[262,30],[312,62],[338,18],[18,72],[240,20]].map((p,i)=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(i%3?1:1.5)+'"/>').join('')+'</g>';
+  s+=r>=1?'<circle cx="322" cy="46" r="17" fill="#ffd24a"/><circle cx="322" cy="46" r="25" fill="#ffd24a" opacity=".3"/>':'<g transform="translate(322 '+(34+r*52).toFixed(0)+')"><circle r="13" fill="#fdf0c4"/><circle cx="6" cy="-4" r="11" fill="'+ramp(r,[[0,'#0d1735'],[.55,'#2a3464'],[.85,'#7b6597'],[1,'#8fc6e2']])+'"/></g>';
+  s+='<path d="M0 172q50-42 104-18t112-14 144 6v76H0z" fill="'+mixC('#16223f','#8fc3a0',r*r)+'"/><path d="M0 204h360v18H0z" fill="'+G+'"/><path d="M8 204h286v5H8z" fill="'+mixC('#28345a','#cfc7b8',r)+'"/>';
+  s+='<path d="M88 92h200v112H88z" fill="'+W+'"/><path d="M10 148h80v4H10zM10 152h4v52h-4z" fill="'+W+'"/><path d="M262 34h18v14h-18z" fill="'+mixC('#3a486f','#4d86b8',r)+'"/>';
+  const order=['home','fun','water','parents','net','power','food','petrol','kopi'];
+  order.forEach(id=>{const q=HR[id],x=by[id],f=x?x.f:0,b=HB.find(z=>z[0]===id),v=f===1?1:f*.62,open=id==='kopi'||id==='fun';
+    const back=mixC('#1a2546','#ffdc8c',v),dl=o.fresh&&f>0?' style="animation-delay:'+(k.bills.indexOf(x)*.16).toFixed(2)+'s"':'',gl=o.fresh&&f>0?' class="gl"'+dl:'';
+    let shape;
+    if(id==='home'){const rf=mixC('#3b3560','#c4613a',v);shape='<path class="fr" d="M80 92l34-46h148l34 46z" fill="'+rf+'"/><path d="M103 61h170M92 76h192" stroke="#000" stroke-opacity=".13" stroke-width="2"/><path d="M166 92V76a22 18 0 0 1 44 0v16z" fill="'+W+'"/><g'+gl+'><path d="M171 90V77a17 13 0 0 1 34 0v13z" fill="'+back+'"/></g><path d="M188 65v25M171 78h34" stroke="'+W+'" stroke-width="2"/>'}
+    else if(open)shape='<rect class="fr" x="'+q[0]+'" y="'+q[1]+'" width="'+q[2]+'" height="'+q[3]+'" rx="6" fill="transparent"/><ellipse'+gl+' cx="'+(q[0]+q[2]/2)+'" cy="'+(q[1]+q[3]/2+4)+'" rx="'+q[2]*.82+'" ry="'+q[3]*.72+'" fill="url(#hglow)" opacity="'+(v*(1-r*.6)).toFixed(2)+'"/>'+(id==='fun'?'<path d="M10 134h80v2H10zM12 136h2v12h-2zM86 136h2v12h-2z" fill="'+W+'"/>':'')+'<g'+gl+'>'+paint(HF[id],v)+'</g>';
+    else shape='<rect class="fr" x="'+q[0]+'" y="'+q[1]+'" width="'+q[2]+'" height="'+q[3]+'" rx="2" fill="#1a2546"/><g'+gl+'><rect x="'+(q[0]+1)+'" y="'+(q[1]+1)+'" width="'+(q[2]-2)+'" height="'+(q[3]-2)+'" fill="'+back+'"/>'+paint(HF[id],v)+'</g>';
+    if(!x&&!o.empty){s+='<g opacity="'+(open?.35:.75)+'">'+shape+'</g>';return}
+    const nx=k.next&&k.next.id===id&&f>0,lab=hi(b)[1]+(nx?' '+Math.floor(f*100)+'%':''),dark=v<.8,tx=id==='home'?111:q[0]+5,ty=id==='home'?86:id==='kopi'?131:id==='fun'?110:q[1]+11;
+    const aria=esc(hi(b)[0])+(x?', RM '+int(x.amt)+ht('mo')+', '+Math.floor(f*100)+'%':'');
+    s+='<g class="rm'+(hsSel===id?' sel':'')+'"'+(o.empty?'':' tabindex="0" role="button" data-hr="'+id+'"')+' aria-label="'+aria+'">'+shape+'<text x="'+tx+'" y="'+ty+'" fill="'+(id==='kopi'?(r<.93?'#fff':'#4a2a12'):id==='fun'?(r<.93?'#fff':'#4a2a12'):id==='home'?'#fff':dark?(v>.2?'#fff':'#cdd7f2'):'#5b3310')+'">'+lab+'</text></g>'});
+  /* 猫睡在最新亮起来的那一间 */
+  const L=k.bills.filter(x=>x.f===1).pop(),cp=L?(L.id==='home'?[232,46]:[HR[L.id][4],HR[L.id][1]+HR[L.id][3]]):[104,218];
+  s+='<g class="cat"'+(o.empty?'':' tabindex="0" role="button" data-hr="cat" aria-label="cat"')+' transform="translate('+cp[0]+' '+cp[1]+')"><rect x="-15" y="-22" width="32" height="26" fill="transparent"/><path class="tail" d="M8-3q8 0 6-9" stroke="#e8872e" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M-8 0q0-10 8-10t9 10z" fill="#f09a3e"/><path d="M-10-13l1-7 4 3h5l4-3 1 7q0 6-7.500 6T-10-13z" fill="#f09a3e"/><path d="M-4 0q0-5 4-5t4 5z" fill="#fff3df"/><circle cx="-5.400" cy="-13" r="1" fill="#2b1a10"/><circle cx=".6" cy="-13" r="1" fill="#2b1a10"/><path d="M-3.400-10.800h2l-1 1z" fill="#c0504a"/></g>';
+  return s+'</svg>';
+}
+function hsMsg(k,d){
+  const M=x=>isH('goal')?MASK:n2(x),two=(a,b,c)=>'<b>'+a+'</b>'+b+(c?'<div class="s">'+c+'</div>':'');
+  const who=(x,key)=>x.who.length?ht(key,{w:esc(x.who.slice(0,2).join(ht('and')))+(x.who.length>2?ht('etc',{n:S.lang==='en'?x.who.length-2:x.who.length}):'')}):'';
+  if(hsSel==='cat'){if(!k.lit)return two(ht('cat0'),ht('cat0S'));const l=d.dividends.filter(x=>x.exDate<=d.today).sort((a,b)=>a.exDate<b.exDate?1:-1)[0];if(l)return two(ht('cat',{n:esc(sn(l.code,l.name))}),ht('catS',{d:ht('day',{m:+l.exDate.slice(5,7),d:+l.exDate.slice(8,10)}),x:M(l.amount)}))}
+  const x=k.bills.find(z=>z.id===hsSel);
+  if(x){const n=hi(x.b)[0],amt='RM '+(isH('goal')?MASK:int(x.amt))+ht('mo');
+    if(x.f===1)return two(ht('on',{n})+' · '+amt,hi(x.b)[3],hsSim==null?who(x,'who'):ht('sim'));
+    if(x.f>0)return two(ht('half',{n,p:Math.floor(x.f*100)+'%'})+' · '+amt,ht('nextS',{x:M(x.e-k.avg)}),hsSim==null?who(x,'whoH'):ht('sim'));
+    return two(ht('off',{n})+' · '+amt,ht('offS',{x:M(x.e)}))}
+  if(hsSim!=null&&!k.next)return two(ht('done'),ht('simOn',{x:M(k.avg)}),ht('sim'));
+  if(hsSim!=null)return two(ht('simOn',{x:M(k.avg)}),ht('simS',{a:k.lit}));
+  if(!k.next)return two(ht('done'),ht('doneS'));
+  return two(ht('next',{n:hi(k.next.b)[0]})+' · RM '+(isH('goal')?MASK:int(k.next.amt))+ht('mo'),ht('nextS',{x:M(k.next.e-k.avg)}),who(k.next,'whoH'));
+}
+const hsNum=k=>'<b>'+hm('goal',money(k.avg))+' <small>/ '+(isH('goal')?MASK:int(k.goal))+ht('mo')+'</small></b><span>'+ht('goal')+' <strong>'+(k.goal?Math.min(100,Math.floor(k.r*100+1e-9)):0)+'%</strong></span>';
+const hsDrag=()=>hsSim==null?'<span>'+ht('drag')+'</span>':'<span>'+ht('sim')+'</span><button type="button" data-hs="back">'+ht('back')+'</button>';
+const hsList=k=>k.bills.map(x=>'<button type="button" data-hr="'+x.id+'"'+(hsSel===x.id?' class="sel"':'')+'><i style="'+(x.f?'background:'+mixC('#e2e5dd','#f0a91e',x.f===1?1:x.f*.7):'')+'"></i><span>'+hi(x.b)[0]+'</span><span class="a">'+(isH('goal')?MASK:int(x.amt))+'</span><span class="p">'+(x.f>0?Math.floor(x.f*100)+'%':'')+'</span></button>').join('');
+function houseCard(d){
+  const k=hsCalc(d,hsSim),shut=!!FOLD.houseX,ar='<button type="button" class="hs-f" data-hs="fold" aria-expanded="'+!shut+'" aria-label="'+ht(shut?'open':'fold')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l7-7 7 7"/></svg></button>';
+  const cnt=k.goal?'<span class="cnt" id="hsCnt">'+ht('lit',{a:k.lit,b:k.bills.length})+'</span>':'';
+  const hd='<h3 class="hh"><span>'+ht('t')+cnt+'</span><span class="hs-r">'+(k.goal&&!shut?'<button type="button" class="hs-ed" data-hs="edit">'+ht('ed')+'</button>'+eyeBtn('goal'):'')+ar+'</span></h3>';
+  if(shut)return '<div class="card hs shut">'+hd+'</div>';
+  if(!k.goal&&!hsGot)return '<div class="card hs none wait" aria-busy="true">'+hd+'<div class="hs-sc">'+hsScene(k,{empty:1})+'</div><div class="hs-e"><b>'+ht('e1')+'</b><p>'+ht('e2')+'</p><div class="btns"><span class="btn"></span></div></div></div>';
+  if(!k.goal)return '<div class="card hs none">'+hd+'<div class="hs-sc">'+hsScene(k,{empty:1})+'</div><div class="hs-e"><b>'+ht('e1')+'</b><p>'+ht('e2')+'</p><div class="btns"><button type="button" class="btn ghost" data-hs="fold">'+ht('no')+'</button><button type="button" class="btn" data-hs="edit">'+ht('go')+'</button></div></div></div>';
+  const fr=hsFresh;hsFresh=false;const mx=Math.ceil(Math.max(k.goal,k.real));
+  return '<div class="card hs'+(hsSim!=null?' sim':'')+'" id="hs">'+hd+'<div class="hs-g"><div class="hs-sc" id="hsSc">'+hsScene(k,{fresh:fr})+'</div><div class="hs-l" id="hsL">'+hsList(k)+'</div></div><div class="hs-n" id="hsN">'+hsNum(k)+'</div><input class="hs-sl" id="hsR" type="range" min="0" max="'+mx+'" step="1" value="'+Math.round(k.avg)+'" style="--p:'+(k.avg/mx*100).toFixed(1)+'%" aria-label="'+esc(ht('drag'))+'"><div class="hs-d" id="hsD">'+hsDrag()+'</div><div class="hs-m" id="hsM" aria-live="polite">'+hsMsg(k,d)+'</div><div class="small">'+ht('note')+'</div></div>';
+}
+function hsDraw(){const c=$('hs');if(!c||!S.data)return;const k=hsCalc(S.data,hsSim),r=$('hsR');c.classList.toggle('sim',hsSim!=null);$('hsSc').innerHTML=hsScene(k);$('hsL').innerHTML=hsList(k);$('hsN').innerHTML=hsNum(k);$('hsD').innerHTML=hsDrag();$('hsM').innerHTML=hsMsg(k,S.data);$('hsCnt').textContent=ht('lit',{a:k.lit,b:k.bills.length});if(hsSim==null)r.value=Math.round(k.avg);r.style.setProperty('--p',(k.avg/r.max*100).toFixed(1)+'%')}
+function hsSheet(){
+  const g=HG();
+  $('sheet').innerHTML='<h2>'+ht('st')+'</h2><div class="hint" style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0">'+ht('ss')+'<button type="button" class="link" data-hs="ex" style="min-height:44px;white-space:nowrap">'+ht('ex')+'</button></div>'+
+    HB.map(b=>'<div class="hs-b"><div><b>'+hi(b)[0]+'</b><span>'+hi(b)[2]+'</span></div><div><i>RM</i><input data-hb="'+b[0]+'" id="hb_'+b[0]+'" type="number" inputmode="numeric" min="0" step="1" max="999999" value="'+(g[b[0]]||'')+'" aria-label="'+esc(hi(b)[0])+' RM"></div></div>').join('')+
+    '<div class="hint" style="padding:10px 0">'+ht('keep')+'</div><div class="hs-t"><div class="total"><span>'+ht('sum')+'</span><span class="num" id="hsT"></span></div><div class="err" id="hsE" style="margin:0"></div><div class="acts" style="margin-top:0"><button class="btn ghost" id="pCancel" type="button">'+t('cancel')+'</button><button class="btn" type="button" data-hs="save">'+t('save')+'</button></div></div>';
+  $('modal').classList.remove('hidden');$('sheet').scrollTop=0;hsTot();
+}
+const hsIn=()=>{const o={};document.querySelectorAll('[data-hb]').forEach(i=>{const v=Math.round(Math.min(999999,Math.max(0,+i.value||0)));if(v)o[i.dataset.hb]=v});return o};
+function hsTot(){const s=Object.values(hsIn()).reduce((a,b)=>a+b,0);$('hsE').textContent='';$('hsT').innerHTML='RM '+int(s)+'<small>'+ht('yr',{x:int(s*12)})+'</small>'}
+function hsAct(a){
+  if(a==='edit')return hsSheet();
+  if(a==='back'){hsSim=null;hsSel=null;return hsDraw()}
+  if(a==='fold'){FOLD.houseX=!FOLD.houseX;LS.set('msl_open',JSON.stringify(FOLD));hsFresh=!FOLD.houseX;return render()}
+  if(a==='ex'){HB.forEach(b=>{$('hb_'+b[0]).value=b[1]||''});return hsTot()}
+  if(a==='save')return hsSave();
+}
+async function hsSave(){
+  const o=hsIn(),b=document.querySelector('[data-hs="save"]');if(!Object.keys(o).length){$('hsE').textContent=ht('err');return}
+  b.disabled=true;$('hsE').textContent='';
+  try{const r=await call('saveGoal',{bills:o});hsGot=true;LS.set(HGK(),JSON.stringify(r.bills))}
+  catch(e){const x=$('hsE');if(x){x.textContent=errMsg(e);b.disabled=false}return}
+  {hsSel=null;hsSim=null;hsFresh=true;closeModal();render();const c=$('hs');if(c)c.scrollIntoView({block:'center'})}
+}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-hs]');if(a){hsAct(a.dataset.hs);return}const r=e.target.closest('[data-hr]');if(r){hsSel=hsSel===r.dataset.hr?null:r.dataset.hr;hsDraw()}});
+document.addEventListener('keydown',e=>{const r=e.target.closest&&e.target.closest('svg [data-hr]');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();const id=r.dataset.hr;hsSel=hsSel===id?null:id;hsDraw();const n=document.querySelector('#hsSc [data-hr="'+id+'"]');n&&n.focus()}});
+document.addEventListener('input',e=>{if(e.target.id==='hsR'&&S.data){hsSim=+e.target.value;hsSel=null;hsDraw()}else if(e.target.dataset&&e.target.dataset.hb)hsTot()});
 function vOverview(d){
   let allocList,allocCut;
   const s=d.summary;
@@ -588,6 +751,7 @@ function vOverview(d){
     kpi(t('cost'),hm('cost',money(s.cost)),'',0,'cost')+kpi(t('realized'),hm('realized',money(s.realized,1)),isH('realized')?'':cls(s.realized),0,'realized')+
     kpi(t('divTotal'),hm('divTotal',money(s.divTotal)),'',1,'divTotal')+kpi(t('divYear'),hm('divYear',money(s.divThisYear)),'',1,'divYear')+
     kpi(t('div12'),hm('div12',money(s.div12m)),'',1,'div12')+kpi(t('yoc'),hv('yoc',(s.yieldOnCost*100).toFixed(2)+'%'),'',1,'yoc')+'</div>';
+  h+=houseCard(d);
   h+=payoutCard(d);
   h+='<div class="card"><h3 class="hh">'+t('yearlyDiv')+eyeBtn('yearly')+'</h3>'+yearChart(d)+'</div>';
   if(d.upcoming.length)h+='<div class="card"><h3 class="hh">'+t('upcoming')+eyeBtn('upcoming')+'</h3>'+d.upcoming.map(u=>
