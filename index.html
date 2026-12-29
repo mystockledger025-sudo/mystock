@@ -74,12 +74,12 @@ label{display:block;font-size:13px;color:var(--mute);margin:12px 0 5px}
 .ib.off{color:var(--gold);background:var(--gold2)}
 .mask{letter-spacing:0}
 /* chart */
-.chart{display:flex;align-items:flex-end;gap:8px;height:190px;border-bottom:1px solid var(--line);overflow-x:auto}
-.col{flex:1 0 42px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.chart{display:flex;align-items:flex-end;gap:4px;height:190px;border-bottom:1px solid var(--line);overflow-x:auto}
+.col{flex:1 0 32px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
 .col .v{font-size:11.5px;font-weight:700;color:var(--gold);white-space:nowrap;margin-bottom:3px}
 .col .bar{flex:none;width:70%;max-width:46px;border-radius:6px 6px 0 0;overflow:hidden;display:flex;flex-direction:column-reverse}
 .col .bar i{display:block;flex:none}
-.yrs{display:flex;gap:8px;overflow-x:auto}.yrs span{flex:1 0 42px;text-align:center;font-size:12px;color:var(--mute);padding-top:4px}
+.yrs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}.yrs::-webkit-scrollbar{display:none}.yrs span{flex:1 0 32px;text-align:center;font-size:12px;color:var(--mute);padding-top:4px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:12.5px;color:var(--mute)}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .scroll{overflow-x:auto}
@@ -196,6 +196,12 @@ details.alt summary{cursor:pointer;font-weight:700;padding:2px 0}details.alt[ope
 @media(min-width:900px){.wide .hlist{display:none}.wide .htab{display:block}.htab table{font-size:14.5px}.htab th,.htab td{padding:12px 8px}.htab th:first-child,.htab td:first-child{max-width:none;padding-left:0}.htab th:last-child,.htab td:last-child{padding-right:0}.htab td:first-child span{color:var(--mute);font-size:12.5px;margin-left:6px}
 .htab thead th,.htab thead th:first-child{position:sticky;top:61px;left:auto;z-index:3;background:var(--card);border-bottom:0;box-shadow:inset 0 -1px 0 var(--line)}.htab td:first-child{position:static}
 .htab tbody tr:last-child td{border-bottom:1.5px solid var(--ink)}.htab tfoot td{font-weight:700;border-bottom:4px double var(--ink)}}
+/* 收放 */
+.xbtn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:44px;margin-top:10px;border-radius:10px;background:var(--brand2);color:var(--brand);font-weight:700;font-size:14px}.xbtn svg{width:16px;height:16px;flex:none}.xbtn.on svg{transform:rotate(180deg)}
+.xbtn.on{position:sticky;bottom:calc(70px + env(safe-area-inset-bottom));z-index:2;box-shadow:0 0 0 5px var(--card)}
+.xsum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;font-size:12.5px;color:var(--mute)}.xsum b{display:block;font-size:17px;color:var(--ink);font-variant-numeric:tabular-nums}.xsum b.up{color:var(--up)}.xsum b.down{color:var(--down)}.xsum b.g{color:var(--gold)}
+.card h3 .cnt{font-weight:500;color:var(--mute);font-size:13px;margin-left:6px}
+@media(min-width:900px){.xbtn.on{bottom:5px}.xsum{grid-template-columns:repeat(4,minmax(0,1fr))}.htab .xbtn{margin:0}}
 /* 股息 */
 .dtot{padding:20px 6px 6px}.dtot span{font-size:13px;color:var(--mute)}.dtot b{display:block;font-size:clamp(28px,8.6vw,36px);line-height:1.2;letter-spacing:-.5px;color:var(--gold);font-variant-numeric:tabular-nums}
 .yb{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;min-height:44px;padding:4px 0;text-align:left;border-radius:8px}.yb .tr{height:16px}.yb .tr i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--gold);opacity:.45}.yb.cur .tr i,.yb.on .tr i{opacity:1}.yb.on .y{font-weight:800}.yb .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}.yb .s{font-size:12px;font-weight:400;color:var(--mute)}
@@ -282,7 +288,7 @@ const DICT = {
   e_disabled:'此账号已被停用',e_wait_minute:'请等 1 分钟再发送',e_mail_fail:'电邮发送失败，请稍后再试',e_code_expired:'验证码已过期，请重新发送',e_bad_code:'验证码不正确',
   e_bad_date:'日期不正确（不能是未来日期）',e_bad_code_stock:'请选择股票',e_bad_price:'请输入正确价格',e_bad_qty:'请输入正确数量',e_bad_fee:'手续费不正确',
   e_oversell:'卖出数量超过当时持股：',e_stock_not_found:'找不到这个股票代码：',e_not_found:'找不到记录',e_auth:'请重新登录',e_network:'网络错误，请再试',e_server:'系统错误：',e_not_setup:'系统尚未安装完成',
-  tabPaper:'模拟交易',hideAllOn:'已隐藏全部数字',hideAllOff:'已显示全部数字',hidePage:'隐藏金额和股数',hideTrades:'隐藏金额和数量',tabUpgrade:'升级会员',tabMember:'会员',
+  tabPaper:'模拟交易',xClose:'收起',xPaid:'看全部 {n} 笔',xYear:'看每只股票的明细（{n} 只）',xRest:'看其余 {n} 只',xRestW:'看其余 {n} 只（共占 {w}）',xClosed:'看 {n} 只的明细',hideAllOn:'已隐藏全部数字',hideAllOff:'已显示全部数字',hidePage:'隐藏金额和股数',hideTrades:'隐藏金额和数量',tabUpgrade:'升级会员',tabMember:'会员',
   pEquity:'模拟总资产',pCash:'现金',pInit:'初始资金',pRet:'回报',newAcct:'＋ 新账户',acctName:'账户名称',rnBtn:'改名',rnTitle:'改账户名称',rnLabel:'账户名称（2 至 20 个字）',rnHint:'只改名字，交易、现金和排名都不变。上了排行榜的话，其他会员也会看到这个名字，请不要用电邮、电话或真名。',rnSaved:'账户名称已改',e_bad_acctname:'请用 2 至 20 个中文字、英文字母或数字，不能只有数字，也不能是电邮或电话',e_acctname_taken:'你已经有另一个账户用这个名字',acctNeedPrem:'免费版只能有 1 个模拟账户，升级会员可建立最多 5 个。',create:'建立',acctMax:'模拟账户已达上限',
   vsTitle:'模拟 vs 真实',vsPaper:'模拟回报率',vsReal:'真实账户回报率',pMv:'持仓市值',paperBuy:'模拟买入',paperSell:'模拟卖出',
   resetAcct:'重设账户',rsCount:'重设',rsTimes:'次',rsCum:'累计',rsNote:'累计回报 = 每次重设前的回报和本轮回报连乘计算。',resetQ:'再点一次确认重设（清空此账户全部模拟交易）',resetDone:'账户已重设',
@@ -351,7 +357,7 @@ const DICT = {
   e_disabled:'This account is disabled',e_wait_minute:'Please wait 1 minute before resending',e_mail_fail:'Could not send email, try later',e_code_expired:'Code expired, please resend',e_bad_code:'Wrong code',
   e_bad_date:'Invalid date (no future dates)',e_bad_code_stock:'Please pick a stock',e_bad_price:'Enter a valid price',e_bad_qty:'Enter a valid quantity',e_bad_fee:'Invalid fee',
   e_oversell:'Selling more than you held on ',e_stock_not_found:'Stock code not found: ',e_not_found:'Record not found',e_auth:'Please log in again',e_network:'Network error, try again',e_server:'Server error: ',e_not_setup:'System not set up yet',
-  tabPaper:'Paper trading',hideAllOn:'All numbers hidden',hideAllOff:'All numbers shown',hidePage:'Hide amounts and shares',hideTrades:'Hide amounts and quantities',tabUpgrade:'Upgrade',tabMember:'Membership',
+  tabPaper:'Paper trading',xClose:'Show less',xPaid:'Show all {n} payouts',xYear:'Show details by stock ({n})',xRest:'Show {n} more',xRestW:'Show {n} more ({w} in total)',xClosed:'Show all {n} stocks',hideAllOn:'All numbers hidden',hideAllOff:'All numbers shown',hidePage:'Hide amounts and shares',hideTrades:'Hide amounts and quantities',tabUpgrade:'Upgrade',tabMember:'Membership',
   pEquity:'Paper equity',pCash:'Cash',pInit:'Starting cash',pRet:'Return',newAcct:'＋ New account',acctName:'Account name',rnBtn:'Rename',rnTitle:'Rename account',rnLabel:'Account name (2 to 20 characters)',rnHint:'Only the name changes. Trades, cash and ranking stay the same. If this account is on the leaderboard, other members see this name, so do not use your email, phone number or real name.',rnSaved:'Account renamed',e_bad_acctname:'Use 2 to 20 letters, Chinese characters or numbers, not numbers alone. No email or phone number',e_acctname_taken:'You already have another account with this name',acctNeedPrem:'Free plan has 1 paper account. Upgrade to have up to 5.',create:'Create',acctMax:'Paper account limit reached',
   vsTitle:'Paper vs real',vsPaper:'Paper return',vsReal:'Real account return',pMv:'Holdings value',paperBuy:'Paper buy',paperSell:'Paper sell',
   resetAcct:'Reset account',rsCount:'Reset',rsTimes:'×',rsCum:'Cumulative',rsNote:'Cumulative return compounds the return before each reset with the current round.',resetQ:'Tap again to confirm (clears all paper trades in this account)',resetDone:'Account reset',
@@ -435,6 +441,10 @@ const eyeBtn=k=>'<button type="button" class="eye'+(isH(k)?' off':'')+'" data-hi
 const MASK='<span class="mask">****</span>';
 const hv=(k,v)=>isH(k)?MASK:v;
 const hm=(k,v)=>isH(k)?'RM '+MASK:v;
+const FOLD=(()=>{try{return JSON.parse(LS.get('msl_open')||'{}')||{}}catch(e){return {}}})();
+const isO=k=>!!FOLD[k],TOPN=5,FOLDMIN=7;
+function xBtn(k,label,o){let s=t(isO(k)?'xClose':label);Object.keys(o||{}).forEach(i=>{s=s.replace('{'+i+'}',o[i])});return '<button type="button" class="xbtn'+(isO(k)?' on':'')+'" data-x="'+k+'" aria-expanded="'+isO(k)+'">'+s+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></button>'}
+function toggleX(k){const was=isO(k);FOLD[k]=!was;LS.set('msl_open',JSON.stringify(FOLD));render();if(was){const b=document.querySelector('[data-x="'+k+'"]'),c=b&&b.closest('.card');if(c&&c.getBoundingClientRect().top<70)window.scrollTo(0,window.scrollY+c.getBoundingClientRect().top-74)}}
 function drawEye(){const b=$('bEye');if(!b)return;const a=allH();b.innerHTML=a?EYEOFF:EYE;b.classList.toggle('off',a);b.style.width='40px'}
 const t=k=>(DICT[S.lang]||DICT.zh)[k]||k;
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -567,6 +577,7 @@ async function doInstall(){
 }
 if(window.MSL_API_URL&&typeof navigator!=='undefined'&&'serviceWorker' in navigator&&typeof window.addEventListener==='function'){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 function vOverview(d){
+  let allocList,allocCut;
   const s=d.summary;
   if(!d.trades.length)return installCard()+emptyBox();
   const pd=d.holdings.map(h=>h.priceDate).filter(Boolean).sort().pop()||'';
@@ -581,8 +592,8 @@ function vOverview(d){
   h+='<div class="card"><h3 class="hh">'+t('yearlyDiv')+eyeBtn('yearly')+'</h3>'+yearChart(d)+'</div>';
   if(d.upcoming.length)h+='<div class="card"><h3 class="hh">'+t('upcoming')+eyeBtn('upcoming')+'</h3>'+d.upcoming.map(u=>
     '<div class="item"><div class="main"><div class="t">'+esc(u.name)+'</div><div class="s">'+esc(u.code)+' · '+t('exDate')+' '+esc(u.exDate)+'</div></div><div class="r"><b>'+hm('upcoming',money(u.amount))+'</b><div class="s">'+dps(u.dps)+' × '+hv('upcoming',int(u.shares))+'</div></div></div>').join('')+'</div>';
-  if(d.holdings.length)h+='<div class="card"><h3 class="hh">'+t('alloc')+eyeBtn('alloc')+'</h3>'+d.holdings.map(x=>
-    '<div class="wrow"><div><span><b>'+esc(x.name)+'</b> <span class="s" style="color:var(--mute)">'+esc(x.code)+'</span></span><span class="num">'+(x.weight*100).toFixed(1)+'% · '+hm('alloc',money(x.value))+'</span></div><div class="wbar"><i style="width:'+(x.weight*100).toFixed(1)+'%"></i></div></div>').join('')+'</div>';
+  if(d.holdings.length)h+='<div class="card"><h3 class="hh">'+t('alloc')+eyeBtn('alloc')+'</h3>'+(allocList=d.holdings.slice().sort((a,b)=>b.weight-a.weight),allocCut=allocList.length>=FOLDMIN,allocCut&&!isO('alloc')?allocList.slice(0,TOPN):allocList).map(x=>
+    '<div class="wrow"><div><span><b>'+esc(x.name)+'</b> <span class="s" style="color:var(--mute)">'+esc(x.code)+'</span></span><span class="num">'+(x.weight*100).toFixed(1)+'% · '+hm('alloc',money(x.value))+'</span></div><div class="wbar"><i style="width:'+(x.weight*100).toFixed(1)+'%"></i></div></div>').join('')+(allocCut?xBtn('alloc','xRestW',{n:allocList.length-TOPN,w:(allocList.slice(TOPN).reduce((a,x)=>a+x.weight,0)*100).toFixed(1)+'%'}):'')+'</div>';
   h+='<div class="small">'+t('priceNote')+esc(pd||'—')+'</div>';
   h+=moomooCard(d.moomoo,1);
   return h;
@@ -610,7 +621,7 @@ function payoutCard(d){
   if(pend.length)h+='<div class="po-sec">'+t('poPending')+'</div>'+pend.map(poRow).join('');
   if(paid.length){
     const m=Array(12).fill(0);paid.forEach(x=>{m[+x.payDate.slice(5,7)-1]+=x.amount});const mx=Math.max(...m)||1;
-    h+='<div class="po-sec">'+t('poPaid')+'</div><div class="po-bars">'+m.map((v,i)=>'<i'+(v?'':' class="z"')+' style="height:'+(v?Math.max(4,Math.round(v/mx*100)):3)+(v?'%':'px')+'" title="'+(i+1)+(isH('payout')?'':' · '+money(v))+'"></i>').join('')+'</div><div class="po-ml">'+m.map((v,i)=>'<span>'+(i+1)+'</span>').join('')+'</div>'+paid.map(poRow).join('');
+    h+='<div class="po-sec">'+t('poPaid')+'</div><div class="po-bars">'+m.map((v,i)=>'<i'+(v?'':' class="z"')+' style="height:'+(v?Math.max(4,Math.round(v/mx*100)):3)+(v?'%':'px')+'" title="'+(i+1)+(isH('payout')?'':' · '+money(v))+'"></i>').join('')+'</div><div class="po-ml">'+m.map((v,i)=>'<span>'+(i+1)+'</span>').join('')+'</div>'+(paid.length<FOLDMIN||isO('paid')?paid.map(poRow).join(''):'')+(paid.length<FOLDMIN?'':xBtn('paid','xPaid',{n:paid.length}));
   }
   return h+'<div class="small" style="margin-top:10px">'+t('poNote')+'</div></div>';
 }
@@ -633,9 +644,10 @@ function yearChart(d){
   bars+='<div class="legend">'+top.map((c,i)=>'<span><i style="background:'+PAL[i]+'"></i>'+esc(names[c]||c)+'</span>').join('')+(Object.keys(tot).length>5?'<span><i style="background:'+PAL[5]+'"></i>'+t('others')+'</span>':'')+'</div>';
   const codes=Object.keys(tot).sort((a,b)=>tot[b]-tot[a]);
   const yr=ys.slice().reverse();
+  if(codes.length>=FOLDMIN&&!isO('yearly'))return bars+xBtn('yearly','xYear',{n:codes.length});
   bars+='<div class="scroll" style="margin-top:14px"><table><thead><tr><th>'+t('byStock')+'</th>'+yr.map(y=>'<th>'+esc(y.year)+'</th>').join('')+'<th>'+t('total')+'</th></tr></thead><tbody>'+
     codes.map(c=>'<tr><td title="'+esc(names[c]||c)+'">'+esc(names[c]||c)+'</td>'+yr.map(y=>'<td>'+(y.byCode[c]?hv('yearly',n2(y.byCode[c])):'')+'</td>').join('')+'<td><b>'+hv('yearly',n2(tot[c]))+'</b></td></tr>').join('')+
-    '<tr><td><b>'+t('total')+'</b></td>'+yr.map(y=>'<td><b>'+hv('yearly',n2(y.total))+'</b></td>').join('')+'<td><b>'+hv('yearly',n2(d.summary.divTotal))+'</b></td></tr></tbody></table></div>';
+    '<tr><td><b>'+t('total')+'</b></td>'+yr.map(y=>'<td><b>'+hv('yearly',n2(y.total))+'</b></td>').join('')+'<td><b>'+hv('yearly',n2(d.summary.divTotal))+'</b></td></tr></tbody></table></div>'+(codes.length>=FOLDMIN?xBtn('yearly','xYear'):'');
   return bars;
 }
 
@@ -707,11 +719,12 @@ function vHoldings(d){
   const H=isH('holdings');
   let h=hideBar('holdings','hidePage')+'<div class="sumr"><div><span>'+t('mv')+'</span><b>'+hm('holdings',money(s.value))+'</b></div><div><span>'+t('unreal')+'</span><b class="'+(H?'':cls(s.unrealized))+'">'+hm('holdings',money(s.unrealized,1))+'</b></div></div>';
   h+='<div class="sorts">'+[['val','sVal'],['pl','sPl'],['div','sDiv']].map(x=>'<button type="button" class="'+(k===x[0]?'on':'')+'" aria-pressed="'+(k===x[0])+'" data-hsort="'+x[0]+'">'+t(x[1])+'</button>').join('')+'</div>';
-  h+='<div class="card hlist">'+holdRows(list)+'</div>';
+  const cut=list.length>=FOLDMIN,show=cut&&!isO('hold')?list.slice(0,TOPN):list,hb=cut?xBtn('hold','xRest',{n:list.length-TOPN}):'';
+  h+='<div class="card hlist">'+holdRows(show)+hb+'</div>';
   const anyV=list.some(x=>valOf(x.code)),z=x=>hv('holdings',x);
   h+='<div class="card htab"><table><thead><tr><th>'+t('stkH')+'</th><th>'+t('shares')+'</th><th>'+t('avg')+'</th><th>'+t('price')+'</th><th>'+t('cost')+'</th><th>'+t('sVal')+'</th><th>'+t('sPl')+'</th><th>'+t('divGot')+'</th>'+(anyV?'<th>'+t('vPE')+'</th><th>'+t('vYld')+'</th>':'')+'</tr></thead><tbody>'+
-    list.map(x=>'<tr><td title="'+esc(x.name)+'"><b>'+esc(sn(x.code,x.name))+'</b><span>'+esc(x.code)+'</span></td><td>'+z(int(x.shares))+'</td><td>'+px(x.avgCost)+'</td><td>'+(x.price?px(x.price):'—')+'</td><td>'+z(n2(x.cost))+'</td><td>'+z(n2(x.value))+'</td><td class="'+cls(x.pl)+'">'+(x.pl==null?'—':z(money(x.pl,1).replace('RM ','')))+' <span class="s">('+pct(x.plPct)+')</span></td><td style="color:var(--gold)">'+z(n2(x.dividends))+'</td>'+(anyV?valCells(x.code):'')+'</tr>').join('')+
-    '</tbody><tfoot><tr><td>'+t('total')+'</td><td></td><td></td><td></td><td>'+z(n2(s.cost))+'</td><td>'+z(n2(s.value))+'</td><td class="'+(H?'':cls(s.unrealized))+'">'+z(money(s.unrealized,1).replace('RM ',''))+'</td><td>'+z(n2(list.reduce((a,x)=>a+(+x.dividends||0),0)))+'</td>'+(anyV?'<td></td><td></td>':'')+'</tr></tfoot></table></div>';
+    show.map(x=>'<tr><td title="'+esc(x.name)+'"><b>'+esc(sn(x.code,x.name))+'</b><span>'+esc(x.code)+'</span></td><td>'+z(int(x.shares))+'</td><td>'+px(x.avgCost)+'</td><td>'+(x.price?px(x.price):'—')+'</td><td>'+z(n2(x.cost))+'</td><td>'+z(n2(x.value))+'</td><td class="'+cls(x.pl)+'">'+(x.pl==null?'—':z(money(x.pl,1).replace('RM ','')))+' <span class="s">('+pct(x.plPct)+')</span></td><td style="color:var(--gold)">'+z(n2(x.dividends))+'</td>'+(anyV?valCells(x.code):'')+'</tr>').join('')+
+    (cut?'<tr><td colspan="'+(anyV?10:8)+'">'+hb+'</td></tr>':'')+'</tbody><tfoot><tr><td>'+t('total')+'</td><td></td><td></td><td></td><td>'+z(n2(s.cost))+'</td><td>'+z(n2(s.value))+'</td><td class="'+(H?'':cls(s.unrealized))+'">'+z(money(s.unrealized,1).replace('RM ',''))+'</td><td>'+z(n2(list.reduce((a,x)=>a+(+x.dividends||0),0)))+'</td>'+(anyV?'<td></td><td></td>':'')+'</tr></tfoot></table></div>';
   h+='<div class="small">'+list.length+' '+t('nStocks')+' · '+t('priceNote')+esc(pd)+(anyV?' '+t('vDisc'):'')+'</div>';
   return h+closedCard(d);
 }
@@ -725,8 +738,9 @@ function holdRows(list,k){
 }
 function closedCard(d){
   let h='';
-  if(d.closed.length)h+='<div class="card"><h3>'+t('closed')+'</h3>'+d.closed.map(x=>
-    '<div class="item"><div class="main"><div class="t">'+esc(sn(x.code,x.name))+'</div><div class="s">'+esc(x.code)+' · '+t('divGot')+' '+hm('holdings',money(x.dividends))+'</div></div><div class="r"><span class="s">'+t('realized')+'</span><div class="'+(isH('holdings')?'':cls(x.realized))+'"><b>'+hm('holdings',money(x.realized,1))+'</b></div></div></div>').join('')+'</div>';
+  const cz=d.closed.length>=FOLDMIN,cr=d.closed.reduce((a,x)=>a+(+x.realized||0),0),cd=d.closed.reduce((a,x)=>a+(+x.dividends||0),0);
+  if(d.closed.length)h+='<div class="card"><h3>'+t('closed')+'<span class="cnt">'+d.closed.length+' '+t('nStocks')+'</span></h3>'+(cz?'<div class="xsum"><div>'+t('realized')+'<b class="'+(isH('holdings')?'':cls(cr))+'">'+hm('holdings',money(cr,1))+'</b></div><div>'+t('divGot')+'<b class="g">'+hm('holdings',money(cd))+'</b></div></div>':'')+(cz&&!isO('closed')?[]:d.closed).map(x=>
+    '<div class="item"><div class="main"><div class="t">'+esc(sn(x.code,x.name))+'</div><div class="s">'+esc(x.code)+' · '+t('divGot')+' '+hm('holdings',money(x.dividends))+'</div></div><div class="r"><span class="s">'+t('realized')+'</span><div class="'+(isH('holdings')?'':cls(x.realized))+'"><b>'+hm('holdings',money(x.realized,1))+'</b></div></div></div>').join('')+(cz?xBtn('closed','xClosed',{n:d.closed.length}):'')+'</div>';
   return h;
 }
 
@@ -859,6 +873,7 @@ function moomooCard(m,small){
 }
 function exportBar(){return '<div class="tool"><button class="btn ghost" data-export="1">'+t('exportCsv')+'</button></div>'}
 function afterRender(){
+  document.querySelectorAll('#view .chart').forEach(c=>{const y=c.nextElementSibling;c.scrollLeft=c.scrollWidth;if(!y||!y.classList.contains('yrs'))return;y.scrollLeft=c.scrollLeft;c.onscroll=()=>{y.scrollLeft=c.scrollLeft};y.onscroll=()=>{c.scrollLeft=y.scrollLeft}});
   const el=$('payInfo');
   if(el){const pd=S.planData||{},zh=pd.payInfo||'';el.textContent=S.lang==='en'?(pd.payInfoEn||(/^请转账到：（银行/.test(zh)?t('payDefault'):zh)):zh}
 }
@@ -1411,6 +1426,7 @@ $('mOut').onclick=async()=>{try{await call('logout')}catch(e){}logoutLocal()};
 $('mPw').onclick=()=>{$('menu').classList.add('hidden');openPw()};
 $('bRefresh').onclick=async()=>{const b=$('bRefresh');b.disabled=true;try{const r=await call('refreshMine');toast(r.wait?t('refreshWait'):t('refreshed'));await load()}catch(e){toast(errMsg(e))}finally{b.disabled=false}};
 $('view').addEventListener('click',e=>{
+  const xb=e.target.closest('[data-x]');if(xb){toggleX(xb.dataset.x);return}
   const hd=e.target.closest('[data-hide]');if(hd){toggleH(hd.dataset.hide);render();return}
   const vv=e.target.closest('[data-val]');if(vv){openValInline(vv.dataset.val,vv);return}
   if(e.target.closest('#view [data-vclose]')){const pn=e.target.closest('.vpan');if(pn)pn.remove();return}
