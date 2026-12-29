@@ -774,9 +774,6 @@ function vDividends(d){
   const sel=S.divYear,list=d.dividends.filter(x=>sel==='all'||x.exDate.startsWith(sel)).slice().sort((a,b)=>a.exDate<b.exDate?1:a.exDate>b.exDate?-1:0);
   const sum=list.reduce((a,b)=>a+b.amount,0);
   let h='<div class="dtot"><span>'+t('divTotal')+'</span><b>'+hm('dividends',money(d.summary&&d.summary.divTotal!=null?d.summary.divTotal:sum))+'</b></div>'+exportBar()+hideBar('dividends','hidePage')+yearDivCard(d);
-  const nx=(Array.isArray(d.payouts)?d.payouts:[]).filter(x=>x.status!=='paid').sort((a,b)=>(a.payDate||'9')<(b.payDate||'9')?-1:1);
-  if(nx.length)h+='<div class="card"><div class="lh"><h3>'+t('poSoon')+'</h3><b class="num">'+hm('dividends',money(nx.reduce((a,x)=>a+x.amount,0)))+'</b></div>'+nx.map(x=>
-    '<div class="item" style="align-items:center">'+dtBox(x.payDate)+'<div class="main"><div class="t">'+esc(sn(x.code,x.name))+'</div><div class="s">'+dps(x.dps)+' × '+hv('dividends',int(x.shares))+(x.payDate?'':' · '+t('poPendingS'))+'</div></div><div class="r"><b class="num">'+hv('dividends',n2(x.amount))+'</b></div></div>').join('')+'</div>';
   h+='<div class="chips" style="margin-top:16px"><button class="chip'+(sel==='all'?' on':'')+'" data-y="all">'+t('all')+'</button>'+years.map(y=>'<button class="chip'+(sel===y?' on':'')+'" data-y="'+esc(y)+'">'+esc(y)+'</button>').join('')+'</div>';
   h+='<div class="card" style="margin-top:8px"><div class="lh"><h3>'+(sel==='all'?t('divTotal'):sel+' '+t('dividends'))+'</h3><b class="num">'+hm('dividends',money(sum))+'</b></div>'+(list.length?list.map((x,i)=>
     (sel!=='all'||(i&&list[i-1].exDate.slice(0,4)===x.exDate.slice(0,4))?'':'<div class="mon">'+esc(x.exDate.slice(0,4))+'</div>')+
