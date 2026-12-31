@@ -243,9 +243,10 @@ button.pill.mt-go{color:#fff;font-weight:600;min-height:32px}
 .sec .sh .num{flex:none;display:flex;align-items:center;gap:6px}.sec .sh svg{width:15px;height:15px;color:var(--mute);transition:transform .15s}.sec[open] .sh svg{transform:rotate(180deg)}
 .sec .sf{font-size:13px;color:var(--mute);margin-top:6px;flex-wrap:wrap}.sec .wbar{margin-top:7px}
 .sin{padding:0 0 10px 12px;margin:0 0 4px;border-left:3px solid var(--brand2)}
-.sin div{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:5px 0}.sin div>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sin .num{flex:none;white-space:nowrap}
+.sin div{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:5px 0}.sin div>span:first-child{min-width:0;overflow-wrap:anywhere}.sin .num{flex:none;white-space:nowrap}
 .azf{font-size:12px;color:var(--mute);margin-top:10px;line-height:1.55}
 .wrow .sg{color:var(--mute);font-size:12.5px}
+[data-az] .wrow div:first-child>span:first-child{min-width:0;white-space:normal;overflow-wrap:anywhere}.wrow .sg,[data-az] .s{white-space:nowrap}
 .xbtn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:44px;margin-top:10px;border-radius:10px;background:var(--brand2);color:var(--brand);font-weight:700;font-size:14px}.xbtn svg{width:16px;height:16px;flex:none}.xbtn.on svg{transform:rotate(180deg)}
 .xbtn.on{position:sticky;bottom:calc(70px + env(safe-area-inset-bottom));z-index:2;box-shadow:0 0 0 5px var(--card)}
 .xsum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;font-size:12.5px;color:var(--mute)}.xsum b{display:block;font-size:17px;color:var(--ink);font-variant-numeric:tabular-nums}.xsum b.up{color:var(--up)}.xsum b.down{color:var(--down)}.xsum b.g{color:var(--gold)}
@@ -823,13 +824,13 @@ function allocCard(list,id){
   let h='<div class="card" data-az="'+id+'"><h3 class="hh">'+t('alloc')+eyeBtn('alloc')+'</h3><div class="sorts azs" role="group">'+[['stk','st'],['sec','se']].map(m=>'<button type="button" class="'+(mode===m[0]?'on':'')+'" aria-pressed="'+(mode===m[0])+'" data-azm="'+m[0]+'">'+se(m[1])+'</button>').join('')+'</div>';
   if(mode==='stk'){
     const l=list.slice().sort((a,b)=>(+b.value||0)-(+a.value||0)),cut=l.length>=FOLDMIN;
-    return h+(cut&&!isO(id)?l.slice(0,TOPN):l).map(x=>'<div class="wrow"><div><span><b>'+esc(x.name)+'</b> <span class="s" style="color:var(--mute)">'+esc(x.code)+'</span> <span class="sg">· '+secName(secOf(x.code),1)+'</span></span><span class="num">'+p1(w(x))+' · '+rm(x.value)+'</span></div><div class="wbar"><i style="width:'+p1(w(x))+'"></i></div></div>').join('')+
+    return h+(cut&&!isO(id)?l.slice(0,TOPN):l).map(x=>'<div class="wrow"><div><span><b>'+esc(sn(x.code,x.name))+'</b> <span class="s" style="color:var(--mute)">'+esc(x.code)+'</span> <span class="sg">· '+secName(secOf(x.code),1)+'</span></span><span class="num">'+p1(w(x))+' · '+rm(x.value)+'</span></div><div class="wbar"><i style="width:'+p1(w(x))+'"></i></div></div>').join('')+
       (cut?xBtn(id,'xRestW',{n:l.length-TOPN,w:p1(l.slice(TOPN).reduce((a,x)=>a+w(x),0))}):'')+'</div>';
   }
   const G=secGroups(list,tot),fk=id+'S',cut=G.length>=FOLDMIN,mx=G[0].w||1,part=G.some(g=>g.yn&&g.yn<g.l.length),op=S.sOpen||{};
   h+='<p class="azn">'+se('top',{n:G.length,x:secName(G[0].k),w:p1(G[0].w)})+'</p>'+(cut&&!isO(fk)?G.slice(0,TOPN):G).map((g,i)=>{const o=op[id+g.k];
     return '<details class="sec" data-sk="'+id+g.k+'"'+((o==null?i===0:o)?' open':'')+'><summary><div class="sh"><span>'+secName(g.k)+' <small>'+se('cnt',{n:g.l.length})+'</small></span><span class="num">'+p1(g.w)+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></span></div><div class="wbar"><i style="width:'+(g.w/mx*100).toFixed(1)+'%"></i></div><div class="sf"><span class="num">'+rm(g.v)+'</span>'+(g.yn?'<span class="num">'+se('y',{y:(g.ys/g.yv*100).toFixed(1)+'%'})+(g.yn<g.l.length?'*':'')+'</span>':'')+'</div></summary>'+
-      '<div class="sin">'+g.l.map(x=>'<div><span><b>'+esc(x.name)+'</b> <span class="s" style="color:var(--mute)">'+esc(x.code)+'</span></span><span class="num">'+p1(w(x))+' · '+rm(x.value)+'</span></div>').join('')+'</div></details>'}).join('');
+      '<div class="sin">'+g.l.map(x=>'<div><span><b>'+esc(sn(x.code,x.name))+'</b> <span class="s" style="color:var(--mute)">'+esc(x.code)+'</span></span><span class="num">'+p1(w(x))+' · '+rm(x.value)+'</span></div>').join('')+'</div></details>'}).join('');
   if(cut){const r=G.slice(TOPN),b=xBtn(fk,'xRestW',{n:r.length,w:p1(r.reduce((a,g)=>a+g.w,0))});h+=isO(fk)?b:b.replace(/aria-expanded="false">[^<]*/,()=>'aria-expanded="false">'+se('rest',{n:r.length,w:p1(r.reduce((a,g)=>a+g.w,0))}))}
   const yn=G.some(g=>g.yn);
   return h+'<div class="azf">'+se('note')+(yn?(S.lang==='en'?' ':'')+se('yn'):'')+(part?' '+se('part'):'')+(G.some(g=>g.k==='OTH')?' '+se('oth'):'')+'</div></div>';
