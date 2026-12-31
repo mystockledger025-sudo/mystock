@@ -164,6 +164,11 @@ th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:
 .st{display:inline-block;font-size:11.5px;font-weight:700;border-radius:6px;padding:1px 7px;background:var(--bg);color:var(--mute)}.st.active{background:var(--brand2);color:var(--brand)}.st.pending{background:var(--gold2);color:var(--gold)}.st.rejected,.st.revoked,.st.expired,.st.tp_failed{color:var(--down)}.st.checkout,.st.tp_wait{background:var(--gold2);color:var(--gold)}
 .tprow{margin-top:4px;font-size:13px;line-height:1.5;color:var(--mute)}.tprow.bad{color:var(--down)}.reqck{margin-top:6px;padding:0 12px;min-height:44px;font-size:13px}.stripebox{border:1px solid var(--brand);margin-top:12px}.stripebox a.btn{display:block;text-decoration:none;text-align:center;width:100%;margin-top:10px}
 details.alt summary{cursor:pointer;font-weight:700;padding:2px 0}details.alt[open] summary{margin-bottom:10px}
+/* 断线提示 */
+.stale{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--gold2);border-radius:14px;padding:10px 10px 10px 14px;margin-top:14px;font-size:13.5px}.stale .btn{flex:none;padding:8px 16px;min-height:44px}
+.held{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--bg);border-radius:10px;padding:2px 12px;margin-top:8px;font-size:13.5px;font-weight:600;min-height:44px}.held .link{flex:none;min-height:44px}.held small{display:block;font-size:12px;font-weight:400;color:var(--mute)}
+#fNext{display:block;width:100%;margin-top:8px;min-height:44px}
+.picked .link{flex:none}
 /* 导航：手机底部列 / 电脑左侧栏 */
 .tabs{display:none}
 #bnav{position:fixed;left:0;right:0;bottom:0;z-index:7;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;justify-items:center;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
@@ -320,7 +325,7 @@ const API_URL=(typeof window!=='undefined'&&window.MSL_API_URL)||'';
 const SRV_SITE='';
 const SRV_SITE_EN='';
 const DICT = {
- zh:{more:'更多',stkH:'股票',shU:'股',sVal:'市值',sPl:'盈亏',sDiv:'股息',weight:'占比',retDiv:'总回报（含股息）',nStocks:'只股票',bonusOn:'已设为配股：价格 0、平均成本自动摊低。改价格即取消。',e_need_buy_price:'请输入买入价；配股 / 红股请按「配股 / 红股」',bonusBtn:'配股 / 红股',bonusHint:'免费获得的股票：价格填 0，平均成本会自动摊低',bonusNote:'配股',lbUpd:'更新于 ',lbPrice:'（报酬按最新股价计算，交易时段每半小时更新）',instT:'把马股记账安装到手机',instS:'装好后从主画面一按就开，全屏、不用找网址。',instBtn:'安装 App',instLater:'稍后',instIos:'iPhone 安装方法：点 Safari 下方的「分享」<svg width="15" height="17" viewBox="0 0 15 17" style="vertical-align:-3px;margin:0 2px" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 1.5v9M4.5 4.5l3-3 3 3"/><path d="M5 7.5H2.5v8h10v-8H10"/></svg>，再选「加入主画面」。',instDone:'已安装，可以从主画面打开。',poTitle:'股息派发',poMember:'会员',poSoonSum:'即将入账',poPaidYear:'今年已入账',poSoon:'即将派发',poPending:'待公布派发日',poPendingS:'公司公布后更新',poPaid:'今年已入账（按派发月份）',poTagSoon:'已公布',poTagPending:'待确认',poTagPaid:'已入账',poMonth:'月',poTbd:'待定',poEmpty:'你持有的股票暂时没有已公布的派息。',poNote:'只显示公司已公布的股息，没有预估。派发日每周更新；金额按你有资格领取的持股计算，税前（马股单层股息免税）。',poLocked:'升级会员，查看每笔股息的派发日和入账金额',poUpgrade:'升级会员',tagline:'记录你的马股买卖，自动计算持仓与历年股息',login:'登录',register:'注册',email:'电邮',password:'密码',newPassword:'新密码（至少 6 位）',code:'电邮验证码',
+ zh:{retry:'重试',staleT:'暂时连不上，先显示上次的数字。',staleS:'已保存，但暂时连不上，下面还是保存前的数字。',saving:'保存中…',saveNext:'保存，再记一笔',nextT:'已保存，记下一笔',keepForm:'还没保存。要离开请按「取消」',dupQ:'已经有一笔一样的：{d} {y} {q} 股，RM {p}。还要再记一笔吗？',dupYes:'还是要记',wasSaved:'刚才那笔其实已经保存了，没有重复记',unsure:'网络断了，不确定有没有存到。请再按一次「保存」，会先查清楚再存。',heldN:'目前持有 {n} 股',heldD:'当天持有 {n} 股',heldM:'之后卖过，最多再卖 {m} 股',heldZ:'没有持股可以卖',sellAll:'全部卖出',qNone:'找不到「{q}」',more:'更多',stkH:'股票',shU:'股',sVal:'市值',sPl:'盈亏',sDiv:'股息',weight:'占比',retDiv:'总回报（含股息）',nStocks:'只股票',bonusOn:'已设为配股：价格 0、平均成本自动摊低。改价格即取消。',e_need_buy_price:'请输入买入价；配股 / 红股请按「配股 / 红股」',bonusBtn:'配股 / 红股',bonusHint:'免费获得的股票：价格填 0，平均成本会自动摊低',bonusNote:'配股',lbUpd:'更新于 ',lbPrice:'（报酬按最新股价计算，交易时段每半小时更新）',instT:'把马股记账安装到手机',instS:'装好后从主画面一按就开，全屏、不用找网址。',instBtn:'安装 App',instLater:'稍后',instIos:'iPhone 安装方法：点 Safari 下方的「分享」<svg width="15" height="17" viewBox="0 0 15 17" style="vertical-align:-3px;margin:0 2px" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 1.5v9M4.5 4.5l3-3 3 3"/><path d="M5 7.5H2.5v8h10v-8H10"/></svg>，再选「加入主画面」。',instDone:'已安装，可以从主画面打开。',poTitle:'股息派发',poMember:'会员',poSoonSum:'即将入账',poPaidYear:'今年已入账',poSoon:'即将派发',poPending:'待公布派发日',poPendingS:'公司公布后更新',poPaid:'今年已入账（按派发月份）',poTagSoon:'已公布',poTagPending:'待确认',poTagPaid:'已入账',poMonth:'月',poTbd:'待定',poEmpty:'你持有的股票暂时没有已公布的派息。',poNote:'只显示公司已公布的股息，没有预估。派发日每周更新；金额按你有资格领取的持股计算，税前（马股单层股息免税）。',poLocked:'升级会员，查看每笔股息的派发日和入账金额',poUpgrade:'升级会员',tagline:'记录你的马股买卖，自动计算持仓与历年股息',login:'登录',register:'注册',email:'电邮',password:'密码',newPassword:'新密码（至少 6 位）',code:'电邮验证码',
   forgot:'忘记密码？',resend:'重新发送验证码',back:'返回登录',sendCode:'发送验证码',confirm:'确认',verifyTitle:'验证码已发送到',resetTitle:'重设密码',
   privacy:'注册即表示你同意：你输入的交易资料会保存在本网站，由网站管理员保管，管理员可以查看。',
   overview:'总览',holdings:'持仓',trades:'交易记录',dividends:'股息',addTrade:'＋ 记一笔',loading:'载入中…',changePw:'修改密码',logout:'登出',
@@ -389,7 +394,7 @@ const DICT = {
   shPaper:'模拟交易（非真实，不用于报税）',shPaperShort:'模拟交易',xlsxFail:'Excel 组件载入失败，已改为下载 CSV',
   xlsxBlocked:'无法在此下载 Excel，请改用独立网站下载',ydTitle:'年度股息',ydCount:'次',
   ydWarn:'超过 RM100,000，留意 2% 股息税'},
- en:{more:'More',stkH:'Stock',shU:'sh',sVal:'Value',sPl:'P/L',sDiv:'Dividends',weight:'Weight',retDiv:'Total return',nStocks:'stocks',bonusOn:'Marked as bonus shares: price 0, average cost lowered. Change the price to undo.',e_need_buy_price:'Enter the buy price. For bonus shares, tap "Bonus shares".',bonusBtn:'Bonus shares',bonusHint:'Shares received free: price 0, your average cost is lowered automatically',bonusNote:'Bonus issue',lbUpd:'Updated ',lbPrice:' (returns use the latest prices, refreshed every 30 minutes during market hours)',instT:'Install MyStock Ledger on your phone',instS:'Open it from your home screen in one tap, full screen, no address bar.',instBtn:'Install app',instLater:'Later',instIos:'On iPhone: tap Share <svg width="15" height="17" viewBox="0 0 15 17" style="vertical-align:-3px;margin:0 2px" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 1.5v9M4.5 4.5l3-3 3 3"/><path d="M5 7.5H2.5v8h10v-8H10"/></svg> at the bottom of Safari, then "Add to Home Screen".',instDone:'Installed. Open it from your home screen.',poTitle:'Dividend payouts',poMember:'Member',poSoonSum:'Coming in',poPaidYear:'Received this year',poSoon:'Upcoming payouts',poPending:'Payment date not announced yet',poPendingS:'Updated once the company announces it',poPaid:'Received this year (by payment month)',poTagSoon:'Announced',poTagPending:'Pending',poTagPaid:'Received',poMonth:'',poTbd:'TBA',poEmpty:'No announced dividends for your holdings right now.',poNote:'Only dividends the companies have announced — no estimates. Payment dates are updated weekly; amounts use the shares that qualify for the dividend, gross (Malaysian single-tier dividends are tax-exempt).',poLocked:'Upgrade to see the payment date and amount of every dividend',poUpgrade:'Upgrade',tagline:'Log your Bursa trades — holdings and yearly dividends are calculated for you',login:'Log in',register:'Sign up',email:'Email',password:'Password',newPassword:'New password (min 6)',code:'Email code',
+ en:{retry:'Retry',staleT:'Cannot connect right now. Showing your last numbers.',staleS:'Saved, but cannot connect right now. These are the numbers from before you saved.',saving:'Saving…',saveNext:'Save and add another',nextT:'Saved. Add the next one',keepForm:'Not saved yet. Tap Cancel to leave',dupQ:'You already have the same record: {d} {y} {q} shares at RM {p}. Add another one?',dupYes:'Add anyway',wasSaved:'That record was already saved. Nothing was added twice',unsure:'Connection lost, so it is unclear whether it was saved. Tap Save again: it checks first, then saves.',heldN:'You hold {n} shares',heldD:'Held that day: {n} shares',heldM:'some sold later, so at most {m} more',heldZ:'No shares to sell',sellAll:'Sell all',qNone:'Nothing found for "{q}"',more:'More',stkH:'Stock',shU:'sh',sVal:'Value',sPl:'P/L',sDiv:'Dividends',weight:'Weight',retDiv:'Total return',nStocks:'stocks',bonusOn:'Marked as bonus shares: price 0, average cost lowered. Change the price to undo.',e_need_buy_price:'Enter the buy price. For bonus shares, tap "Bonus shares".',bonusBtn:'Bonus shares',bonusHint:'Shares received free: price 0, your average cost is lowered automatically',bonusNote:'Bonus issue',lbUpd:'Updated ',lbPrice:' (returns use the latest prices, refreshed every 30 minutes during market hours)',instT:'Install MyStock Ledger on your phone',instS:'Open it from your home screen in one tap, full screen, no address bar.',instBtn:'Install app',instLater:'Later',instIos:'On iPhone: tap Share <svg width="15" height="17" viewBox="0 0 15 17" style="vertical-align:-3px;margin:0 2px" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 1.5v9M4.5 4.5l3-3 3 3"/><path d="M5 7.5H2.5v8h10v-8H10"/></svg> at the bottom of Safari, then "Add to Home Screen".',instDone:'Installed. Open it from your home screen.',poTitle:'Dividend payouts',poMember:'Member',poSoonSum:'Coming in',poPaidYear:'Received this year',poSoon:'Upcoming payouts',poPending:'Payment date not announced yet',poPendingS:'Updated once the company announces it',poPaid:'Received this year (by payment month)',poTagSoon:'Announced',poTagPending:'Pending',poTagPaid:'Received',poMonth:'',poTbd:'TBA',poEmpty:'No announced dividends for your holdings right now.',poNote:'Only dividends the companies have announced — no estimates. Payment dates are updated weekly; amounts use the shares that qualify for the dividend, gross (Malaysian single-tier dividends are tax-exempt).',poLocked:'Upgrade to see the payment date and amount of every dividend',poUpgrade:'Upgrade',tagline:'Log your Bursa trades — holdings and yearly dividends are calculated for you',login:'Log in',register:'Sign up',email:'Email',password:'Password',newPassword:'New password (min 6)',code:'Email code',
   forgot:'Forgot password?',resend:'Resend code',back:'Back to log in',sendCode:'Send code',confirm:'Confirm',verifyTitle:'Code sent to',resetTitle:'Reset password',
   privacy:'By signing up you agree that the trades you enter are stored by this site and can be viewed by the site administrator.',
   overview:'Overview',holdings:'Holdings',trades:'Trades',dividends:'Dividends',addTrade:'＋ Add trade',loading:'Loading…',changePw:'Change password',logout:'Log out',
@@ -498,6 +503,7 @@ function xBtn(k,label,o){let s=t(isO(k)?'xClose':label);Object.keys(o||{}).forEa
 function toggleX(k){const was=isO(k);FOLD[k]=!was;LS.set('msl_open',JSON.stringify(FOLD));render();if(was){const b=document.querySelector('[data-x="'+k+'"]'),c=b&&b.closest('.card');if(c&&c.getBoundingClientRect().top<70)window.scrollTo(0,window.scrollY+c.getBoundingClientRect().top-74)}}
 function drawEye(){const b=$('bEye');if(!b)return;const a=allH();b.innerHTML=a?EYEOFF:EYE;b.classList.toggle('off',a);b.style.width='40px'}
 const t=k=>(DICT[S.lang]||DICT.zh)[k]||k;
+const tf=(k,o)=>{let s=t(k);Object.keys(o).forEach(i=>{s=s.replace('{'+i+'}',()=>o[i])});return s};
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=(n,sign)=>{n=Number(n)||0;const s=Math.abs(n).toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2});return (n<0?'−':sign&&n>0?'+':'')+'RM '+s};
 const pct=n=>n==null?'':((n>0?'+':n<0?'−':'')+Math.abs(n*100).toFixed(2)+'%');
@@ -581,7 +587,7 @@ async function submitAuth(ev){
   finally{btn.disabled=false}
 }
 function showAuth(){if(TPB&&!S.paidDone)setTimeout(()=>toast(t('tpLogin')),300);$('app').classList.add('hidden');$('auth').classList.remove('hidden');if(S.email)$('aEmail').value=S.email;setMode('login')}
-function logoutLocal(){RC.clear();mtSel=null;mtSeen=false;hsGot=false;hsSim=null;hsSel=null;hsFresh=true;S.token=null;S.data=null;S.paper=null;S.lb=null;LS.set('msl_token',null);showAuth()}
+function logoutLocal(){RC.clear();S.stale='';pend=[];ldSeq++;mtSel=null;mtSeen=false;hsGot=false;hsSim=null;hsSel=null;hsFresh=true;S.token=null;S.data=null;S.paper=null;S.lb=null;LS.set('msl_token',null);showAuth()}
 
 /* ---------- app ---------- */
 function startApp(){
@@ -590,12 +596,17 @@ function startApp(){
   load();
 }
 const RC={k:()=>'msl_rc_'+(S.email||''),get(){try{return JSON.parse(LS.get(RC.k())||'null')}catch(e){return null}},set(d){try{localStorage.setItem(RC.k(),JSON.stringify(d))}catch(e){}},clear(){try{Object.keys(localStorage).forEach(k=>{if(/^msl_(rc|pc)_/.test(k))localStorage.removeItem(k)})}catch(e){}}};
-async function load(){
+let ldSeq=0,pend=[];/* pend：已保存、但还没出现在手上资料里的记录 */
+async function load(saved){
   if(!S.data){const c=RC.get();if(c){S.data=c;render()}}
-  try{S.data=await call('report');RC.set(S.data);render();hsLoad();if(!S.planData)loadPlan(true);confirmPaid();tpResume()}
-  catch(e){if(e.err!=='auth')$('view').innerHTML='<div class="empty">'+esc(errMsg(e))+'</div>'}
+  const my=++ldSeq,n=pend.length;
+  try{const d=await call('report');if(my!==ldSeq)return;S.data=d;S.stale='';pend=pend.slice(n);RC.set(S.data);render();drawHeld();hsLoad();if(!S.planData)loadPlan(true);confirmPaid();tpResume()}
+  catch(e){if(e.err==='auth'||my!==ldSeq)return;S.stale=saved||S.stale==='staleS'?'staleS':'staleT';
+    if(S.data)render();else $('view').innerHTML='<div class="empty">'+esc(errMsg(e))+'<div style="margin-top:14px"><button class="btn" type="button" data-retry="1">'+t('retry')+'</button></div></div>'}
 }
-function setTab(v){S.tab=v;render();window.scrollTo(0,0);if(v==='paper')loadPaper(S.paperId);else if(v==='premium')loadPlan()}
+async function reLoad(b){if(b){b.disabled=true;b.textContent=t('loading')}await load();if(b&&b.isConnected){b.disabled=false;b.textContent=t('retry')}}
+const staleBar=()=>S.stale?'<div class="stale" role="status"><span>'+t(S.stale)+'</span><button class="btn" type="button" data-retry="1">'+t('retry')+'</button></div>':'';
+function setTab(v){tqIme=false;S.tab=v;render();window.scrollTo(0,0);if(v==='paper')loadPaper(S.paperId);else if(v==='premium')loadPlan()}
 function render(){
   document.querySelectorAll('#tabs button,#bnav button,#more button').forEach(b=>b.classList.toggle('on',!!b.dataset.v&&b.dataset.v===S.tab));
   $('bMore').classList.toggle('on',['trades','paper','premium'].includes(S.tab));
@@ -603,7 +614,10 @@ function render(){
   document.querySelectorAll('#tabs [data-v="premium"],#more [data-v="premium"]').forEach(b=>{b.textContent=t(isPrem()?'tabMember':'tabUpgrade')});
   $('fab').title=t('addTrade');$('view').classList.toggle('wide',S.tab==='holdings'||S.tab==='trades'||S.tab==='dividends');
   const fn={overview:vOverview,holdings:vHoldings,trades:vTrades,dividends:vDividends,paper:vPaperTab,premium:vPremiumTab}[S.tab];
-  $('view').innerHTML=fn(d);
+  if(tqIme&&S.tab==='trades')return;
+  const q0=$('tq'),qf=q0&&document.activeElement===q0?q0.selectionStart:null;
+  $('view').innerHTML=staleBar()+fn(d);
+  if(qf!=null&&$('tq')){$('tq').focus({preventScroll:true});$('tq').setSelectionRange(qf,qf)}
   afterRender();drawMenu();drawEye();
 }
 const emptyBox=()=>'<div class="card empty"><b>'+t('emptyT')+'</b>'+t('emptyS')+'</div>';
@@ -966,6 +980,10 @@ function sn(code,name){
   const r=n.replace(/\s+Real Estate Investment Trust\b/i,' REIT').replace(/[\s,]+(Berhad|Bhd)\.?$/i,'').replace(/\s+(Holdings?|Corporation|Group)$/i,'').trim();
   return r||n;
 }
+/* 只给交易记录的搜寻用：常见股票的中文名 */
+const ZHN={1155:'马银行 马来亚银行',1295:'大众银行',1023:'联昌国际 联昌银行',1066:'兴业银行',5819:'丰隆银行',1015:'大马银行',2488:'安联银行',5347:'国能 国家能源',6888:'亚通',6012:'明讯',6947:'天地通数码',4863:'马电讯',5183:'国油化学',6033:'国油气体',5681:'国油贸易',3816:'国际船务',5225:'综合保健',5227:'怡保花园产托',5176:'双威产托',5212:'柏威年产托',8869:'齐力工业',1818:'大马交易所 马交所',3182:'云顶',4715:'云顶马来西亚',7113:'顶级手套',4197:'森那美',5398:'金务大',7084:'全利资源',7277:'戴乐集团',4707:'雀巢'};
+const norm=x=>String(x==null?'':x).toLowerCase().replace(/[\s.\-_]+/g,'');
+let tqIme=false;
 const valCells=c=>{const v=valOf(c);if(!v)return '<td>—</td><td>—</td>';return '<td><button type="button" class="vo" data-vopen="'+esc(c)+'">'+(v.bad?t('vBad'):vNum(v.pe)>0?vX(+v.pe):t('vNA'))+'</button></td><td>'+(v.bad?'—':vYTxt(v))+'</td>'};
 function vHoldings(d){
   if(!d.trades.length)return emptyBox();
@@ -1005,14 +1023,14 @@ function closedCard(d){
 function vTrades(d){
   if(!d.trades.length)return emptyBox();
   const names={};d.holdings.concat(d.closed).forEach(x=>names[x.code]=x.name);
-  const q=S.q.toLowerCase();
-  const list=d.trades.slice().sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0).filter(x=>!q||(x.code+' '+(names[x.code]||'')+' '+x.note).toLowerCase().includes(q));
+  const q=norm(S.q),dig=/^\d+$/.test(q);
+  const list=d.trades.slice().sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0).filter(x=>!q||(dig?[x.code,names[x.code],x.note]:[x.code,names[x.code],sn(x.code,names[x.code]),ZHN[x.code],x.note]).some(y=>norm(y).includes(q)));
   const hk='trades';
   return exportBar()+hideBar(hk,'hideTrades')+'<div class="card"><input id="tq" placeholder="'+esc(t('search'))+'" value="'+esc(S.q)+'">'+list.map((x,i)=>
     (i&&list[i-1].date.slice(0,7)===x.date.slice(0,7)?'':'<div class="mon">'+(S.lang==='en'?esc(x.date.slice(0,7)):esc(x.date.slice(0,4))+' 年 '+(+x.date.slice(5,7))+' 月')+'</div>')+
     '<div class="item"><div class="main"><div class="t"><span class="tag '+x.type+'">'+t(x.type==='BUY'?'buy':'sell')+'</span>'+esc(sn(x.code,names[x.code]))+'</div>'+
     '<div class="s">'+esc(x.date)+' · '+esc(x.code)+' · '+hv(hk,int(x.qty))+' × '+px(x.price)+(x.fee?' · '+t('fee').split(' ')[0]+' '+hv(hk,(+x.fee).toFixed(2)):'')+(x.note?' · '+esc(x.note):'')+'</div></div>'+
-    '<div class="r"><b>'+hm(hk,money(x.price*x.qty))+'</b><div><button class="link" data-edit="'+esc(x.id)+'">'+t('edit')+'</button></div></div></div>').join('')+'</div>';
+    '<div class="r"><b>'+hm(hk,money(x.price*x.qty))+'</b><div><button class="link" data-edit="'+esc(x.id)+'">'+t('edit')+'</button></div></div></div>').join('')+(list.length?'':'<div class="empty" style="padding:28px 8px">'+esc(tf('qNone',{q:S.q.trim()}))+'</div>')+'</div>';
 }
 
 const DIV_TAX_LIMIT=100000;
@@ -1043,33 +1061,47 @@ function vDividends(d){
 
 /* ---------- trade form ---------- */
 let F=null;
-function openTrade(tr){
+function openTrade(tr,nx){
   const held=S.data?S.data.holdings:[];
   F=tr?{id:tr.id,type:tr.type,code:tr.code,name:(held.concat(S.data.closed).find(h=>h.code===tr.code)||{}).name||tr.code,date:tr.date,price:tr.price,qty:tr.qty,fee:tr.fee||'',note:tr.note||''}
-      :{type:'BUY',code:'',name:'',date:today(),price:'',qty:'',fee:'',note:''};
+      :{type:nx?nx.type:'BUY',code:'',name:'',date:nx?nx.date:today(),price:'',qty:'',fee:'',note:''};
+  F.type0=F.type;F.code0=F.code;
   F.bonus=!!(tr&&tr.type==='BUY'&&+tr.price===0&&String(tr.price)!=='');
   const quick=held.slice(0,8);
   $('sheet').innerHTML='<h2>'+t(tr?'editTrade':'newTrade')+'</h2>'+
    '<div class="seg" id="fType"><button type="button" class="BUY" data-ty="BUY">'+t('buy')+'</button><button type="button" class="SELL" data-ty="SELL">'+t('sell')+'</button></div>'+
    '<label>'+t('stock')+'</label><div id="fStock"></div>'+
-   (quick.length&&!tr?'<div class="chips" id="fQuick">'+quick.map(h=>'<button type="button" class="chip" data-c="'+esc(h.code)+'" data-n="'+esc(h.name)+'">'+esc(h.name.split(' ')[0])+'</button>').join('')+'</div>':'')+
+   (quick.length&&!tr?'<div class="chips" id="fQuick">'+quick.map(h=>'<button type="button" class="chip" data-c="'+esc(h.code)+'" data-n="'+esc(h.name)+'">'+esc(sn(h.code,h.name))+'</button>').join('')+'</div>':'')+
    '<div class="grid2"><div><label>'+t('date')+'</label><input id="fDate" type="date" max="'+today()+'" value="'+esc(F.date)+'"></div>'+
    '<div><label>'+t('priceRM')+'</label><input id="fPrice" type="number" inputmode="decimal" step="0.005" min="0" value="'+esc(F.price)+'"></div></div>'+
    '<div class="bonus" id="fBonusRow"><button type="button" class="link" id="fBonus">'+t('bonusBtn')+'</button><span id="fBonusTxt">'+t('bonusHint')+'</span></div>'+
-   '<label>'+t('qty')+'</label><input id="fQty" type="number" inputmode="numeric" step="100" min="1" value="'+esc(F.qty)+'"><div class="qbtn"><button type="button" data-q="100">+1 '+t('lots')+'</button><button type="button" data-q="1000">+10 '+t('lots')+'</button><button type="button" data-q="10000">+100 '+t('lots')+'</button></div><div class="hint" id="fLots">'+t('lotHint')+'</div>'+
+   '<label>'+t('qty')+'</label><input id="fQty" type="number" inputmode="numeric" step="100" min="1" value="'+esc(F.qty)+'"><div class="qbtn"><button type="button" data-q="100">+1 '+t('lots')+'</button><button type="button" data-q="1000">+10 '+t('lots')+'</button><button type="button" data-q="10000">+100 '+t('lots')+'</button></div><div class="hint" id="fLots">'+t('lotHint')+'</div><div id="fHeld" aria-live="polite"></div>'+
    '<div class="grid2"><div><label>'+t('fee')+'</label><input id="fFee" type="number" inputmode="decimal" step="0.01" min="0" value="'+esc(F.fee)+'"></div>'+
    '<div><label>'+t('note')+'</label><input id="fNote" maxlength="200" value="'+esc(F.note)+'"></div></div>'+
    '<div class="total"><span>'+t('tradeAmt')+'</span><span id="fTotal" class="num">RM 0.00</span></div>'+
    '<div class="err" id="fErr"></div>'+
-   '<div class="acts">'+(tr?'<button class="btn danger" id="fDel" type="button">'+t('del')+'</button>':'')+'<button class="btn ghost" id="fCancel" type="button">'+t('cancel')+'</button><button class="btn" id="fSave" type="button">'+t('save')+'</button></div>';
+   '<div class="acts">'+(tr?'<button class="btn danger" id="fDel" type="button">'+t('del')+'</button>':'')+'<button class="btn ghost" id="fCancel" type="button">'+t('cancel')+'</button><button class="btn" id="fSave" type="button">'+t('save')+'</button></div>'+(tr?'':'<button class="link" id="fNext" type="button">'+t('saveNext')+'</button>');
   $('modal').classList.remove('hidden');
   drawStock();drawType();calc();
   if(!tr)setTimeout(()=>{const i=$('fSearch');i&&i.focus()},50);
 }
-function drawType(){document.querySelectorAll('#fType button').forEach(b=>b.classList.toggle('on',b.dataset.ty===F.type));const r=$('fBonusRow');if(r){r.style.display=F.type==='BUY'?'':'none';r.classList.toggle('on',!!F.bonus);$('fBonusTxt').textContent=t(F.bonus?'bonusOn':'bonusHint')}}
+/* 卖出时显示那一天手上有几股；can：考虑之后的卖出，最多还能卖几股 */
+function heldAt(code,date,skip){
+  let b=0,can=null,at=0;const m={};
+  (S.data?S.data.trades:[]).concat(pend.filter(x=>x.add).map(x=>x.tr)).forEach(x=>{if(x.code===code&&x.id!==skip)m[x.date]=(m[x.date]||0)+(x.type==='BUY'?1:-1)*(+x.qty||0)});
+  Object.keys(m).sort().forEach(k=>{if(k>date&&can==null){at=b;can=b}b+=m[k];if(k>=date)can=can==null?b:Math.min(can,b);if(k<=date)at=b});
+  if(can==null)can=b;return {at,can:Math.max(0,can),now:b};
+}
+function drawHeld(){
+  const o=$('fHeld');if(!o)return;
+  if(!F||F.type!=='SELL'||!F.code){o.innerHTML='';return}
+  const d=$('fDate').value||today(),h=heldAt(F.code,d,F.id),past=h.at!==h.now,z=n=>hv('holdings',int(n));
+  o.innerHTML='<div class="held"><span>'+(h.at>0?tf(past?'heldD':'heldN',{n:z(h.at)})+(h.can<h.at?'<small>'+tf('heldM',{m:z(h.can)})+'</small>':''):t('heldZ'))+'</span>'+(h.can>0?'<button type="button" class="link" id="fAll" data-all="'+h.can+'">'+t('sellAll')+'</button>':'')+'</div>';
+}
+function drawType(){drawHeld();document.querySelectorAll('#fType button').forEach(b=>b.classList.toggle('on',b.dataset.ty===F.type));const r=$('fBonusRow');if(r){r.style.display=F.type==='BUY'?'':'none';r.classList.toggle('on',!!F.bonus);$('fBonusTxt').textContent=t(F.bonus?'bonusOn':'bonusHint')}}
 function drawStock(){
-  const box=$('fStock');
-  if(F.code){box.innerHTML='<div class="picked"><span>'+esc(F.code)+' · '+esc(F.name)+'</span><button type="button" class="link" id="fChange">'+t('change')+'</button></div>';return}
+  drawHeld();const box=$('fStock');
+  if(F.code){box.innerHTML='<div class="picked"><span>'+esc(F.code)+' · '+esc(sn(F.code,F.name))+'</span><button type="button" class="link" id="fChange">'+t('change')+'</button></div>';return}
   box.innerHTML='<input id="fSearch" autocomplete="off" placeholder="1155 / Maybank"><div id="fSug"></div>';
 }
 let sTimer=null,sSeq=0;
@@ -1089,23 +1121,48 @@ function calc(){
   $('fTotal').textContent=money(p*q)+(f?' + '+f.toFixed(2):'');
   $('fLots').textContent=q&&q%100===0?(q/100).toLocaleString()+' '+t('lots')+' · '+t('lotHint'):t('lotHint');
 }
-async function saveTrade(){
+const trKey=x=>[x.code,x.type,x.date,+x.price,+x.qty].join('|');
+const sameN=k=>(S.data?S.data.trades:[]).filter(x=>trKey(x)===k).length+pend.filter(x=>x.add&&trKey(x.tr)===k).length;
+function dupReset(){if(!F||F.busy)return;F.dupOk='';const b=$('fSave');if(b&&b.textContent!==t('save')){b.textContent=t('save');$('fErr').textContent=''}}
+async function saveTrade(next){
+  if(F.busy)return;
   const tr={id:F.id,type:F.type,code:F.code,name:F.name,date:$('fDate').value,price:$('fPrice').value,qty:$('fQty').value,fee:$('fFee').value||0,note:$('fNote').value};
   const pz=String(tr.price).trim()!==''&&+tr.price===0;
   if(String(tr.price).trim()===''||!(+tr.price>0||(F.type==='BUY'&&pz&&F.bonus))){$('fErr').textContent=t(F.type==='BUY'?'e_need_buy_price':'e_bad_price');$('fPrice').focus();return}
   tr.bonus=F.type==='BUY'&&pz&&!!F.bonus;
-  const b=$('fSave');b.disabled=true;$('fErr').textContent='';
-  try{await call(F.id?'updateTrade':'addTrade',{trade:tr});closeModal();toast(t('saved'));await load()}
-  catch(e){$('fErr').textContent=errMsg(e)}finally{b.disabled=false}
+  const b=$('fSave'),nb=$('fNext'),f=F,k=trKey(tr),err=m=>{if(b.isConnected){$('fErr').textContent=m;$('fErr').scrollIntoView({block:'nearest'})}};
+  const busy=(on,x)=>{f.busy=on;[b,nb].forEach(y=>{if(y)y.disabled=on});b.textContent=t(x||'save')};
+  const fin=m=>{const mine=F===f&&b.isConnected;if(mine)closeModal();if(mine&&next){openTrade(null,{type:tr.type,date:tr.date});toast(m==='saved'?t('nextT'):t(m))}else toast(t(m))};
+  err('');
+  /* 上一次断线、不知道存到没有：先重新读一次，已经在里面就不再存 */
+  if(!f.id&&f.unsure){
+    busy(true,'saving');
+    try{const my=++ldSeq,n=pend.length,d=await call('report');if(my===ldSeq){S.data=d;S.stale='';pend=pend.slice(n);RC.set(d);render()}}
+    catch(e){busy(false);err(errMsg(e));return}
+    busy(false);
+    if(sameN(f.unsure.k)>f.unsure.n){const was=f.unsure.k;f.unsure=null;if(was===k){fin('wasSaved');return}}
+    f.unsure=null;
+  }
+  const n0=sameN(k);
+  if(!f.id&&n0&&f.dupOk!==k){f.dupOk=k;err(tf('dupQ',{d:tr.date,y:t(tr.type==='BUY'?'buy':'sell'),q:int(tr.qty),p:px(tr.price)}));b.textContent=t('dupYes');return}
+  busy(true,'saving');
+  try{await call(f.id?'updateTrade':'addTrade',{trade:tr})}
+  catch(e){busy(false);if(!f.id&&e&&e.err==='network'){f.unsure={k,n:n0};err(t('unsure'))}else err(errMsg(e));return}
+  pend.push({add:!f.id,tr:{code:tr.code,type:tr.type,date:tr.date,price:+tr.price,qty:+tr.qty}});
+  fin('saved');await load(true);
 }
 async function delTrade(){
   const b=$('fDel');
   if(!b.dataset.sure){b.dataset.sure=1;b.textContent=t('delQ');return}
   b.disabled=true;
-  try{await call('deleteTrade',{id:F.id});closeModal();toast(t('deleted'));await load()}
+  try{await call('deleteTrade',{id:F.id});closeModal();toast(t('deleted'));await load(true)}
   catch(e){$('fErr').textContent=errMsg(e);b.disabled=false}
 }
 function closeModal(){$('modal').classList.add('hidden');$('sheet').innerHTML='';F=null;PF=null;setTimeout(()=>window.scrollTo(window.scrollX,window.scrollY),60)}
+
+/* 有没有填过东西：估值计算器会自己记住，不算 */
+function formDirty(){return !!(F&&(F.id?F.type!==F.type0||F.code!==F.code0:F.code)||PF&&PF.code)||[...$('sheet').querySelectorAll('input')].some(i=>!i.dataset.vin&&i.id!=='pfSearch'&&i.id!=='fSearch'&&i.value!==i.defaultValue)}
+function tryClose(){if(formDirty())toast(t('keepForm'));else closeModal()}
 
 function openPw(){
   $('sheet').innerHTML='<h2>'+t('changePw')+'</h2><label>'+t('oldPw')+'</label><input id="pOld" type="password" autocomplete="current-password"><label>'+t('newPassword')+'</label><input id="pNew" type="password" autocomplete="new-password" minlength="6"><div class="err" id="pErr"></div><div class="acts"><button class="btn ghost" id="pCancel" type="button">'+t('cancel')+'</button><button class="btn" id="pSave" type="button">'+t('save')+'</button></div>';
@@ -1848,7 +1905,9 @@ $('mRemind').onclick=toggleRemind;
 $('mOut').onclick=async()=>{try{await call('logout')}catch(e){}logoutLocal()};
 $('mPw').onclick=()=>{$('menu').classList.add('hidden');openPw()};
 $('bRefresh').onclick=async()=>{const b=$('bRefresh');b.disabled=true;try{const r=await call('refreshMine');toast(r.wait?t('refreshWait'):t('refreshed'));await load()}catch(e){toast(errMsg(e))}finally{b.disabled=false}};
+window.addEventListener('online',()=>{if(S.token&&(S.stale||!S.data))load()});
 $('view').addEventListener('click',e=>{
+  const rt=e.target.closest('[data-retry]');if(rt){reLoad(rt);return}
   const xb=e.target.closest('[data-x]');if(xb){toggleX(xb.dataset.x);return}
   const hd=e.target.closest('[data-hide]');if(hd){toggleH(hd.dataset.hide);render();return}
   const vv=e.target.closest('[data-val]');if(vv){openValInline(vv.dataset.val,vv);return}
@@ -1877,25 +1936,30 @@ $('view').addEventListener('click',e=>{
   const tr=e.target.closest('[data-tpre]');if(tr){startToyyib(tr.dataset.tpre,tr.dataset.code);return}
   const tk=e.target.closest('[data-tpck]');if(tk){tk.disabled=true;tpCheck(tk.dataset.tpck,false,true).then(()=>{if(tk.isConnected)tk.disabled=false});return}
 });
-$('view').addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.vin){valCalc(e.target.closest('[data-vc]'));return}if(e.target.id==='upRef'){S.upRef=e.target.value;return}if(e.target.id==='tq'){S.q=e.target.value;const pos=e.target.selectionStart;render();const i=$('tq');i.focus();i.setSelectionRange(pos,pos)}});
+$('view').addEventListener('compositionstart',e=>{if(e.target.id==='tq')tqIme=true});
+$('view').addEventListener('compositionend',e=>{if(e.target.id==='tq'){tqIme=false;S.q=e.target.value;render()}});
+$('view').addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.vin){valCalc(e.target.closest('[data-vc]'));return}if(e.target.id==='upRef'){S.upRef=e.target.value;return}if(e.target.id==='tq'){S.q=e.target.value;if(!tqIme)render()}});
 $('modal').addEventListener('click',e=>{
-  if(e.target.id==='modal'||e.target.id==='fCancel'||e.target.id==='pCancel')return closeModal();
+  if(e.target.id==='modal')return tryClose();
+  if(e.target.id==='fCancel'||e.target.id==='pCancel')return closeModal();
   if(e.target.closest('[data-vclose]'))return closeModal();
   if(e.target.id==='nkSave')return saveNick();
   if(e.target.id==='rnSave')return saveRename();
   if(e.target.closest('[data-vup]')){closeModal();setTab('premium');return}
   if(PF)return pfClick(e);
-  const ty=e.target.closest('[data-ty]');if(ty){F.type=ty.dataset.ty;drawType();return}
-  if(e.target.closest('#fBonus')){F.bonus=true;$('fPrice').value='0';$('fFee').value='0';if(!$('fNote').value)$('fNote').value=t('bonusNote');calc();drawType();return}
-  const c=e.target.closest('[data-c]');if(c&&F){F.code=c.dataset.c;F.name=c.dataset.n;drawStock();return}
+  const ty=e.target.closest('[data-ty]');if(ty){F.type=ty.dataset.ty;dupReset();drawType();return}
+  if(e.target.closest('#fBonus')){dupReset();F.bonus=true;$('fPrice').value='0';$('fFee').value='0';if(!$('fNote').value)$('fNote').value=t('bonusNote');calc();drawType();return}
+  const c=e.target.closest('[data-c]');if(c&&F){F.code=c.dataset.c;F.name=c.dataset.n;dupReset();drawStock();return}
   if(e.target.id==='fChange'){F.code='';F.name='';drawStock();$('fSearch').focus();return}
-  const q=e.target.closest('[data-q]');if(q){$('fQty').value=(+$('fQty').value||0)+(+q.dataset.q);calc();return}
+  const q=e.target.closest('[data-q]');if(q){$('fQty').value=(+$('fQty').value||0)+(+q.dataset.q);dupReset();calc();return}
+  if(e.target.id==='fAll'){$('fQty').value=e.target.dataset.all;dupReset();calc();return}
   if(e.target.id==='fSave')return saveTrade();
+  if(e.target.id==='fNext')return saveTrade(true);
   if(e.target.id==='fDel')return delTrade();
   if(e.target.id==='pSave'){(async()=>{try{await call('changePassword',{oldPassword:$('pOld').value,password:$('pNew').value});closeModal();toast(t('pwChanged'))}catch(er){$('pErr').textContent=errMsg(er)}})()}
 });
-$('modal').addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.vin){valCalc(e.target.closest('[data-vc]'));return}if(e.target.id==='pfSearch')onSearch(e.target.value,'pfSug');else if(e.target.id==='pfQty')pfCalc();else if(e.target.id==='fSearch')onSearch(e.target.value);else if(['fPrice','fQty','fFee'].includes(e.target.id)){if(e.target.id==='fPrice'&&F&&F.bonus&&+e.target.value!==0){F.bonus=false;drawType()}calc()}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modal').classList.contains('hidden'))closeModal()});
+$('modal').addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.vin){valCalc(e.target.closest('[data-vc]'));return}if(e.target.id==='pfSearch')onSearch(e.target.value,'pfSug');else if(e.target.id==='pfQty')pfCalc();else if(e.target.id==='fSearch')onSearch(e.target.value);else if(e.target.id==='fDate'){dupReset();drawHeld()}else if(['fPrice','fQty','fFee'].includes(e.target.id)){if(e.target.id!=='fFee')dupReset();if(e.target.id==='fPrice'&&F&&F.bonus&&+e.target.value!==0){F.bonus=false;drawType()}calc()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.isComposing&&!$('modal').classList.contains('hidden'))tryClose()});
 
 initSite('');
 applyLang();
