@@ -164,6 +164,10 @@ th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:
 .st{display:inline-block;font-size:11.5px;font-weight:700;border-radius:6px;padding:1px 7px;background:var(--bg);color:var(--mute)}.st.active{background:var(--brand2);color:var(--brand)}.st.pending{background:var(--gold2);color:var(--gold)}.st.rejected,.st.revoked,.st.expired,.st.tp_failed{color:var(--down)}.st.checkout,.st.tp_wait{background:var(--gold2);color:var(--gold)}
 .tprow{margin-top:4px;font-size:13px;line-height:1.5;color:var(--mute)}.tprow.bad{color:var(--down)}.reqck{margin-top:6px;padding:0 12px;min-height:44px;font-size:13px}.stripebox{border:1px solid var(--brand);margin-top:12px}.stripebox a.btn{display:block;text-decoration:none;text-align:center;width:100%;margin-top:10px}
 details.alt summary{cursor:pointer;font-weight:700;padding:2px 0}details.alt[open] summary{margin-bottom:10px}
+/* 新会员说明：手机和电脑的按钮位置不同 */
+.onD{display:none}@media(min-width:900px){.onM{display:none}.onD{display:inline}}
+/* 持仓：买入 / 卖出 / 看交易 */
+.hact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.hact button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:14px;color:var(--brand)}.hact button[data-ht="SELL"]{color:var(--down)}
 /* 断线提示 */
 .stale{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--gold2);border-radius:14px;padding:10px 10px 10px 14px;margin-top:14px;font-size:13.5px}.stale .btn{flex:none;padding:8px 16px;min-height:44px}
 .held{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--bg);border-radius:10px;padding:2px 12px;margin-top:8px;font-size:13.5px;font-weight:600;min-height:44px}.held .link{flex:none;min-height:44px}.held small{display:block;font-size:12px;font-weight:400;color:var(--mute)}
@@ -325,14 +329,14 @@ const API_URL=(typeof window!=='undefined'&&window.MSL_API_URL)||'';
 const SRV_SITE='';
 const SRV_SITE_EN='';
 const DICT = {
- zh:{retry:'重试',staleT:'暂时连不上，先显示上次的数字。',staleS:'已保存，但暂时连不上，下面还是保存前的数字。',saving:'保存中…',saveNext:'保存，再记一笔',nextT:'已保存，记下一笔',keepForm:'还没保存。要离开请按「取消」',dupQ:'已经有一笔一样的：{d} {y} {q} 股，RM {p}。还要再记一笔吗？',dupYes:'还是要记',wasSaved:'刚才那笔其实已经保存了，没有重复记',unsure:'网络断了，不确定有没有存到。请再按一次「保存」，会先查清楚再存。',heldN:'目前持有 {n} 股',heldD:'当天持有 {n} 股',heldM:'之后卖过，最多再卖 {m} 股',heldZ:'没有持股可以卖',sellAll:'全部卖出',qNone:'找不到「{q}」',more:'更多',stkH:'股票',shU:'股',sVal:'市值',sPl:'盈亏',sDiv:'股息',weight:'占比',retDiv:'总回报（含股息）',nStocks:'只股票',bonusOn:'已设为配股：价格 0、平均成本自动摊低。改价格即取消。',e_need_buy_price:'请输入买入价；配股 / 红股请按「配股 / 红股」',bonusBtn:'配股 / 红股',bonusHint:'免费获得的股票：价格填 0，平均成本会自动摊低',bonusNote:'配股',lbUpd:'更新于 ',lbPrice:'（报酬按最新股价计算，交易时段每半小时更新）',instT:'把马股记账安装到手机',instS:'装好后从主画面一按就开，全屏、不用找网址。',instBtn:'安装 App',instLater:'稍后',instIos:'iPhone 安装方法：点 Safari 下方的「分享」<svg width="15" height="17" viewBox="0 0 15 17" style="vertical-align:-3px;margin:0 2px" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 1.5v9M4.5 4.5l3-3 3 3"/><path d="M5 7.5H2.5v8h10v-8H10"/></svg>，再选「加入主画面」。',instDone:'已安装，可以从主画面打开。',poTitle:'股息派发',poMember:'会员',poSoonSum:'即将入账',poPaidYear:'今年已入账',poSoon:'即将派发',poPending:'待公布派发日',poPendingS:'公司公布后更新',poPaid:'今年已入账（按派发月份）',poTagSoon:'已公布',poTagPending:'待确认',poTagPaid:'已入账',poMonth:'月',poTbd:'待定',poEmpty:'你持有的股票暂时没有已公布的派息。',poNote:'只显示公司已公布的股息，没有预估。派发日每周更新；金额按你有资格领取的持股计算，税前（马股单层股息免税）。',poLocked:'升级会员，查看每笔股息的派发日和入账金额',poUpgrade:'升级会员',tagline:'记录你的马股买卖，自动计算持仓与历年股息',login:'登录',register:'注册',email:'电邮',password:'密码',newPassword:'新密码（至少 6 位）',code:'电邮验证码',
+ zh:{hBuy:'买入',hSell:'卖出',hLog:'看交易',dAll:'看全部年份（{n} 笔）',retry:'重试',staleT:'暂时连不上，先显示上次的数字。',staleS:'已保存，但暂时连不上，下面还是保存前的数字。',saving:'保存中…',saveNext:'保存，再记一笔',nextT:'已保存，记下一笔',keepForm:'还没保存。要离开请按「取消」',dupQ:'已经有一笔一样的：{d} {y} {q} 股，RM {p}。还要再记一笔吗？',dupYes:'还是要记',wasSaved:'刚才那笔其实已经保存了，没有重复记',unsure:'网络断了，不确定有没有存到。请再按一次「保存」，会先查清楚再存。',heldN:'目前持有 {n} 股',heldD:'当天持有 {n} 股',heldM:'之后卖过，最多再卖 {m} 股',heldZ:'没有持股可以卖',sellAll:'全部卖出',qNone:'找不到「{q}」',more:'更多',stkH:'股票',shU:'股',sVal:'市值',sPl:'盈亏',sDiv:'股息',weight:'占比',retDiv:'总回报（含股息）',nStocks:'只股票',bonusOn:'已设为配股：价格 0、平均成本自动摊低。改价格即取消。',e_need_buy_price:'请输入买入价；配股 / 红股请按「配股 / 红股」',bonusBtn:'配股 / 红股',bonusHint:'免费获得的股票：价格填 0，平均成本会自动摊低',bonusNote:'配股',lbUpd:'更新于 ',lbPrice:'（报酬按最新股价计算，交易时段每半小时更新）',instT:'把马股记账安装到手机',instS:'装好后从主画面一按就开，全屏、不用找网址。',instBtn:'安装 App',instLater:'稍后',instIos:'iPhone 安装方法：点 Safari 下方的「分享」<svg width="15" height="17" viewBox="0 0 15 17" style="vertical-align:-3px;margin:0 2px" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 1.5v9M4.5 4.5l3-3 3 3"/><path d="M5 7.5H2.5v8h10v-8H10"/></svg>，再选「加入主画面」。',instDone:'已安装，可以从主画面打开。',poTitle:'股息派发',poMember:'会员',poSoonSum:'即将入账',poPaidYear:'今年已入账',poSoon:'即将派发',poPending:'待公布派发日',poPendingS:'公司公布后更新',poPaid:'今年已入账（按派发月份）',poTagSoon:'已公布',poTagPending:'待确认',poTagPaid:'已入账',poMonth:'月',poTbd:'待定',poEmpty:'你持有的股票暂时没有已公布的派息。',poNote:'只显示公司已公布的股息，没有预估。派发日每周更新；金额按你有资格领取的持股计算，税前（马股单层股息免税）。',poLocked:'升级会员，查看每笔股息的派发日和入账金额',poUpgrade:'升级会员',tagline:'记录你的马股买卖，自动计算持仓与历年股息',login:'登录',register:'注册',email:'电邮',password:'密码',newPassword:'新密码（至少 6 位）',code:'电邮验证码',
   forgot:'忘记密码？',resend:'重新发送验证码',back:'返回登录',sendCode:'发送验证码',confirm:'确认',verifyTitle:'验证码已发送到',resetTitle:'重设密码',
   privacy:'注册即表示你同意：你输入的交易资料会保存在本网站，由网站管理员保管，管理员可以查看。',
   overview:'总览',holdings:'持仓',trades:'交易记录',dividends:'股息',addTrade:'＋ 记一笔',loading:'载入中…',changePw:'修改密码',logout:'登出',
   mv:'总市值',unreal:'未实现盈亏',totalRet:'含股息总回报',cost:'持仓成本',realized:'已实现盈亏',divTotal:'累计股息',divYear:'今年股息',div12:'近 12 个月股息',yoc:'股息率（按成本）',
   yearlyDiv:'历年股息',byStock:'按股票',alloc:'持仓分布',upcoming:'即将除权',others:'其他',year:'年份',total:'合计',
   shares:'股数',lots:'手',avg:'均价',price:'现价',value:'市值',pl:'盈亏',divGot:'已收股息',closed:'已清仓',noPrice:'暂无股价',
-  emptyT:'还没有记录',emptyS:'按右下角「记一笔」，输入你买入的股票、日期、价格和数量。',noDiv:'这段时间没有股息记录',
+  emptyT:'还没有记录',emptyS:'<span class="onM">按下面中间的「＋」</span><span class="onD">按左上角「＋ 记一笔」</span>，输入你买入的股票、日期、价格和数量。',noDiv:'这段时间没有股息记录',
   exDate:'除权日',dps:'每股股息',amount:'金额',all:'全部',search:'搜索股票或备注',
   buy:'买入',sell:'卖出',stock:'股票（代码或名称）',date:'日期',priceRM:'价格 (RM)',qty:'数量（股）',fee:'手续费 (RM，可不填)',note:'备注（可不填）',
   save:'保存',cancel:'取消',del:'删除',edit:'修改',editTrade:'修改交易',newTrade:'记一笔',change:'更换',lotHint:'1 手 = 100 股',
@@ -394,14 +398,14 @@ const DICT = {
   shPaper:'模拟交易（非真实，不用于报税）',shPaperShort:'模拟交易',xlsxFail:'Excel 组件载入失败，已改为下载 CSV',
   xlsxBlocked:'无法在此下载 Excel，请改用独立网站下载',ydTitle:'年度股息',ydCount:'次',
   ydWarn:'超过 RM100,000，留意 2% 股息税'},
- en:{retry:'Retry',staleT:'Cannot connect right now. Showing your last numbers.',staleS:'Saved, but cannot connect right now. These are the numbers from before you saved.',saving:'Saving…',saveNext:'Save and add another',nextT:'Saved. Add the next one',keepForm:'Not saved yet. Tap Cancel to leave',dupQ:'You already have the same record: {d} {y} {q} shares at RM {p}. Add another one?',dupYes:'Add anyway',wasSaved:'That record was already saved. Nothing was added twice',unsure:'Connection lost, so it is unclear whether it was saved. Tap Save again: it checks first, then saves.',heldN:'You hold {n} shares',heldD:'Held that day: {n} shares',heldM:'some sold later, so at most {m} more',heldZ:'No shares to sell',sellAll:'Sell all',qNone:'Nothing found for "{q}"',more:'More',stkH:'Stock',shU:'sh',sVal:'Value',sPl:'P/L',sDiv:'Dividends',weight:'Weight',retDiv:'Total return',nStocks:'stocks',bonusOn:'Marked as bonus shares: price 0, average cost lowered. Change the price to undo.',e_need_buy_price:'Enter the buy price. For bonus shares, tap "Bonus shares".',bonusBtn:'Bonus shares',bonusHint:'Shares received free: price 0, your average cost is lowered automatically',bonusNote:'Bonus issue',lbUpd:'Updated ',lbPrice:' (returns use the latest prices, refreshed every 30 minutes during market hours)',instT:'Install MyStock Ledger on your phone',instS:'Open it from your home screen in one tap, full screen, no address bar.',instBtn:'Install app',instLater:'Later',instIos:'On iPhone: tap Share <svg width="15" height="17" viewBox="0 0 15 17" style="vertical-align:-3px;margin:0 2px" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 1.5v9M4.5 4.5l3-3 3 3"/><path d="M5 7.5H2.5v8h10v-8H10"/></svg> at the bottom of Safari, then "Add to Home Screen".',instDone:'Installed. Open it from your home screen.',poTitle:'Dividend payouts',poMember:'Member',poSoonSum:'Coming in',poPaidYear:'Received this year',poSoon:'Upcoming payouts',poPending:'Payment date not announced yet',poPendingS:'Updated once the company announces it',poPaid:'Received this year (by payment month)',poTagSoon:'Announced',poTagPending:'Pending',poTagPaid:'Received',poMonth:'',poTbd:'TBA',poEmpty:'No announced dividends for your holdings right now.',poNote:'Only dividends the companies have announced — no estimates. Payment dates are updated weekly; amounts use the shares that qualify for the dividend, gross (Malaysian single-tier dividends are tax-exempt).',poLocked:'Upgrade to see the payment date and amount of every dividend',poUpgrade:'Upgrade',tagline:'Log your Bursa trades — holdings and yearly dividends are calculated for you',login:'Log in',register:'Sign up',email:'Email',password:'Password',newPassword:'New password (min 6)',code:'Email code',
+ en:{hBuy:'Buy',hSell:'Sell',hLog:'Trades',dAll:'Show all years ({n})',retry:'Retry',staleT:'Cannot connect right now. Showing your last numbers.',staleS:'Saved, but cannot connect right now. These are the numbers from before you saved.',saving:'Saving…',saveNext:'Save and add another',nextT:'Saved. Add the next one',keepForm:'Not saved yet. Tap Cancel to leave',dupQ:'You already have the same record: {d} {y} {q} shares at RM {p}. Add another one?',dupYes:'Add anyway',wasSaved:'That record was already saved. Nothing was added twice',unsure:'Connection lost, so it is unclear whether it was saved. Tap Save again: it checks first, then saves.',heldN:'You hold {n} shares',heldD:'Held that day: {n} shares',heldM:'some sold later, so at most {m} more',heldZ:'No shares to sell',sellAll:'Sell all',qNone:'Nothing found for "{q}"',more:'More',stkH:'Stock',shU:'sh',sVal:'Value',sPl:'P/L',sDiv:'Dividends',weight:'Weight',retDiv:'Total return',nStocks:'stocks',bonusOn:'Marked as bonus shares: price 0, average cost lowered. Change the price to undo.',e_need_buy_price:'Enter the buy price. For bonus shares, tap "Bonus shares".',bonusBtn:'Bonus shares',bonusHint:'Shares received free: price 0, your average cost is lowered automatically',bonusNote:'Bonus issue',lbUpd:'Updated ',lbPrice:' (returns use the latest prices, refreshed every 30 minutes during market hours)',instT:'Install MyStock Ledger on your phone',instS:'Open it from your home screen in one tap, full screen, no address bar.',instBtn:'Install app',instLater:'Later',instIos:'On iPhone: tap Share <svg width="15" height="17" viewBox="0 0 15 17" style="vertical-align:-3px;margin:0 2px" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 1.5v9M4.5 4.5l3-3 3 3"/><path d="M5 7.5H2.5v8h10v-8H10"/></svg> at the bottom of Safari, then "Add to Home Screen".',instDone:'Installed. Open it from your home screen.',poTitle:'Dividend payouts',poMember:'Member',poSoonSum:'Coming in',poPaidYear:'Received this year',poSoon:'Upcoming payouts',poPending:'Payment date not announced yet',poPendingS:'Updated once the company announces it',poPaid:'Received this year (by payment month)',poTagSoon:'Announced',poTagPending:'Pending',poTagPaid:'Received',poMonth:'',poTbd:'TBA',poEmpty:'No announced dividends for your holdings right now.',poNote:'Only dividends the companies have announced — no estimates. Payment dates are updated weekly; amounts use the shares that qualify for the dividend, gross (Malaysian single-tier dividends are tax-exempt).',poLocked:'Upgrade to see the payment date and amount of every dividend',poUpgrade:'Upgrade',tagline:'Log your Bursa trades — holdings and yearly dividends are calculated for you',login:'Log in',register:'Sign up',email:'Email',password:'Password',newPassword:'New password (min 6)',code:'Email code',
   forgot:'Forgot password?',resend:'Resend code',back:'Back to log in',sendCode:'Send code',confirm:'Confirm',verifyTitle:'Code sent to',resetTitle:'Reset password',
   privacy:'By signing up you agree that the trades you enter are stored by this site and can be viewed by the site administrator.',
   overview:'Overview',holdings:'Holdings',trades:'Trades',dividends:'Dividends',addTrade:'＋ Add trade',loading:'Loading…',changePw:'Change password',logout:'Log out',
   mv:'Market value',unreal:'Unrealised P/L',totalRet:'Total return incl. dividends',cost:'Cost of holdings',realized:'Realised P/L',divTotal:'Total dividends',divYear:'Dividends this year',div12:'Dividends, last 12 months',yoc:'Yield on cost',
   yearlyDiv:'Dividends by year',byStock:'By stock',alloc:'Allocation',upcoming:'Upcoming ex-dates',others:'Others',year:'Year',total:'Total',
   shares:'Shares',lots:'lots',avg:'Avg cost',price:'Price',value:'Value',pl:'P/L',divGot:'Dividends',closed:'Closed positions',noPrice:'No price yet',
-  emptyT:'No trades yet',emptyS:'Tap “Add trade” and enter the stock, date, price and quantity you bought.',noDiv:'No dividends in this period',
+  emptyT:'No trades yet',emptyS:'<span class="onM">Tap the + at the bottom centre</span><span class="onD">Click “+ Add trade” at the top left</span> and enter the stock, date, price and quantity you bought.',noDiv:'No dividends in this period',
   exDate:'Ex-date',dps:'DPS',amount:'Amount',all:'All',search:'Search stock or note',
   buy:'Buy',sell:'Sell',stock:'Stock (code or name)',date:'Date',priceRM:'Price (RM)',qty:'Quantity (shares)',fee:'Fees (RM, optional)',note:'Note (optional)',
   save:'Save',cancel:'Cancel',del:'Delete',edit:'Edit',editTrade:'Edit trade',newTrade:'Add trade',change:'Change',lotHint:'1 lot = 100 shares',
@@ -466,7 +470,7 @@ const DICT = {
 };
 const PAL=['#0d5c46','#c08410','#3b74c7','#a8487a','#6b8f25','#8f979a'];
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
-const S={token:LS.get('msl_token'),email:LS.get('msl_email'),lang:LS.get('msl_lang')||'zh',data:null,tab:'overview',divYear:'all',q:'',mode:'login',paper:null,paperErr:'',paperId:null,lb:null,planData:null,remind:false,upPlan:'year',upRef:'',stUrl:'',stBusy:false,paidDone:false,tpUrl:'',tpBusy:false,tpMsg:'',tpAskPhone:false,tpPhone:'',tpPend:false};
+const S={token:LS.get('msl_token'),email:LS.get('msl_email'),lang:LS.get('msl_lang')||'zh',data:null,tab:'overview',divYear:'',q:'',mode:'login',paper:null,paperErr:'',paperId:null,lb:null,planData:null,remind:false,upPlan:'year',upRef:'',stUrl:'',stBusy:false,paidDone:false,tpUrl:'',tpBusy:false,tpMsg:'',tpAskPhone:false,tpPhone:'',tpPend:false};
 const PAID=(()=>{
   const clean=v=>String(v||'').replace(/[^A-Za-z0-9_]/g,'').slice(0,200);
   if(GAS){const v='';return v.charAt(0)==='<'?'':clean(v)}
@@ -564,7 +568,7 @@ function setMode(m,keep){
   $('aBtn').textContent=t({login:'login',register:'register',verify:'confirm',forgot:'sendCode',reset:'confirm'}[m]);
   $('codeHint').textContent=code?t('verifyTitle')+' '+$('aEmail').value:'';
   $('aForgot').classList.toggle('hidden',m!=='login');
-  $('aResend').classList.toggle('hidden',m!=='verify');
+  $('aResend').classList.toggle('hidden',!code);
   $('aBack').classList.toggle('hidden',!['verify','forgot','reset'].includes(m));
   $('privacy').classList.toggle('hidden',!reg);
   if(!keep)$('aErr').textContent='';
@@ -587,12 +591,14 @@ async function submitAuth(ev){
   finally{btn.disabled=false}
 }
 function showAuth(){if(TPB&&!S.paidDone)setTimeout(()=>toast(t('tpLogin')),300);$('app').classList.add('hidden');$('auth').classList.remove('hidden');if(S.email)$('aEmail').value=S.email;setMode('login')}
-function logoutLocal(){RC.clear();S.stale='';pend=[];ldSeq++;mtSel=null;mtSeen=false;hsGot=false;hsSim=null;hsSel=null;hsFresh=true;S.token=null;S.data=null;S.paper=null;S.lb=null;LS.set('msl_token',null);showAuth()}
+function logoutLocal(){RC.clear();S.stale='';pend=[];ldSeq++;mtSel=null;mtSeen=false;hsGot=false;hsSim=null;hsSel=null;hsFresh=true;S.token=null;S.data=null;S.paper=null;S.paperId=null;S.lb=null;LS.set('msl_token',null);showAuth()}
 
 /* ---------- app ---------- */
 function startApp(){
   $('auth').classList.add('hidden');$('app').classList.remove('hidden');
   $('mEmail').textContent=S.email||'';
+  {const h=history.state;if(h&&TABS.includes(h.tab))S.tab=h.tab;hSet({tab:S.tab},false);
+   if(S.tab==='paper')paAgain();else if(S.tab==='premium')loadPlan()}
   load();
 }
 const RC={k:()=>'msl_rc_'+(S.email||''),get(){try{return JSON.parse(LS.get(RC.k())||'null')}catch(e){return null}},set(d){try{localStorage.setItem(RC.k(),JSON.stringify(d))}catch(e){}},clear(){try{Object.keys(localStorage).forEach(k=>{if(/^msl_(rc|pc)_/.test(k))localStorage.removeItem(k)})}catch(e){}}};
@@ -606,7 +612,31 @@ async function load(saved){
 }
 async function reLoad(b){if(b){b.disabled=true;b.textContent=t('loading')}await load();if(b&&b.isConnected){b.disabled=false;b.textContent=t('retry')}}
 const staleBar=()=>S.stale?'<div class="stale" role="status"><span>'+t(S.stale)+'</span><button class="btn" type="button" data-retry="1">'+t('retry')+'</button></div>':'';
-function setTab(v){tqIme=false;S.tab=v;render();window.scrollTo(0,0);if(v==='paper')loadPaper(S.paperId);else if(v==='premium')loadPlan()}
+/* 返回键：换页、打开表单各记一步。只在使用者按下时才记（iPhone 会跳过没有手势的步骤） */
+const TABS=['overview','holdings','trades','dividends','paper','premium'];
+let hs0=null,hsAgain=false;
+const hSet=(o,push)=>{try{history[push?'pushState':'replaceState'](o,'');hs0=o}catch(e){}};
+function hTab(v){
+  const c=hs0||{tab:S.tab};
+  if(c.tab===v&&!c.m)return;
+  if(c.m&&c.tab!==v)hSet({tab:v},false);/* 表单已关，那一步直接换成新页 */
+  else if(!c.m){hSet({tab:c.tab,y:window.scrollY},false);hSet({tab:v},true)}
+}
+function showModal(){$('modal').classList.remove('hidden');hsAgain=false;if(!(hs0&&hs0.m)){hSet({tab:S.tab,y:window.scrollY},false);hSet({tab:S.tab,m:1},true)}}
+function onBack(e){
+  const was=hs0,st=e.state&&TABS.includes(e.state.tab)?e.state:{tab:'overview'};hs0=st;
+  if(!S.token||!S.data)return;
+  if(!$('modal').classList.contains('hidden')){
+    if(formDirty()||F&&F.busy){hsAgain=true;toast(t('keepForm'));return}/* 填到一半：留着，下次碰画面再补一步 */
+    closeModal();if(st.tab===S.tab)return;
+  }else if(was&&was.m&&!st.m&&st.tab===was.tab){history.back();return}/* 表单早就关了，那一步是空的 */
+  if(st.m)hs0={tab:st.tab};
+  if(st.tab!==S.tab){setTab(st.tab,true);window.scrollTo(0,st.y||0)}
+}
+try{history.scrollRestoration='manual'}catch(e){}
+window.addEventListener('popstate',onBack);
+document.addEventListener('click',()=>{if(hsAgain&&!$('modal').classList.contains('hidden')){hsAgain=false;hSet({tab:S.tab,m:1},true)}},true);
+function setTab(v,back){tqIme=false;if(!back)hTab(v);if(S.qAuto&&v!=='trades'){S.q='';S.qAuto=false}S.tab=v;render();window.scrollTo(0,0);if(v==='paper')loadPaper(S.paperId);else if(v==='premium')loadPlan()}
 function render(){
   document.querySelectorAll('#tabs button,#bnav button,#more button').forEach(b=>b.classList.toggle('on',!!b.dataset.v&&b.dataset.v===S.tab));
   $('bMore').classList.toggle('on',['trades','paper','premium'].includes(S.tab));
@@ -620,7 +650,7 @@ function render(){
   if(qf!=null&&$('tq')){$('tq').focus({preventScroll:true});$('tq').setSelectionRange(qf,qf)}
   afterRender();drawMenu();drawEye();
 }
-const emptyBox=()=>'<div class="card empty"><b>'+t('emptyT')+'</b>'+t('emptyS')+'</div>';
+const emptyBox=()=>'<div class="card empty"><b>'+t('emptyT')+'</b>'+t('emptyS')+'<div class="btns" style="justify-content:center"><button class="btn" type="button" data-add="1" style="flex:0 1 220px">'+t('addTrade')+'</button></div></div>';
 
 /* ---------- 安装 App (PWA，仅独立网站) ---------- */
 let deferredInstall=null;
@@ -768,7 +798,7 @@ function hsSheet(){
   $('sheet').innerHTML='<h2>'+ht('st')+'</h2><div class="hint" style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0">'+ht('ss')+'<button type="button" class="link" data-hs="ex" style="min-height:44px;white-space:nowrap">'+ht('ex')+'</button></div>'+
     HB.map(b=>'<div class="hs-b"><div><b>'+hi(b)[0]+'</b><span>'+hi(b)[2]+'</span></div><div><i>RM</i><input data-hb="'+b[0]+'" id="hb_'+b[0]+'" type="number" inputmode="numeric" min="0" step="1" max="999999" value="'+(g[b[0]]||'')+'" aria-label="'+esc(hi(b)[0])+' RM"></div></div>').join('')+
     '<div class="hint" style="padding:10px 0">'+ht('keep')+'</div><div class="hs-t"><div class="total"><span>'+ht('sum')+'</span><span class="num" id="hsT"></span></div><div class="err" id="hsE" style="margin:0"></div><div class="acts" style="margin-top:0"><button class="btn ghost" id="pCancel" type="button">'+t('cancel')+'</button><button class="btn" type="button" data-hs="save">'+t('save')+'</button></div></div>';
-  $('modal').classList.remove('hidden');$('sheet').scrollTop=0;hsTot();
+  showModal();$('sheet').scrollTop=0;hsTot();
 }
 const hsIn=()=>{const o={};document.querySelectorAll('[data-hb]').forEach(i=>{const v=Math.round(Math.min(999999,Math.max(0,+i.value||0)));if(v)o[i.dataset.hb]=v});return o};
 function hsTot(){const s=Object.values(hsIn()).reduce((a,b)=>a+b,0);$('hsE').textContent='';$('hsT').innerHTML='RM '+int(s)+'<small>'+ht('yr',{x:int(s*12)})+'</small>'}
@@ -972,7 +1002,7 @@ function openValInline(c,el){const it=el.closest('.hold')||el.parentNode;const o
   const st=it.querySelector('.vlk[data-val]')||it.querySelector('.vst[data-val]')||el;st.after(pn);valCalc(pn.querySelector('[data-vc]'))}
 function openVal(c){PF=null;F=null;const v=valOf(c)||{};
   $('sheet').innerHTML='<h2>'+esc(v.name||c)+' · '+t('vTitle')+'</h2>'+valBody(c)+'<div class="acts"><button class="btn ghost" type="button" data-vclose="1">'+t('vClose')+'</button></div>';
-  $('modal').classList.remove('hidden');valCalc(document.querySelector('#sheet [data-vc]'))}
+  showModal();valCalc(document.querySelector('#sheet [data-vc]'))}
 /* 股票简称：常见股票用惯用名，其他去掉 Berhad / Holdings 等后缀 */
 const SHORT={1155:'Maybank',1295:'Public Bank',1023:'CIMB',1066:'RHB Bank',5819:'Hong Leong Bank',1015:'AmBank',2488:'Alliance Bank',5347:'Tenaga',6888:'Axiata',6012:'Maxis',6947:'CelcomDigi',4863:'TM',5183:'PChem',6033:'PetGas',5681:'PetDag',3816:'MISC',5225:'IHH',5326:'99 Speed Mart',5296:'MR DIY',5280:'KIP REIT',5227:'IGB REIT',5176:'Sunway REIT',5212:'Pavilion REIT',5106:'Axis REIT',8869:'Press Metal',1818:'Bursa Malaysia'};
 function sn(code,name){
@@ -1010,7 +1040,7 @@ function holdRows(list,k){
     return '<details class="hd hold" data-hc="'+esc(x.code)+'"'+(S.hOpen&&S.hOpen[x.code]?' open':'')+'><summary><div class="main"><div class="t">'+esc(sn(x.code,x.name))+'</div><div class="s">'+esc(x.code)+' · '+hv(k,int(x.shares))+' '+t('shU')+'</div></div>'+
     '<div class="r"><b>'+hm(k,money(x.value))+'</b><div class="'+cls(x.pl)+'">'+(x.pl==null?t('noPrice'):hv(k,money(x.pl,1).replace('RM ',''))+' ('+pct(x.plPct)+')')+'</div></div><svg class="ic ar" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary>'+
     '<div class="hdx"><div class="s">'+esc(x.name)+(x.shares%100===0&&!isH(k)?' · '+int(x.shares/100)+' '+t('lots'):'')+'</div><div class="hdg"><div>'+t('avg')+'<b>'+px(x.avgCost)+'</b></div><div>'+t('price')+'<b>'+(x.price?px(x.price):'—')+'</b></div><div>'+t('weight')+'<b>'+(x.weight==null?'—':(x.weight*100).toFixed(1)+'%')+'</b></div>'+
-    '<div>'+t('cost')+'<b>'+hv(k,n2(x.cost))+'</b></div>'+(rz?'<div>'+t('realized')+'<b class="'+(isH(k)?'':cls(rz))+'">'+hv(k,money(rz,1).replace('RM ',''))+'</b></div>':'')+'<div>'+t('divGot')+'<b class="g">'+hv(k,n2(x.dividends))+'</b></div><div>'+t('retDiv')+'<b class="'+(isH(k)?'':cls(tot))+'">'+hv(k,money(tot,1).replace('RM ',''))+'</b></div></div>'+(k==='holdings'?valStrip(x.code):'')+'</div></details>'}).join('');
+    '<div>'+t('cost')+'<b>'+hv(k,n2(x.cost))+'</b></div>'+(rz?'<div>'+t('realized')+'<b class="'+(isH(k)?'':cls(rz))+'">'+hv(k,money(rz,1).replace('RM ',''))+'</b></div>':'')+'<div>'+t('divGot')+'<b class="g">'+hv(k,n2(x.dividends))+'</b></div><div>'+t('retDiv')+'<b class="'+(isH(k)?'':cls(tot))+'">'+hv(k,money(tot,1).replace('RM ',''))+'</b></div></div>'+(k==='holdings'?valStrip(x.code):'')+(S.tab==='holdings'?'<div class="hact">'+[['BUY','hBuy'],['SELL','hSell'],['LOG','hLog']].map(b=>'<button type="button" data-ht="'+b[0]+'" data-c="'+esc(x.code)+'">'+t(b[1])+'</button>').join('')+'</div>':'')+'</div></details>'}).join('');
 }
 function closedCard(d){
   let h='';
@@ -1046,7 +1076,9 @@ function yearDivCard(d){
 }
 const dtBox=(ymd)=>ymd?'<div class="po-dt"><b>'+(+ymd.slice(8,10))+'</b>'+(S.lang==='en'?ymd.slice(5,7)+'/'+ymd.slice(2,4):(+ymd.slice(5,7))+t('poMonth'))+'</div>':'<div class="po-dt"><b>—</b>'+t('poTbd')+'</div>';
 function vDividends(d){
-  const years=[...new Set(d.dividends.map(x=>x.exDate.slice(0,4)))];
+  const years=[...new Set(d.dividends.map(x=>x.exDate.slice(0,4)))],td=String(d.today||today()),ago=(+td.slice(0,4)-1)+td.slice(4);
+  /* 先看今年；今年还没有股息，就看最近有股息的那一年 */
+  if(!S.divYear)S.divYear=years.includes(td.slice(0,4))?td.slice(0,4):years.slice().sort().pop()||'all';
   const sel=S.divYear,list=d.dividends.filter(x=>sel==='all'||x.exDate.startsWith(sel)).slice().sort((a,b)=>a.exDate<b.exDate?1:a.exDate>b.exDate?-1:0);
   const sum=list.reduce((a,b)=>a+b.amount,0);
   let h='<div class="dtot"><span>'+t('divTotal')+'</span><b>'+hm('dividends',money(d.summary&&d.summary.divTotal!=null?d.summary.divTotal:sum))+'</b></div>'+exportBar()+hideBar('dividends','hidePage')+yearDivCard(d);
@@ -1054,7 +1086,7 @@ function vDividends(d){
   h+='<div class="card" style="margin-top:8px"><div class="lh"><h3>'+(sel==='all'?t('divTotal'):sel+' '+t('dividends'))+'</h3><b class="num">'+hm('dividends',money(sum))+'</b></div>'+(list.length?list.map((x,i)=>
     (sel!=='all'||(i&&list[i-1].exDate.slice(0,4)===x.exDate.slice(0,4))?'':'<div class="mon">'+esc(x.exDate.slice(0,4))+'</div>')+
     '<div class="item" style="align-items:center">'+dtBox(x.exDate)+'<div class="main"><div class="t">'+esc(sn(x.code,x.name))+'</div><div class="s">'+esc(x.code)+' · '+t('exDate')+' '+esc(x.exDate)+'</div></div>'+
-    '<div class="r"><b class="num">'+hv('dividends',n2(x.amount))+'</b><div class="s">'+dps(x.dps)+' × '+hv('dividends',int(x.shares))+'</div>'+(valOf(x.code)&&vNum(valOf(x.code).payout)!=null?'<div class="s">'+t('vPay')+' '+vPayTag(valOf(x.code)).replace(/<\/?b>/g,'')+'</div>':'')+'</div></div>').join(''):'<div class="empty" style="padding:24px">'+t('noDiv')+'</div>')+'</div>';
+    '<div class="r"><b class="num">'+hv('dividends',n2(x.amount))+'</b><div class="s">'+dps(x.dps)+' × '+hv('dividends',int(x.shares))+'</div>'+(x.exDate>ago&&valOf(x.code)&&vNum(valOf(x.code).payout)!=null?'<div class="s">'+t('vPay')+' '+vPayTag(valOf(x.code)).replace(/<\/?b>/g,'')+'</div>':'')+'</div></div>').join(''):'<div class="empty" style="padding:24px">'+t('noDiv')+'</div>')+(sel!=='all'&&d.dividends.length>list.length?'<button type="button" class="xbtn" data-y="all">'+tf('dAll',{n:d.dividends.length})+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></button>':'')+'</div>';
   h+='<div class="small">'+t('divNote')+'</div><div class="small">'+t('vPayNote')+' '+t('vDisc')+'</div>';
   return h;
 }
@@ -1064,7 +1096,7 @@ let F=null;
 function openTrade(tr,nx){
   const held=S.data?S.data.holdings:[];
   F=tr?{id:tr.id,type:tr.type,code:tr.code,name:(held.concat(S.data.closed).find(h=>h.code===tr.code)||{}).name||tr.code,date:tr.date,price:tr.price,qty:tr.qty,fee:tr.fee||'',note:tr.note||''}
-      :{type:nx?nx.type:'BUY',code:'',name:'',date:nx?nx.date:today(),price:'',qty:'',fee:'',note:''};
+      :{type:nx?nx.type:'BUY',code:nx&&nx.code||'',name:nx&&nx.name||'',date:nx?nx.date:today(),price:'',qty:'',fee:'',note:''};
   F.type0=F.type;F.code0=F.code;
   F.bonus=!!(tr&&tr.type==='BUY'&&+tr.price===0&&String(tr.price)!=='');
   const quick=held.slice(0,8);
@@ -1081,7 +1113,7 @@ function openTrade(tr,nx){
    '<div class="total"><span>'+t('tradeAmt')+'</span><span id="fTotal" class="num">RM 0.00</span></div>'+
    '<div class="err" id="fErr"></div>'+
    '<div class="acts">'+(tr?'<button class="btn danger" id="fDel" type="button">'+t('del')+'</button>':'')+'<button class="btn ghost" id="fCancel" type="button">'+t('cancel')+'</button><button class="btn" id="fSave" type="button">'+t('save')+'</button></div>'+(tr?'':'<button class="link" id="fNext" type="button">'+t('saveNext')+'</button>');
-  $('modal').classList.remove('hidden');
+  showModal();
   drawStock();drawType();calc();
   if(!tr)setTimeout(()=>{const i=$('fSearch');i&&i.focus()},50);
 }
@@ -1161,12 +1193,12 @@ async function delTrade(){
 function closeModal(){$('modal').classList.add('hidden');$('sheet').innerHTML='';F=null;PF=null;setTimeout(()=>window.scrollTo(window.scrollX,window.scrollY),60)}
 
 /* 有没有填过东西：估值计算器会自己记住，不算 */
-function formDirty(){return !!(F&&(F.id?F.type!==F.type0||F.code!==F.code0:F.code)||PF&&PF.code)||[...$('sheet').querySelectorAll('input')].some(i=>!i.dataset.vin&&i.id!=='pfSearch'&&i.id!=='fSearch'&&i.value!==i.defaultValue)}
+function formDirty(){return !!(F&&(F.id?F.type!==F.type0||F.code!==F.code0:F.code&&F.code!==F.code0)||PF&&PF.code)||[...$('sheet').querySelectorAll('input')].some(i=>!i.dataset.vin&&i.id!=='pfSearch'&&i.id!=='fSearch'&&i.value!==i.defaultValue)}
 function tryClose(){if(formDirty())toast(t('keepForm'));else closeModal()}
 
 function openPw(){
   $('sheet').innerHTML='<h2>'+t('changePw')+'</h2><label>'+t('oldPw')+'</label><input id="pOld" type="password" autocomplete="current-password"><label>'+t('newPassword')+'</label><input id="pNew" type="password" autocomplete="new-password" minlength="6"><div class="err" id="pErr"></div><div class="acts"><button class="btn ghost" id="pCancel" type="button">'+t('cancel')+'</button><button class="btn" id="pSave" type="button">'+t('save')+'</button></div>';
-  $('modal').classList.remove('hidden');
+  showModal();
 }
 
 /* ---------- premium / paper / moomoo ---------- */
@@ -1525,7 +1557,7 @@ function downloadText(name,text){
   saveBlob(name,new Blob([text],{type:'text/csv;charset=utf-8'}));
   $('sheet').innerHTML='<h2>'+t('exported')+'</h2><div class="hint">'+t('csvFallback')+'</div><textarea id="csvBox" readonly style="width:100%;height:180px;margin-top:10px;font:12px monospace;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--card);color:var(--ink)"></textarea><div class="acts"><button class="btn ghost" id="pCancel" type="button">'+t('cancel')+'</button></div>';
   $('csvBox').value=text.replace(/^﻿/,'');
-  $('modal').classList.remove('hidden');
+  showModal();
 }
 async function exportReport(btn){
   if(!isPrem()){toast(t('exportNeedPrem'));setTab('premium');return}
@@ -1569,7 +1601,14 @@ async function loadPaper(id){
   paPre();
   try{S.lb=await call('leaderboard');if(S.tab==='paper')render();try{const c=JSON.parse(LS.get(pk)||'null');if(c){c.lb=S.lb;localStorage.setItem(pk,JSON.stringify(c))}}catch(e){}}catch(e){if(!S.lb){S.lb={list:[]};if(S.tab==='paper')render()}}
 }
+const paKeep={set(id){try{sessionStorage.setItem('msl_pid',(S.email||'')+'|'+id)}catch(e){}},get(){try{const v=sessionStorage.getItem('msl_pid')||'',k=(S.email||'')+'|';return v.startsWith(k)?v.slice(k.length):null}catch(e){return null}}};
+function paAgain(){/* 重新整理后回到刚才的帐户；先放本机存的帐户名单，不见了就回第一个 */
+  const id=paKeep.get();if(!id){loadPaper(null);return}
+  try{const c=JSON.parse(LS.get('msl_pc_'+(S.email||''))||'null');if(c&&c.p){S.paper=c.p;S.paperId=c.p.accountId;S.lb=c.lb||S.lb}}catch(e){}
+  loadPaper(id).then(()=>{if(S.paperErr&&S.token&&S.paperId!==id||!S.paper&&S.token){S.paperId=null;loadPaper(null)}});
+}
 function vPaperTab(){
+  if(S.paperId)paKeep.set(S.paperId);
   if(!S.paper)return S.paperErr?'<div class="empty">'+esc(S.paperErr)+'</div>':loadingBox();
   if(paWait())return paChips(S.paper.accounts||[],S.paperId)+loadingBox();
   return vPaper(S.paper);
@@ -1578,29 +1617,30 @@ const paWait=()=>!!(S.paper&&S.paperId&&S.paperId!==S.paper.accountId);
 function paChips(accts,on){return '<div class="chips">'+accts.map(x=>'<button class="chip'+(x.id===on?' on':'')+'" data-pa="'+esc(x.id)+'">'+esc(acn(x.name))+'</button>').join('')+'<button class="chip" data-pnew="1">'+t('newAcct')+'</button></div>'}
 function vPaper(p){
   const a=Object.assign({summary:{},holdings:[],closed:[],dividends:[],upcoming:[],yearly:[],today:today()},p.account||{});
+  const ph=allH(),M=(n,g)=>ph?'RM '+MASK:money(n,g),I=n=>ph?MASK:int(n);/* 全部隐藏时，这一页也藏 */
   const s=a.summary||{};
   const accts=p.accounts||[];
   let h=paChips(accts,p.accountId);
   const cur=accts.find(x=>x.id===p.accountId);
-  h+='<div class="hero">'+(cur?'<div class="pnm"><b>'+esc(acn(cur.name))+'</b><button type="button" data-pren="1">'+t('rnBtn')+'</button></div>':'')+'<small>'+t('pEquity')+'</small><div class="big num">'+money(a.equity)+'</div>'+
-    '<span class="pill">'+t('pRet')+' '+money(a.returnAmt,1)+' ('+(a.returnPct==null?'—':pct(a.returnPct))+')</span>'+
-    '<span class="pill">'+t('pCash')+' '+money(a.cash)+'</span><span class="pill">'+t('pInit')+' '+money(a.cash0)+'</span>'+(+a.resets>0?'<span class="pill">'+t('rsCount')+' '+int(a.resets)+' '+t('rsTimes')+(a.cumPct==null?'':' · '+t('rsCum')+' '+pct(a.cumPct))+'</span>':'')+mtGo(accts,cur)+'</div>';
+  h+='<div class="hero">'+(cur?'<div class="pnm"><b>'+esc(acn(cur.name))+'</b><button type="button" data-pren="1">'+t('rnBtn')+'</button></div>':'')+'<small>'+t('pEquity')+'</small><div class="big num">'+M(a.equity)+'</div>'+
+    '<span class="pill">'+t('pRet')+' '+M(a.returnAmt,1)+' ('+(a.returnPct==null?'—':pct(a.returnPct))+')</span>'+
+    '<span class="pill">'+t('pCash')+' '+M(a.cash)+'</span><span class="pill">'+t('pInit')+' '+M(a.cash0)+'</span>'+(+a.resets>0?'<span class="pill">'+t('rsCount')+' '+int(a.resets)+' '+t('rsTimes')+(a.cumPct==null?'':' · '+t('rsCum')+' '+pct(a.cumPct))+'</span>':'')+mtGo(accts,cur)+'</div>';
   h+='<div class="card"><h3>'+t('vsTitle')+'</h3><div class="vs"><div class="kpi"><span>'+t('vsPaper')+'</span><b class="'+cls(a.returnPct)+'">'+(a.returnPct==null?'—':pct(a.returnPct))+'</b></div>'+
     '<div class="kpi"><span>'+t('vsReal')+'</span><b class="'+cls(p.realReturnPct)+'">'+(p.realReturnPct==null?'—':pct(p.realReturnPct))+'</b></div></div></div>';
-  h+='<div class="kpis">'+kpi(t('pMv'),money(s.value))+kpi(t('realized'),money(s.realized,1),cls(s.realized))+kpi(t('divTotal'),money(s.divTotal),'',1)+kpi(t('divYear'),money(s.divThisYear),'',1)+'</div>';
+  h+='<div class="kpis">'+kpi(t('pMv'),M(s.value))+kpi(t('realized'),M(s.realized,1),ph?'':cls(s.realized))+kpi(t('divTotal'),M(s.divTotal),'',1)+kpi(t('divYear'),M(s.divThisYear),'',1)+'</div>';
   h+='<div class="btns"><button class="btn" data-pord="BUY">'+t('paperBuy')+'</button><button class="btn danger" data-pord="SELL">'+t('paperSell')+'</button></div>';
   h+=vLeaderboard(S.lb);
   if(a.upcoming.length)h+='<div class="card"><h3>'+t('upcoming')+'</h3>'+a.upcoming.map(u=>
-    '<div class="item"><div class="main"><div class="t">'+esc(u.name)+'</div><div class="s">'+esc(u.code)+' · '+t('exDate')+' '+esc(u.exDate)+'</div></div><div class="r"><b>'+money(u.amount)+'</b><div class="s">'+dps(u.dps)+' × '+int(u.shares)+'</div></div></div>').join('')+'</div>';
+    '<div class="item"><div class="main"><div class="t">'+esc(u.name)+'</div><div class="s">'+esc(u.code)+' · '+t('exDate')+' '+esc(u.exDate)+'</div></div><div class="r"><b>'+M(u.amount)+'</b><div class="s">'+dps(u.dps)+' × '+I(u.shares)+'</div></div></div>').join('')+'</div>';
   if(a.holdings.length)h+='<div class="card"><h3>'+t('holdings')+'</h3>'+holdRows(a.holdings)+'</div>';
   h+=allocCard(a.holdings,'pAlloc');
   h+=closedCard(a);
   const tr=(p.trades||[]).slice().sort((x,y)=>x.date<y.date?1:x.date>y.date?-1:0);
   h+='<div class="card"><h3>'+t('paperTrades')+'</h3>'+(tr.length?tr.map(x=>
-    '<div class="item"><div class="main"><div class="t"><span class="tag '+esc(x.type)+'">'+t(x.type==='BUY'?'buy':'sell')+'</span>'+esc(x.name||x.code)+'</div><div class="s">'+esc(x.date)+' · '+esc(x.code)+' · '+int(x.qty)+' × '+px(x.price)+(x.fee?' · '+t('fee').split(' ')[0]+' '+(+x.fee).toFixed(2):'')+'</div></div><div class="r"><b>'+money(x.price*x.qty)+'</b></div></div>').join(''):'<div class="empty" style="padding:20px">'+t('noPaperTrades')+'</div>')+'</div>';
+    '<div class="item"><div class="main"><div class="t"><span class="tag '+esc(x.type)+'">'+t(x.type==='BUY'?'buy':'sell')+'</span>'+esc(x.name||x.code)+'</div><div class="s">'+esc(x.date)+' · '+esc(x.code)+' · '+I(x.qty)+' × '+px(x.price)+(x.fee?' · '+t('fee').split(' ')[0]+' '+(ph?MASK:(+x.fee).toFixed(2)):'')+'</div></div><div class="r"><b>'+M(x.price*x.qty)+'</b></div></div>').join(''):'<div class="empty" style="padding:20px">'+t('noPaperTrades')+'</div>')+'</div>';
   const dv=a.dividends.slice().sort((x,y)=>x.exDate<y.exDate?1:x.exDate>y.exDate?-1:0);
   if(dv.length)h+='<div class="card"><h3>'+t('paperDivs')+'</h3>'+dv.map(x=>
-    '<div class="item"><div class="main"><div class="t">'+esc(x.name)+'</div><div class="s">'+esc(x.code)+' · '+t('exDate')+' '+esc(x.exDate)+'</div></div><div class="r"><b style="color:var(--gold)">'+money(x.amount)+'</b><div class="s">'+dps(x.dps)+' × '+int(x.shares)+'</div></div></div>').join('')+'</div>';
+    '<div class="item"><div class="main"><div class="t">'+esc(x.name)+'</div><div class="s">'+esc(x.code)+' · '+t('exDate')+' '+esc(x.exDate)+'</div></div><div class="r"><b style="color:var(--gold)">'+M(x.amount)+'</b><div class="s">'+dps(x.dps)+' × '+I(x.shares)+'</div></div></div>').join('')+'</div>';
   h+='<div class="btns"><button class="btn danger" id="prReset" type="button">'+t('resetAcct')+'</button></div>';
   h+='<div class="card"><h3>'+t('yearlyDiv')+'</h3>'+yearChart(a)+'</div>';
   h+=moomooCard(p.moomoo);
@@ -1610,7 +1650,7 @@ function vPaper(p){
 function openRename(){
   const a=((S.paper&&S.paper.accounts)||[]).find(x=>x.id===S.paperId);if(!a)return;
   $('sheet').innerHTML='<h2>'+t('rnTitle')+'</h2><label for="rnIn">'+t('rnLabel')+'</label><input id="rnIn" maxlength="20" autocomplete="off" data-id="'+esc(a.id)+'" data-old="'+esc(acn(a.name))+'" value="'+esc(acn(a.name))+'"><div class="hint">'+t('rnHint')+'</div><div class="err" id="rnErr"></div><div class="acts"><button class="btn ghost" type="button" data-vclose="1">'+t('cancel')+'</button><button class="btn" id="rnSave" type="button">'+t('save')+'</button></div>';
-  $('modal').classList.remove('hidden');
+  showModal();
 }
 async function saveRename(){
   const i=$('rnIn'),b=$('rnSave'),id=i.dataset.id,old=i.dataset.old,v=i.value.trim();
@@ -1627,7 +1667,7 @@ async function saveRename(){
 }
 function openNick(){
   $('sheet').innerHTML='<h2>'+t('nkTitle')+'</h2><label for="nkIn">'+t('nkLabel')+'</label><input id="nkIn" maxlength="12" autocomplete="off" value="'+esc((S.lb&&S.lb.myNick)||'')+'"><div class="hint">'+t('nkHint')+'</div><div class="err" id="nkErr"></div><div class="acts"><button class="btn ghost" type="button" data-vclose="1">'+t('cancel')+'</button><button class="btn" id="nkSave" type="button">'+t('save')+'</button></div>';
-  $('modal').classList.remove('hidden');
+  showModal();
 }
 async function saveNick(){
   const v=$('nkIn').value.trim(),b=$('nkSave');b.disabled=true;$('nkErr').textContent='';
@@ -1823,7 +1863,7 @@ function newAccount(){
   if(p&&p.accounts&&p.accounts.length>=max){toast(t('acctMax'));return}
   PF={mode:'new'};
   $('sheet').innerHTML='<h2>'+t('newAcct')+'</h2><label>'+t('acctName')+'</label><input id="naName" maxlength="40" autocomplete="off"><div class="err" id="naErr"></div><div class="acts"><button class="btn ghost" id="pfCancel" type="button">'+t('cancel')+'</button><button class="btn" id="naSave" type="button">'+t('create')+'</button></div>';
-  $('modal').classList.remove('hidden');
+  showModal();
   setTimeout(()=>{const i=$('naName');i&&i.focus()},50);
 }
 async function saveAccount(){
@@ -1849,7 +1889,7 @@ function openPaperOrder(type){
    '<div class="rows"><div><span>'+t('tradeAmt')+'</span><span class="num" id="pfAmt">RM 0.00</span></div><div><span>'+t('estFee')+'</span><span class="num" id="pfFee">RM 0.00</span></div><div class="tt"><span id="pfTotLbl"></span><span class="num" id="pfTot">RM 0.00</span></div><div><span>'+t('availCash')+'</span><span class="num" id="pfCash"></span></div></div>'+
    '<div class="err" id="pfErr"></div>'+
    '<div class="acts"><button class="btn ghost" id="pfCancel" type="button">'+t('cancel')+'</button><button class="btn" id="pfSave" type="button">'+t('confirm')+'</button></div>';
-  $('modal').classList.remove('hidden');
+  showModal();
   drawPFStock();drawPFType();pfCalc();
   setTimeout(()=>{const i=$('pfSearch');i&&i.focus()},50);
 }
@@ -1865,9 +1905,9 @@ function pfCalc(){
   const amt=Math.round(pr*q*100)/100,fee=amt>0?paperFee(amt):0,buy=PF.type==='BUY';
   $('pfAmt').textContent=money(amt);$('pfFee').textContent=money(fee);
   $('pfTotLbl').textContent=t(buy?'totalBuy':'totalSell');$('pfTot').textContent=money(buy?amt+fee:amt-fee);
-  $('pfCash').textContent=money(a.cash);
+  $('pfCash').textContent=allH()?'RM ****':money(a.cash);
   const held=((a.holdings||[]).find(x=>x.code===PF.code)||{}).shares||0;
-  $('pfLots').textContent=(q&&q%100===0?(q/100).toLocaleString()+' '+t('lots')+' · ':'')+t('lotHint')+(!buy&&PF.code?' · '+t('heldNow')+' '+int(held)+' '+t('sharesU'):'');
+  $('pfLots').textContent=(q&&q%100===0?(q/100).toLocaleString()+' '+t('lots')+' · ':'')+t('lotHint')+(!buy&&PF.code?' · '+t('heldNow')+' '+(allH()?'****':int(held))+' '+t('sharesU'):'');
   const qb=$('pfQuote');
   qb.className=PF.qerr?'err':'hint';
   const pv=$('pfVal');const vk=PF.code+'|'+PF.vx+'|'+PF.loading+'|'+!!valOf(PF.code);if(pv&&pv.dataset.k!==vk){pv.dataset.k=vk;const c=PF.code,on=c&&valOf(c)&&!PF.loading;pv.innerHTML=on?(PF.vx?valBody(c):valStrip(c)+'<div class="vdisc">'+t('vDisc')+'</div>'+(isPrem()?'<button type="button" class="link" data-vexp="1">'+t('vOpen')+'</button>':'')):'';if(on&&PF.vx)valCalc(pv.querySelector('[data-vc]'))}
@@ -1909,7 +1949,7 @@ $('aForm').addEventListener('submit',submitAuth);
 $('aTabs').addEventListener('click',e=>{const m=e.target.dataset.m;if(m)setMode(m)});
 $('aForgot').onclick=()=>setMode('forgot');
 $('aBack').onclick=()=>setMode('login');
-$('aResend').onclick=async()=>{try{await call('resend',{email:$('aEmail').value.trim()});toast(t('verifyTitle')+' '+$('aEmail').value)}catch(e){$('aErr').textContent=errMsg(e)}};
+$('aResend').onclick=async()=>{try{await call(S.mode==='reset'?'forgot':'resend',{email:$('aEmail').value.trim()});$('aErr').textContent='';$('aCode').value='';toast(t('verifyTitle')+' '+$('aEmail').value)}catch(e){$('aErr').textContent=errMsg(e)}};
 $('aLang').onclick=$('bLang').onclick=toggleLang;
 $('tabs').addEventListener('click',e=>{const v=e.target.dataset.v;if(v)setTab(v)});
 $('bnav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)setTab(b.dataset.v)});
@@ -1940,7 +1980,9 @@ $('view').addEventListener('click',e=>{
   const az=e.target.closest('[data-azm]');if(az){LS.set('msl_alloc',az.dataset.azm);const z=az.closest('[data-az]').dataset.az;render();const n=document.querySelector('[data-az="'+z+'"] [data-azm="'+az.dataset.azm+'"]');n&&n.focus({preventScroll:true});return}
   const hs=e.target.closest('[data-hsort]');if(hs){S.hSort=hs.dataset.hsort;render();return}
   const vo=e.target.closest('[data-vopen]');if(vo){openVal(vo.dataset.vopen);return}
+  const ha=e.target.closest('[data-ht]');if(ha){const c=ha.dataset.c,x=S.data.holdings.find(y=>y.code===c)||{};if(ha.dataset.ht==='LOG'){S.q=c;S.qAuto=true;setTab('trades')}else openTrade(null,{type:ha.dataset.ht,date:today(),code:c,name:x.name||c});return}
   const ed=e.target.closest('[data-edit]');if(ed){openTrade(S.data.trades.find(x=>x.id===ed.dataset.edit));return}
+  if(e.target.closest('[data-add]')){openTrade(null);return}
   const ex=e.target.closest('[data-export]');if(ex){exportReport(ex);return}
   const pa=e.target.closest('[data-pa]');if(pa){loadPaper(pa.dataset.pa);return}
   if(e.target.closest('[data-pnew]')){newAccount();return}
