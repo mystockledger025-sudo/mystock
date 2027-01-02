@@ -1542,25 +1542,45 @@ async function exportReport(btn){
 const exportCsv=exportReport;
 
 /* paper */
+/* 切换账户：看过的先马上显示，再在背景更新；其他账户打开页面后先在背景载入 */
+const PA={m:{},at:{},fly:{},n:0,seq:0,who:null,pre:false};
+function paWho(){const w=(S.email||'')+'|'+(S.token||'');if(PA.who!==w){PA.who=w;PA.m={};PA.at={};PA.fly={};PA.pre=false}return w}
+function paGet(id,reuse){
+  const w=paWho(),k=id||'';if(reuse&&PA.fly[k])return PA.fly[k];
+  const n=++PA.n,q=call('paper',id?{accountId:id}:{}).then(p=>{if(paWho()===w&&!(PA.at[p.accountId]>n)){PA.at[p.accountId]=n;PA.m[p.accountId]=p}return p});
+  PA.fly[k]=q;const off=()=>{if(PA.fly[k]===q)delete PA.fly[k]};q.then(off,off);return q;
+}
+async function paPre(){
+  const w=paWho();if(PA.pre)return;PA.pre=true;
+  try{for(const x of (S.paper&&S.paper.accounts)||[]){if(paWho()!==w||S.tab!=='paper')break;if(!PA.m[x.id])await paGet(x.id,true)}}catch(e){}
+  if(PA.who===w)PA.pre=false;
+}
 async function loadPaper(id){
-  S.paperErr='';
+  S.paperErr='';const w=paWho(),my=++PA.seq;let wait=false;
+  if(S.paper&&id&&id!==S.paper.accountId){if(!PA.m[S.paper.accountId])PA.m[S.paper.accountId]=S.paper;const c=PA.m[id];S.paperId=id;if(c)S.paper=Object.assign({},c,{accounts:S.paper.accounts});else wait=true;if(S.tab==='paper')render()}
+  else if(S.paper&&id&&S.paperId!==id){S.paperId=id;if(S.tab==='paper')render()}
   const pk='msl_pc_'+(S.email||'');if(!S.paper&&!id){try{const c=JSON.parse(LS.get(pk)||'null');if(c){S.paper=c.p;S.paperId=c.p.accountId;S.lb=S.lb||c.lb;if(S.tab==='paper')render()}}catch(e){}}
   try{
-    const p=await call('paper',id?{accountId:id}:{});
+    const p=await paGet(id,wait);
+    if(my!==PA.seq||paWho()!==w)return;
     S.paper=p;S.paperId=p.accountId;render();
     if(!id||id===(S.paper&&S.paper.accounts&&S.paper.accounts[0]&&S.paper.accounts[0].id))try{localStorage.setItem(pk,JSON.stringify({p:p,lb:S.lb}))}catch(e){}
-  }catch(e){if(e.err!=='auth'){S.paperErr=errMsg(e);if(!S.paper)render();else toast(S.paperErr)}return}
+  }catch(e){if(my===PA.seq&&paWho()===w&&e.err!=='auth'){S.paperErr=errMsg(e);if(!S.paper)render();else{if(wait){S.paperId=S.paper.accountId;if(S.tab==='paper')render()}toast(S.paperErr)}}return}
+  paPre();
   try{S.lb=await call('leaderboard');if(S.tab==='paper')render();try{const c=JSON.parse(LS.get(pk)||'null');if(c){c.lb=S.lb;localStorage.setItem(pk,JSON.stringify(c))}}catch(e){}}catch(e){if(!S.lb){S.lb={list:[]};if(S.tab==='paper')render()}}
 }
 function vPaperTab(){
   if(!S.paper)return S.paperErr?'<div class="empty">'+esc(S.paperErr)+'</div>':loadingBox();
+  if(paWait())return paChips(S.paper.accounts||[],S.paperId)+loadingBox();
   return vPaper(S.paper);
 }
+const paWait=()=>!!(S.paper&&S.paperId&&S.paperId!==S.paper.accountId);
+function paChips(accts,on){return '<div class="chips">'+accts.map(x=>'<button class="chip'+(x.id===on?' on':'')+'" data-pa="'+esc(x.id)+'">'+esc(acn(x.name))+'</button>').join('')+'<button class="chip" data-pnew="1">'+t('newAcct')+'</button></div>'}
 function vPaper(p){
   const a=Object.assign({summary:{},holdings:[],closed:[],dividends:[],upcoming:[],yearly:[],today:today()},p.account||{});
   const s=a.summary||{};
   const accts=p.accounts||[];
-  let h='<div class="chips">'+accts.map(x=>'<button class="chip'+(x.id===p.accountId?' on':'')+'" data-pa="'+esc(x.id)+'">'+esc(acn(x.name))+'</button>').join('')+'<button class="chip" data-pnew="1">'+t('newAcct')+'</button></div>';
+  let h=paChips(accts,p.accountId);
   const cur=accts.find(x=>x.id===p.accountId);
   h+='<div class="hero">'+(cur?'<div class="pnm"><b>'+esc(acn(cur.name))+'</b><button type="button" data-pren="1">'+t('rnBtn')+'</button></div>':'')+'<small>'+t('pEquity')+'</small><div class="big num">'+money(a.equity)+'</div>'+
     '<span class="pill">'+t('pRet')+' '+money(a.returnAmt,1)+' ('+(a.returnPct==null?'—':pct(a.returnPct))+')</span>'+
@@ -1820,7 +1840,7 @@ function paperFee(amt){
   return Math.round(v*100)/100;
 }
 function openPaperOrder(type){
-  if(!S.paper)return;
+  if(!S.paper||paWait())return;
   PF={mode:'order',type:type==='SELL'?'SELL':'BUY',code:'',name:'',quote:null,qerr:'',loading:false};
   $('sheet').innerHTML='<h2>'+t('tabPaper')+'</h2>'+
    '<div class="seg" id="pfType"><button type="button" class="BUY" data-pty="BUY">'+t('paperBuy')+'</button><button type="button" class="SELL" data-pty="SELL">'+t('paperSell')+'</button></div>'+
